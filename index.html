@@ -26,24 +26,25 @@ html{-webkit-text-size-adjust:100%}
 /* Layout: links chronologische Abschnitte mit Klick-Bausteinen, rechts mitlaufender Freitext (Handy: Text unten + feste Kopierleiste) */
 :root{
   --bg:#EEF2F5; --surface:#FFFFFF; --ink:#15202B; --muted:#5A6876; --line:#D6DEE5;
-  --accent:#0A5DA6; --accent-ink:#FFFFFF; --accent-soft:#E2EEF9; --note:#FFF5DB; --note-ink:#6B4E00; --ok:#1E9E57;
+  --accent:#0A5DA6; --accent-ink:#FFFFFF; --accent-soft:#E2EEF9; --note:#FFF5DB; --note-ink:#6B4E00; --ok:#1E9E57; --crit:#C62828; --crit-ink:#FFFFFF; --ok-ink:#FFFFFF; --amber:#E0A100; --amber-ink:#241A00;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0E141A; --surface:#16202A; --ink:#E4EBF1; --muted:#93A2B0; --line:#25323F;
-  --accent:#5DA8EE; --accent-ink:#071421; --accent-soft:#183049; --note:#2E2715; --note-ink:#E9CF85; --ok:#3CC97E; color-scheme:dark}}
+  --accent:#5DA8EE; --accent-ink:#071421; --accent-soft:#183049; --note:#2E2715; --note-ink:#E9CF85; --ok:#3CC97E; --crit:#F0706A; --crit-ink:#2A0907; --ok-ink:#06210F; --amber:#E8B730; --amber-ink:#1E1600; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0E141A; --surface:#16202A; --ink:#E4EBF1; --muted:#93A2B0; --line:#25323F;
-  --accent:#5DA8EE; --accent-ink:#071421; --accent-soft:#183049; --note:#2E2715; --note-ink:#E9CF85; --ok:#3CC97E; color-scheme:dark}
+  --accent:#5DA8EE; --accent-ink:#071421; --accent-soft:#183049; --note:#2E2715; --note-ink:#E9CF85; --ok:#3CC97E; --crit:#F0706A; --crit-ink:#2A0907; --ok-ink:#06210F; --amber:#E8B730; --amber-ink:#1E1600; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 96px}
 .wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:24px;align-items:start}
-header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
-h1{font-size:1.45rem;margin:0;font-weight:600;letter-spacing:-.01em}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+h1{font-size:1.3rem;margin:0;font-weight:600;letter-spacing:-.01em}
+h1 .ver{font-size:.7rem;font-weight:500;color:var(--muted);font-family:var(--mono);margin-left:6px;vertical-align:2px}
 .sub{color:var(--muted);margin:2px 0 0;font-size:.9rem}
-.note{grid-column:1/-1;background:var(--note);color:var(--note-ink);border-radius:8px;padding:10px 14px;font-size:.88rem;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.note{grid-column:1/-1;background:var(--note);color:var(--note-ink);border-radius:8px;padding:6px 8px 6px 14px;font-size:.88rem;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .sections{display:flex;flex-direction:column;gap:14px;min-width:0}
 section{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
 section h2{margin:0 0 12px;font-size:1rem;font-weight:600;display:flex;gap:10px;align-items:baseline}
@@ -56,7 +57,7 @@ h2+.letter{margin-top:0;padding-top:0;border-top:0}
 .lbl small{display:block;text-transform:none;letter-spacing:0;font-size:.72rem;opacity:.8}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
-.chip:hover{border-color:var(--accent)}
+@media (hover:hover){.chip:hover{border-color:var(--accent)}}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .chip:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%}
@@ -71,10 +72,10 @@ input.txt{font-family:var(--sans)}
 .medu,.medr{flex:0 0 auto}
 select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;min-height:38px}
 select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-aside{position:sticky;top:16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 78px);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
 aside h2{margin:0;font-size:1rem;font-weight:600;display:flex;justify-content:space-between;align-items:baseline}
 .count{font-family:var(--mono);font-size:.76rem;color:var(--muted);font-weight:400}
-#out{font-family:var(--mono);font-size:.86rem;line-height:1.55;white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:12px;min-height:240px;max-height:62vh;overflow:auto;border:1px solid var(--line);overflow-wrap:anywhere}
+#out{font-family:var(--sans);font-size:.92rem;line-height:1.55;white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:12px;min-height:240px;max-height:62vh;overflow:auto;border:1px solid var(--line);overflow-wrap:anywhere}
 #out:empty::before{content:"Noch nichts ausgewählt. Tippe links auf die Bausteine.";color:var(--muted)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .btn{font:inherit;font-weight:500;border-radius:8px;padding:9px 14px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-height:40px}
@@ -122,7 +123,7 @@ aside h2{margin:0;font-size:1rem;font-weight:600;display:flex;justify-content:sp
 .ddxh{margin:6px 0 0;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:500}
 .refbtns{display:flex;flex-wrap:wrap;gap:4px}
 .mini{font:inherit;font-size:.76rem;font-weight:500;border:1px solid var(--accent);color:var(--accent);background:var(--surface);border-radius:6px;padding:4px 7px;cursor:pointer;white-space:nowrap;min-height:30px}
-.mini:hover{background:var(--accent-soft)}
+@media (hover:hover){.mini:hover{background:var(--accent-soft)}}
 .mini:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .mini.off{border-color:var(--line);color:var(--muted);cursor:default}
 .ovcard.wide{max-width:980px}
@@ -156,7 +157,7 @@ aside h2{margin:0;font-size:1rem;font-weight:600;display:flex;justify-content:sp
 .stuwrap{display:flex;flex-direction:column;gap:6px;min-width:0}
 .stufind{padding-left:10px;border-left:2px solid var(--accent)}
 .chip.abbtn[aria-pressed="true"]{background:var(--note);border-color:var(--note-ink);color:var(--note-ink)}
-h2 .allob{margin-left:auto;white-space:nowrap;flex:none;font-size:.8rem;min-height:30px;padding:4px 10px;font-weight:500}
+h2 .allob{margin-left:auto;white-space:nowrap;flex:none;font-size:.8rem;min-height:36px;padding:4px 10px;font-weight:500}
 .stucat{display:flex;flex-direction:column;gap:6px}
 .stucat>.catbtn{align-self:flex-start}
 .stusub{padding-left:10px;border-left:2px dashed var(--line)}
@@ -179,6 +180,109 @@ h2 .allob{margin-left:auto;white-space:nowrap;flex:none;font-size:.8rem;min-heig
 .mode input:checked::before{transform:translateX(16px)}
 .mode input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.mode input,.mode input::before{transition:none}}
+.btn.armed{background:var(--note);border-color:var(--note-ink);color:var(--note-ink)}
+.chk{background:var(--note);color:var(--note-ink);border-radius:8px;padding:10px 12px;font-size:.88rem}
+.chk ul{margin:6px 0 8px;padding-left:1.1em}
+.linkbtn{font:inherit;background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;text-align:left}
+.locrow{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.locin{flex:1 1 140px;min-width:0;font-family:var(--sans)}
+.ddloc{grid-column:1/-1;padding:6px 0 4px}
+.upd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:8px 10px 8px 14px;box-shadow:0 4px 16px rgba(0,0,0,.18);max-width:calc(100% - 32px)}
+.steps{grid-column:1/-1;position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);padding:8px 0 6px;min-width:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.stepbar{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:8px}
+.stepbar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.steplist{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.steplist::-webkit-scrollbar{display:none}
+.step{font:inherit;display:inline-flex;align-items:center;gap:7px;flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px 5px 5px;cursor:pointer;font-size:.86rem;min-height:36px}
+.step .sn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--bg);font-family:var(--mono);font-size:.76rem;font-weight:500;color:var(--muted)}
+.step.done .sn{background:var(--ok);color:var(--ok-ink)}
+.step.cur{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.step.cur .sn{background:var(--accent-ink);color:var(--accent)}
+.step:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pnav{display:flex;justify-content:space-between;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.pnav .btn{min-width:0}
+section h2{font-size:1.12rem}
+@media (max-width:860px){aside.mhide{display:none}}
+@media (prefers-reduced-motion:reduce){.stepbar i{transition:none}}
+@media (min-width:700px){.steplist{flex-wrap:wrap;overflow:visible}}
+@media (min-width:861px){aside{top:calc(env(safe-area-inset-top,0px) + 124px);max-height:calc(100vh - 140px);overflow:auto}}
+.chips{align-items:flex-start;align-content:flex-start}
+/* iPad / Touch: keine Zoom-Sprünge beim Tippen in Felder, größere Tippflächen */
+input,select,textarea{font-size:16px}
+.mini{min-height:36px;padding:6px 10px}
+.opt input{width:20px;height:20px;accent-color:var(--accent)}
+.opt{min-height:36px}
+.chip,.btn,.step,.mini{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ddxlist{display:flex;flex-direction:column}
+.ddxrow{display:flex;flex-direction:column;gap:5px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ddxrow:first-child{border-top:1px solid var(--line)}
+.ddxhead{display:flex;align-items:center;gap:2px;font-size:.92rem}
+.ddxhit{font-size:.82rem;color:var(--muted)}
+/* Pathologisch = rot, Ampel im Primary Assessment */
+.chip.pat[aria-pressed="true"]{background:var(--crit);border-color:var(--crit);color:var(--crit-ink)}
+.chip.amp{min-height:44px;padding:8px 16px;font-weight:500}
+.chip.amp0[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:var(--ok-ink)}
+.chip.amp1[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:var(--amber-ink)}
+.chip.amp2[aria-pressed="true"]{background:var(--crit);border-color:var(--crit);color:var(--crit-ink)}
+.step.amp0:not(.cur) .sn{background:var(--ok);color:var(--ok-ink)}
+.step.amp1:not(.cur) .sn{background:var(--amber);color:var(--amber-ink)}
+.step.amp2:not(.cur) .sn{background:var(--crit);color:var(--crit-ink)}
+.step.amp1:not(.cur),.step.amp2:not(.cur){border-color:currentColor}
+.step.amp1:not(.cur){color:var(--note-ink)}
+.step.amp2:not(.cur){color:var(--crit)}
+.step.req:not(.cur) .sn{background:var(--crit);color:var(--crit-ink);font-family:var(--sans);font-weight:700}
+.step.req:not(.cur){border-color:var(--crit)}
+/* Freitext-Absätze */
+.ob{cursor:pointer;border-radius:4px;transition:background-color 1.2s}
+@media (hover:hover){.ob:hover{background:var(--accent-soft)}}
+.ob.chg{animation:obflash 1.6s ease-out}
+@keyframes obflash{0%{background:color-mix(in srgb,var(--ok) 35%,transparent)}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){.ob.chg{animation:none}}
+/* Buchstaben-Badges */
+.letter{display:flex;align-items:center;gap:8px}
+.lb{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:7px;background:var(--accent);color:var(--accent-ink);font-family:var(--mono);font-weight:600;font-size:.9rem}
+.lb.lbx{background:var(--crit);color:var(--crit-ink)}
+#out div.ob{display:block;padding:8px 10px 9px;margin:0 -4px 8px;border-radius:8px;background:var(--surface);border:1px solid var(--line)}
+#out div.ob:last-child{margin-bottom:0}
+#out.inline{line-height:1.6}
+.otag{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:2px;font-weight:500}
+.oh{font-weight:600}
+.ol{display:inline-block;min-width:1.6em;font-family:var(--mono);font-weight:600;font-size:.82rem;color:var(--accent)}
+mark.pt{background:color-mix(in srgb,var(--crit) 16%,transparent);color:var(--crit);font-weight:600;border-radius:3px;padding:0 2px}
+mark.pt.pw{background:color-mix(in srgb,var(--amber) 28%,transparent);color:var(--note-ink)}
+.ghint{flex-basis:100%;font-size:.8rem;color:var(--muted);margin-bottom:2px}
+.warnline{display:block;color:var(--crit);font-weight:600;margin-top:3px}
+.medwarn{border:1px solid var(--crit);background:color-mix(in srgb,var(--crit) 8%,var(--surface));color:var(--ink);border-radius:8px;padding:9px 12px;font-size:.86rem;width:100%}
+.medwarn b{color:var(--crit)}
+.medwarn ul{margin:6px 0 0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px}
+.medwarn li.c{font-weight:600}
+.medwarn small{color:var(--muted);font-weight:400}
+#medwarn-side:empty,#medwarn-inline:empty{display:none}
+#medwarn-inline{width:100%}
+.tpllist{display:flex;flex-direction:column}
+.tplrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.tplrow h3{margin:0;font-size:1rem}
+.tplrow p{margin:2px 0 0;color:var(--muted);font-size:.86rem}
+.tplrow .btn{flex:none}
+/* Venenverweilkanülen in Normfarben */
+.chip.gauge{--gt:#fff;background:color-mix(in srgb,var(--gc) 22%,var(--surface));border:2px solid var(--gc);color:var(--ink);font-weight:600;min-width:58px}
+.chip.gauge[aria-pressed="true"]{background:var(--gc);color:var(--gt);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--gc)}
+.chip.g24{--gc:#F2C500;--gt:#1D1700}
+.chip.g22{--gc:#1F5FD1}
+.chip.g20{--gc:#EE86AE;--gt:#3A0A1E}
+.chip.g18{--gc:#2E9B4E}
+.chip.g16{--gc:#8E969D;--gt:#111}
+.chip.g14{--gc:#F07D1A;--gt:#2A1300}
+.relrow:empty{display:none}
+.relrow{width:100%;margin:-2px 0 4px}
+.rel{display:inline-flex;flex-wrap:wrap;gap:2px 6px;align-items:baseline;font-size:.8rem;border-radius:6px;padding:3px 8px;border:1px solid}
+.rel b{font-weight:600}
+.rel-ok{color:var(--ok);border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface))}
+.rel-mid{color:var(--note-ink);border-color:var(--amber);background:color-mix(in srgb,var(--amber) 14%,var(--surface))}
+.rel-na{color:var(--crit);border-color:var(--crit);background:color-mix(in srgb,var(--crit) 8%,var(--surface))}
+.rel-none{color:var(--muted);border-color:var(--line);background:var(--bg)}
+.medhead .rel{margin-right:auto}
 .bar{display:none}
 @media (max-width:860px){
   .wrap{grid-template-columns:minmax(0,1fr)}
@@ -193,13 +297,15 @@ h2 .allob{margin-left:auto;white-space:nowrap;flex:none;font-size:.8rem;min-heig
 <div class="wrap">
   <header>
     <div>
-      <div class="titlerow"><h1>RD Freitext-Baukasten</h1><label class="mode" for="docyou"><span>Protokoll für Pulsation docYou</span><input type="checkbox" id="docyou" role="switch"></label></div>
-      <p class="sub">Einsatz chronologisch durchklicken, Text kopieren, ins Protokoll einfügen. <span style="opacity:.7">· Version 1.2</span></p>
+      <div class="titlerow"><h1>RD Doku - Baukasten<span class="ver">V1.3</span></h1><label class="mode" for="docyou"><span>Protokoll für Pulsation docYou</span><input type="checkbox" id="docyou" role="switch"></label><label class="mode" for="night"><span>Nachtmodus</span><input type="checkbox" id="night" role="switch"></label></div>
     </div>
     <div class="row">
+      <button class="btn" id="tplBtn" type="button">Vorlagen</button>
       <button class="btn" id="reset" type="button">Neuer Einsatz</button>
     </div>
   </header>
+
+  <nav class="steps" id="steps" aria-label="Abschnitte"><div class="stepbar"><i id="stepprog"></i></div><div class="steplist" id="steplist"></div></nav>
 
   <div class="note" id="exampleNote" hidden>
     <span>Beispielfall (Brustschmerz) ist vorausgewählt, damit du siehst, wie der Text entsteht.</span>
@@ -217,8 +323,10 @@ h2 .allob{margin-left:auto;white-space:nowrap;flex:none;font-size:.8rem;min-heig
     <div class="row">
       <button class="btn primary" id="copy" type="button">Text kopieren</button>
     </div>
+    <div class="chk" id="chk" hidden></div>
     <div class="toast" id="toast"></div>
     <div class="ddxbox">
+      <div id="medwarn-side"></div>
       <h2>Verdachtsdiagnose</h2>
       <div class="owndx">
         <select id="ownDx" aria-label="Eigene Verdachtsdiagnose"></select>
@@ -230,6 +338,7 @@ h2 .allob{margin-left:auto;white-space:nowrap;flex:none;font-size:.8rem;min-heig
       <div id="ddx"></div>
       <button class="btn" id="openQs" type="button">Gezielt nachfragen</button>
     </div>
+    <button type="button" class="btn handbtn" id="openHandover">Übergabe vorbereiten (SINNHAFT)</button>
   </aside>
 </div>
 
@@ -241,9 +350,11 @@ h2 .allob{margin-left:auto;white-space:nowrap;flex:none;font-size:.8rem;min-heig
   </div>
 </div>
 
+<div class="upd" id="upd" hidden role="status"><span>Neue Version verfügbar.</span><button type="button" class="btn primary" id="updBtn">Neu laden</button></div>
+
 <div class="bar">
   <button class="btn primary" id="copy2" type="button">Text kopieren</button>
-  <button class="btn" id="jump" type="button">Ansehen</button>
+  <button class="btn" id="jump" type="button">Text ansehen</button>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -260,10 +371,10 @@ const ROUTES=["i.v.","i.o.","i.m.","s.c.","nasal","s.l.","buccal","p.o.","rektal
 const XABCDE={x:"x – Kritische Blutung",A:"A – Atemweg",B:"B – Atmung",C:"C – Kreislauf",D:"D – Neurologie",E:"E – Exposure"};
 const SAMPLER={S:"S – Symptome",A:"A – Allergien",M:"M – Medikamente",P:"P – Patientengeschichte",L:"L – Letzte Mahlzeit / Ausscheidung",E:"E – Ereignis",R:"R – Risikofaktoren"};
 const S = [
- {t:"Einsatzort", g:[
+ {t:"Auffindesituation", g:[
   {l:"Einsatzort", m:"single", o:[["Häuslich","Einsatzort ist die häusliche Umgebung des Pat."],["Pflegeheim","Einsatzort ist eine Pflegeeinrichtung."],["Öffentlich","Einsatzort ist der öffentliche Raum."],["Arztpraxis","Einsatzort ist eine Arztpraxis."],["Arbeitsplatz","Einsatzort ist der Arbeitsplatz des Pat."]]}
  ]},
- {t:"Auffindesituation", g:[
+ {t:"Auffinden", merge:0, g:[
   {l:"Position", m:"single", silent:true, o:[["Sitzend","sitzend"],["Liegend","liegend"],["Stehend","stehend"]]},
   {l:"Wo", m:"single", silent:true, oif:i=>{const e=sel("0-0")[0];
       if(i===0)return e!==2&&e!==4;        // Bett nicht bei Öffentlich / Arbeitsplatz
@@ -295,7 +406,7 @@ const S = [
   {l:"Becken", r:"Becken", m:"multi", o:[["o. B.","ohne Befund",1],["Instabil","instabil"],["Druckschmerz","Druckschmerz"]]},
   {l:"Extremitäten", r:"Extremitäten", m:"multi",
    cats:[{id:"s",l:"Sichere Frakturzeichen",t:"sichere Frakturzeichen"},{id:"u",l:"Unsichere Frakturzeichen",t:"unsichere Frakturzeichen"},{id:"w",l:"Wunde",t:"Wunde"},{id:"d",l:"Nein",t:"pDMS beeinträchtigt",ex:9}],
-   lay:["s","u",{row:["w",13]},{yn:9,no:"d",l:"pDMS intakt?"}],
+   lay:["s","u",{row:["w",13]},{yn:9,no:"d",l:"pDMS intakt?"}], keepOB:[9],
    o:[["o. B.","ohne Befund",1],["Fehlstellung","Fehlstellung",0,"s"],["Offene Wunde","offene Wunde",0,null,1],["DMS gestört","DMS gestört",0,null,1],["Krepitation","Krepitation",0,"s"],["Offene Fraktur","offene Fraktur",0,"s"],["Schmerzen","Schmerzen",0,"u"],["Schwellung","Schwellung",0,"u"],["Rötung","Rötung",0,"u"],
       ["pDMS intakt","pDMS intakt",0,null],["Durchblutung","Durchblutung",0,"d"],["Motorik","Motorik",0,"d"],["Sensorik","Sensorik",0,"d"],["Rötung","Rötung",0,null],
       ["Platzwunde","Platzwunde",0,"w"],["Schnittwunde","Schnittwunde",0,"w"],["Risswunde","Risswunde",0,"w"],["Schürfwunde","Schürfwunde",0,"w"],["Pergamenthaut eröffnet","Pergamenthaut eröffnet",0,"w"]]},
@@ -342,10 +453,12 @@ const S = [
   {L:"x", l:"Blutstillung?", m:"single", fn:si=>{if(sel(si+"-0")[0]!==0)return ""; const m=sel(si+"-1").map(i=>S[si].g[1].o[i][1]); return "Blutstillung"+(m.length?" mittels "+list(m):"")}, o:[["Ja","ja"],["Nein","nein"]]},
   {L:"x", l:"Womit", m:"multi", silent:true, show:{k:"6-0",i:[0]}, o:[["Druckverband","Druckverband"],["Tourniquet","Tourniquet"],["Hämostyptikum","Hämostyptikum"],["Manuelle Kompression","manueller Kompression"]]},
   {L:"A", l:"Maßnahme", m:"multi", o:["Esmarch-Handgriff","Absaugen","Guedel-Tubus","Wendl-Tubus","Larynxtubus",["Intubation (NA)","Intubation durch NA"]]},
-  {L:"B", l:"Maßnahme", m:"multi", fn:si=>{const t=(st.txt[si+"-4"]||"").trim(); return sel(si+"-3").map(i=>i===2&&t?"Inhalation mit "+t:S[si].g[3].o[i][1]).join(", ")}, o:["O₂-Gabe","NIV-Therapie","Inhalation",["Assistierte Beatmung","assistierte Beatmung"],["Kontrollierte Beatmung","kontrollierte Beatmung"]]},
+  {L:"B", l:"Maßnahme", m:"multi", fn:si=>{const t=(st.txt[si+"-4"]||"").trim();
+     const o2=()=>{const f=gVis(si,16)?pick(si,16):"",a=gVis(si,17)?pick(si,17):""; return "O₂-Gabe"+(f?" "+f:"")+(a?" über "+a:"")};
+     return sel(si+"-3").map(i=>i===0?o2():i===2&&t?"Inhalation mit "+t:S[si].g[3].o[i][1]).join(", ")}, o:["O₂-Gabe","NIV-Therapie","Inhalation",["Assistierte Beatmung","assistierte Beatmung"],["Kontrollierte Beatmung","kontrollierte Beatmung"]]},
   {L:"B", l:"Inhalation mit", m:"text", silent:true, show:{k:"6-3",i:[2]}, ph:"z. B. Salbutamol 2,5 mg"},
   {L:"C", l:"Zugang", m:"single", fn:si=>{const z=sel(si+"-5")[0]; if(z===1){const g=pick(si,6);return "i.v.-Zugang"+(g?" ("+g+")":"")} if(z===2)return "i.o.-Zugang"; return ""}, o:[["Kein","kein"],["i.v.","iv"],["i.o.","io"]]},
-  {L:"C", l:"Größe", m:"single", silent:true, show:{k:"6-5",i:[1]}, o:["G22","G20","G18","G16","G14"]},
+  {L:"C", l:"Größe", m:"single", silent:true, show:{k:"6-5",i:[1]}, dorder:[5,0,1,2,3,4], o:["G22","G20","G18","G16","G14","G24"]},
   {L:"C", l:"Infusion?", m:"single", show:{k:"6-5",i:[1,2]}, fn:si=>{if(sel(si+"-7")[0]!==0)return ""; const t=(st.txt[si+"-8"]||"").trim(); return "Infusion"+(t?": "+t:"")}, o:[["Ja","ja"],["Nein","nein"]]},
   {L:"C", l:"Welche / Menge", m:"text", silent:true, show:{k:"6-7",i:[0]}, ph:"z. B. 500 ml VEL"},
   {L:"C", l:"Medikament?", m:"single", silent:true, o:[["Ja","ja"],["Nein","nein"]]},
@@ -360,7 +473,11 @@ const S = [
        const r=gVis(si,15)?sel(si+"-15")[0]:null; if(r===0)t.push("Beschwerden rückläufig"); if(r===1)t.push("Beschwerden nicht rückläufig")}
      return t.join("; ")}, o:[["Besserung","Besserung der Beschwerden unter den Maßnahmen"],["Unverändert","keine Veränderung des Zustandsbildes"],["Verschlechterung","Verschlechterung des Zustandsbildes"]]},
   {L:"V", l:"NRS jetzt", m:"single", silent:true, show:{k:"6-13",i:[0]}, cond:()=>(nrsVor()||0)>=1, o:["0","1","2","3","4","5","6","7","8","9","10"]},
-  {L:"V", l:"Beschwerden rückläufig?", m:"single", silent:true, show:{k:"6-13",i:[0]}, o:[["Ja","ja"],["Nein","nein"]]}
+  {L:"V", l:"Beschwerden rückläufig?", m:"single", silent:true, show:{k:"6-13",i:[0]}, o:[["Ja","ja"],["Nein","nein"]]},
+  {L:"B", l:"O₂-Fluss", m:"single", silent:true, show:{k:"6-3",i:[0]}, hint:"Begleitheft: Ziel-SpO₂ 92–96 %, bei Hyperkapnierisiko (z. B. COPD) 88–92 %. Hochdosiert 15 l/min bei schwerer Atemnot, CO-Intoxikation, kritisch krank.",
+   o:[["2 l/min","2 l/min"],["4 l/min","4 l/min"],["6 l/min","6 l/min"],["8 l/min","8 l/min"],["10 l/min","10 l/min"],["12 l/min","12 l/min"],["15 l/min","15 l/min"]]},
+  {L:"B", l:"O₂ über", m:"single", silent:true, show:{k:"6-3",i:[0]}, hint:"Nasenbrille bei Fluss < 5 l/min, Gesichtsmaske ab 5 l/min.",
+   o:[["Nasenbrille","Nasenbrille"],["Gesichtsmaske","Gesichtsmaske"],["Maske mit Reservoir","Maske mit Reservoir"],["Demandventil","Demandventil"]]}
  ]},
  {t:"Transport", g:[
   {l:"Transport erfolgt?", m:"single", silent:true, o:[["Ja","ja"],["Nein","nein"]]},
@@ -406,14 +523,14 @@ const S = [
    const since=sinceText();
    const how=pick(si,2);
    return who+" klagt"+(since?" seit "+since:"")+" über "+list(sy)+(how?", "+how:"")+".";
- }}
+ }, tail:()=>{const q=st.q||{}, y=QS.filter(x=>q[x.id]===1).map(x=>x.f); return y.length?"Zusätzlich erhoben: "+y.join(", ")+".":""}}
 ];
 S.forEach(s=>s.g.forEach(g=>{if(g.o)g.o=g.o.map(o=>Array.isArray(o)?o:[o,o])}));
 // Anzeige- und Textreihenfolge der Abschnitte (Beschwerden direkt nach der Auffindesituation)
 const ORDER=[0,1,9,2,3,4,5,6,7,8];
 
 // ---------- Zustand ----------
-let st={sel:{},txt:{},meds:[],q:{},dx:"",dxT:"",ab:{},cat:{},extra:"",paras:true};
+let st={sel:{},txt:{},meds:[],q:{},dx:"",dxT:"",ab:{},cat:{},side:{},extra:"",paras:true};
 const EXAMPLE={sel:{"0-0":[0],"1-0":[0],"1-1":[2],"1-2":[0],"2-0":[0],"2-3":[1],
  "4-0":[0],"4-1":[0],"4-2":[0],"4-3":[0],"4-4":[0],"4-5":[0],"4-6":[0],"4-7":[0],"4-8":[0],"4-9":[1],"4-10":[0],"4-11":[0],"4-12":[0],"4-14":[0],"4-15":[0],"4-18":[0],"4-19":[0],"4-20":[6],
  "9-1":[0,2],"9-2":[0],"9-3":[1],"5-1":[0],"5-2":[0],"5-3":[0,1],"5-4":[0],
@@ -433,8 +550,9 @@ function gVis(si,gi){return gOk(S[si].g[gi])}
 function symParts(si){
   const g=S[si].g[1],cur=sel(si+"-1"),out=[];
   const pk=g.porder.filter(i=>cur.includes(i)).map(i=>g.o[i][1]);
-  if(pk.length)out.push(pk.length===1?pk[0]+"schmerzen":pk.slice(0,-1).map(x=>x+"-").join(", ")+" und "+pk[pk.length-1]+"schmerzen");
-  else if(st.cat&&st.cat[si+"-1:p"])out.push("Schmerzen");
+  const pl=locText(si+"-1");
+  if(pk.length)out.push((pk.length===1?pk[0]+"schmerzen":pk.slice(0,-1).map(x=>x+"-").join(", ")+" und "+pk[pk.length-1]+"schmerzen")+(pl?" ("+pl+")":""));
+  else if(st.cat&&st.cat[si+"-1:p"])out.push("Schmerzen"+(pl?" ("+pl+")":""));
   cur.filter(i=>!g.o[i][3]&&!g.o[i][4]).sort((a,b)=>g.o[a][0].localeCompare(g.o[b][0],"de")).forEach(i=>out.push(g.o[i][1]));
   const own=((st.txt||{})[si+"-1:own"]||"").trim(); if(own)out.push(own);
   return out;
@@ -466,6 +584,83 @@ function sturzText(){
 }
 // NRS aus dem Secondary Assessment (E)
 function nrsVor(){const i=gVis(4,20)?sel("4-20")[0]:null;return i==null?null:i}
+// Seite (re./li./bds.) und freie Lokalisation, z. B. "Unterarm re."
+const SIDES=[["re.","re."],["li.","li."],["bds.","bds."]];
+function locText(k){const t=((st.txt||{})[k+":loc"]||"").trim(), sd=(st.side||{})[k]||""; return [t,sd].filter(Boolean).join(" ")}
+function locRow(k,ph){const sd=(st.side||{})[k]||"";
+  return `<div class="locrow"><span class="ynl">Seite / Ort</span><div class="chips">${SIDES.map(([l,v])=>`<button type="button" class="chip" data-side="${k}|${v}" aria-pressed="${sd===v}">${l}</button>`).join("")}</div><input class="txt locin" id="t-${k}-loc" data-t="${k}:loc" placeholder="${ph||"z. B. Unterarm"}" value="${esc((st.txt||{})[k+":loc"]||"")}" aria-label="Lokalisation"></div>`}
+// Pathologische Auswahl (Abschnitt-Gruppe -> Optionsindizes), wird rot markiert
+const PATHO={"2-1":[0,1,2,3],"2-6":[1],"2-7":[1],"2-8":[0,2],
+ "4-0":[1],"4-1":[1,2],"4-2":[1,2],"4-3":[1,2,3],"4-4":[1,2],"4-5":[1,2],"4-6":[1],"4-7":[1,2],"4-10":[1,2,3,4,5,6,7,8,9,10],
+ "4-11":[1,2,3,4],"4-12":[1],"4-13":[0,1,2,3,4,5,6],"4-14":[1,2],"4-15":[1],"4-16":[0,1,2,3,4],"4-18":[1,2],"4-19":[1,2],"4-20":[4,5,6,7,8,9,10],"4-21":[1],
+ "6-13":[2],"7-6":[1]};
+function isPat(k,i){const [si,gi]=k.split("-").map(Number),g=S[si]&&S[si].g[gi]; if(!g)return false;
+  if(S[si].stu)return !g.o[i][2]&&!(g.keepOB||[]).includes(i);
+  return (PATHO[k]||[]).includes(i)}
+// Ist die Auswahl einer Gruppe auffällig? (auch für zusammengesetzte Befunde wie EKG, Pupillen, BE-FAST)
+function grpPat(si,gi){const k=si+"-"+gi;
+  if(k==="4-8")return sel("4-10").some(i=>isPat("4-10",i));
+  if(k==="4-12")return sel("4-12")[0]===1;
+  if(k==="4-15")return sel("4-15")[0]===1;
+  return sel(k).some(i=>isPat(k,i))}
+// Begriffe, die in der Freitext-Ansicht rot markiert werden (nur aktuelle auffällige Auswahl)
+function patTerms(){
+  const T=[];
+  Object.keys(PATHO).forEach(k=>{const [si,gi]=k.split("-").map(Number),g=S[si].g[gi]; if(!active(k).length)return;
+    sel(k).filter(i=>PATHO[k].includes(i)).forEach(i=>{if(k==="2-1")return; T.push(g.m==="single"&&!g.fn?(g.p||"")+g.o[i][1]+(g.s||""):g.o[i][1])})});
+  if(sel("4-15")[0]===1&&active("4-15").length)T.push("BE-FAST positiv");
+  if(sel("4-12")[0]===1&&active("4-12").length)T.push("Pupillen:");
+  if(visible(S[3].show))S[3].g.forEach((g,gi)=>{const k="3-"+gi; sel(k).filter(i=>isPat(k,i)).forEach(i=>T.push(g.o[i][1]));
+    (g.cats||[]).forEach(c=>{if(st.cat&&st.cat[k+":"+c.id]||sel(k).some(i=>g.o[i][3]===c.id))T.push(c.t)})});
+  const amp=sel("2-0")[0]; if(amp===1)T.push("potentiell kritisch"); if(amp===2)T.push("kritisch");
+  const v=k=>gVis(2,+k.split("-")[1])?sel(k)[0]:null;
+  if(v("2-6")===1)T.push("nicht durchgehend wach"); if(v("2-7")===1)T.push("keine Erinnerung an das Ereignis");
+  if(v("2-8")===0)T.push("Kopfanprall"); if(v("2-8")===2)T.push("Kopfanprall nicht auszuschließen");
+  if(sel("6-13")[0]===2)T.push("Verschlechterung des Zustandsbildes"); if(sel("7-6")[0]===1)T.push("mit Komplikationen");
+  return [...new Set(T.filter(Boolean))].sort((a,b)=>b.length-a.length);
+}
+const reEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+// Anzeige eines Absatzes: Überschrift fett, Buchstaben als Kästchen, Auffälliges rot
+function fmtBlock(t,terms){
+  let h=esc(t);
+  if(terms.length){const re=new RegExp("(?<![\\wÄÖÜäöüß-])("+terms.map(x=>reEsc(esc(x))).join("|")+")(?![\\wÄÖÜäöüß])","g"); h=h.replace(re,'<mark class="pt">$1</mark>')}
+  h=h.replace('<mark class="pt">potentiell kritisch</mark>','<mark class="pt pw">potentiell kritisch</mark>');
+  h=h.replace(/^([^\n:]{3,60}:)(?=\n)/,'<b class="oh">$1</b>');
+  h=h.replace(/^(x|A|B|C|D|E|S|M|P|L|R|Verlauf):/gm,'<span class="ol">$1</span>');
+  return h;
+}
+// Abgleich der Medikation mit Verdachtsdiagnosen (Begleitheft) und Befunden
+function givenMeds(){const l=st.meds.filter(m=>(m.n||"").trim()).map(m=>m.n.trim()); if(sel("6-3").includes(0))l.push("Sauerstoff"); return [...new Set(l)]}
+function medWarnings(){
+  const meds=givenMeds(); if(!meds.length)return [];
+  const out=[], add=(txt,src)=>{const hit=meds.filter(m=>txt.includes(m)); if(hit.length&&!out.some(o=>o.t===txt))out.push({t:txt,src,crit:/keine Anwendung|nicht zeitgleich|nicht empfohlen|nicht bei/.test(txt)})};
+  const srcs=[]; if(DX[st.dx])srcs.push({n:DX[st.dx].n,cave:(DX[st.dx].m.startsWith("d:")?infoFor(DX[st.dx].m.slice(2)).cave:(BPR[DX[st.dx].b]||{}).cave)||[]});
+  ddx().filter(d=>d.sc>=7).forEach(d=>srcs.push({n:d.n,cave:infoFor(d.id).cave}));
+  srcs.forEach(x=>x.cave.forEach(c=>add(c,"Verdacht "+x.n)));
+  // Befundabhängige Kontraindikationen laut Begleitheft
+  const rules=[
+    [()=>sel("4-7").includes(2)||sel("4-10").includes(4),"Metoprolol: keine Anwendung bei Bradykardie < 60/min oder AV-Block II°/III°"],
+    [()=>sel("4-7").includes(1),"Salbutamol, Ipratropiumbromid: keine Anwendung bei symptomatischer Tachykardie / Tachyarrhythmie"],
+    [()=>sel("4-11").some(i=>i>=3),"Morphin, Fentanyl, Nalbuphin, Esketamin, Midazolam: keine Anwendung bei schwerer Bewusstseinsstörung (Sopor, Koma)"],
+    [()=>sel("4-3").includes(1),"Dimenhydrinat: keine Anwendung bei akuter Bronchialobstruktion"],
+    [()=>sel("9-1").includes(11),"Dimenhydrinat: keine Anwendung bei Krampfanfällen"],
+    [()=>gVis(2,9)&&sel("2-9")[0]===0,"Heparin: keine Anwendung bei Antikoagulation im therapeutischen Bereich (Ausnahme: BPR ACS)"],
+    [()=>sel("4-2").includes(2),"Morphin, Fentanyl, Nalbuphin: keine Anwendung bei Atemdepression"]];
+  rules.forEach(([c,t])=>{if(c())add(t,"Befund")});
+  return out;
+}
+function medWarnHtml(){const w=medWarnings(); if(!w.length)return "";
+  return `<div class="medwarn"><b>Achtung Medikation (laut Begleitheft)</b><ul>${w.map(x=>`<li class="${x.crit?"c":""}">${esc(x.t)} <small>· ${esc(x.src)}</small></li>`).join("")}</ul></div>`}
+function markChips(){
+  root.querySelectorAll(".chip[data-k][data-i]").forEach(c=>{const k=c.dataset.k,i=+c.dataset.i;
+    c.classList.toggle("pat",isPat(k,i)); if(k==="2-0")c.classList.add("amp","amp"+i)});
+  root.querySelectorAll(".catbtn").forEach(c=>c.classList.add("pat"));
+  root.querySelectorAll('.chip[data-k="6-6"]').forEach(c=>c.classList.add("gauge","g"+c.textContent.trim().slice(1)));
+}
+// Plausibilität O₂: Nasenbrille über 5 l/min / Maske unter 5 l/min
+function o2Warn(k){if(k!=="6-17")return ""; const f=sel("6-16")[0],a=sel("6-17")[0]; if(f==null||a==null)return "";
+  const lpm=[2,4,6,8,10,12,15][f]; if(a===0&&lpm>=5)return `<b class="warnline">Nasenbrille laut Begleitheft nur bis unter 5 l/min.</b>`;
+  if((a===1||a===2)&&lpm<5)return `<b class="warnline">Gesichtsmaske laut Begleitheft ab 5 l/min.</b>`; return ""}
 function pick(si,gi){const g=S[si].g[gi],i=sel(si+"-"+gi)[0];return i==null||(g.oif&&!g.oif(i))?"":g.o[i][1]}
 function list(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" und "+a[a.length-1]}
 // frag=true: ohne Satzpunkt (für Listen)
@@ -474,7 +669,8 @@ function groupText(si,gi,frag){
   if(!gOk(g))return "";
   if(g.fn){let x=g.fn(si)||""; if(x&&!frag&&!/[.!?]$/.test(x))x+="."; return x}
   if(g.m==="text"){const v=(st.txt[k]||"").trim();if(!v)return "";return frag?v.replace(/[.]$/,""):(/[.!?]$/.test(v)?v:v+".")}
-  const idx=sel(k); if(!idx.length)return "";
+  let idx=sel(k); if(!idx.length)return "";
+  if(si===4)idx=[...idx].sort((a,b)=>isPat(k,b)-isPat(k,a)); // Secondary: auffällige Befunde zuerst
   const parts=idx.map(i=>g.o[i][1]);
   if(g.m==="multi")return (g.p||"")+(frag?parts.join(", "):list(parts))+(g.s??(frag?"":"."));
   return (g.p||"")+parts[0]+(g.s||"");
@@ -485,10 +681,13 @@ function listLines(si){
     const fr=[]; let lastCat=null;
     s.g.forEach((g,gi)=>{
       if(g.L!==L||g.silent)return; const x=groupText(si,gi,true); if(!x)return;
-      if(g.cat){ if(lastCat===g.cat){fr[fr.length-1]+=", "+x} else {fr.push(g.cat+" "+x)} lastCat=g.cat }
-      else {fr.push(x); lastCat=null}
+      const p=grpPat(si,gi);
+      if(g.cat){ if(lastCat===g.cat){fr[fr.length-1].t+=", "+x; fr[fr.length-1].p||=p} else {fr.push({t:g.cat+" "+x,p})} lastCat=g.cat }
+      else {fr.push({t:x,p}); lastCat=null}
     });
-    if(fr.length)out.push(((s.list.out||{})[L]||L)+": "+fr.join("; "));
+    // Im Secondary Assessment stehen Auffälligkeiten vorne, unauffällige Befunde dahinter
+    if(si===4)fr.sort((a,b)=>b.p-a.p);
+    if(fr.length)out.push(((s.list.out||{})[L]||L)+": "+fr.map(f=>f.t).join("; "));
   });
   return out;
 }
@@ -508,7 +707,9 @@ function stuLines(si){
       (g.cats||[]).forEach(catTxt);
       idx.filter(i=>!g.o[i][2]&&!g.o[i][3]&&!g.o[i][4]).forEach(i=>f.push(g.o[i][1]));
     }
-    if(f.length)pos.push(g.r+": "+f.join(", ")); else if(st.ab&&st.ab[k])pos.push(g.r+": auffällig"); else neg.push(g.r);
+    const loc=locText(k), rl=g.r+(loc?" ("+loc+")":"");
+    if(f.length&&idx.includes(0))f.unshift("ohne Befund");
+    if(f.length)pos.push(rl+": "+f.join(", ")); else if(st.ab&&st.ab[k])pos.push(rl+": auffällig"); else neg.push(g.r);
   });
   const out=[...pos]; if(neg.length)out.push(list(neg)+" ohne Befund");
   return out;
@@ -524,15 +725,21 @@ function secText(si){
     return st.paras?head+":\n"+lines.join("\n"):head+": "+lines.join("; ")+".";
   }
   const t=[]; if(s.lead){const x=s.lead(si); if(x)t.push(x)}
+  if(s.tail){const x=s.tail(); if(x)t.push(x)}
   s.g.forEach((g,gi)=>{if(g.silent)return; const x=groupText(si,gi); if(x)t.push(x)});
   return t.join(" ");
 }
-function build(){
+function blocks(){
   const main=[],tail=[];
-  ORDER.forEach(si=>{const s=S[si],x=secText(si); if(x)(s.end?tail:main).push(x)});
-  const all=main.concat(tail); if(st.extra.trim())all.push(st.extra.trim());
-  return all.join(st.paras?"\n\n":" ");
+  ORDER.forEach(si=>{const s=S[si],x=secText(si); if(!x)return;
+    if(s.merge!=null){const tg=main.find(b=>b.id===String(s.merge)); if(tg){tg.t+=" "+x;return} main.push({id:String(s.merge),t:x});return}
+    (s.end?tail:main).push({id:String(si),t:x})});
+  // "Maßnahmen: Keine" nur zeigen, wenn sonst schon etwas eingetragen ist
+  const rest=main.concat(tail).filter(b=>b.t!=="Maßnahmen: Keine");
+  const all=rest.length||st.extra.trim()?main.concat(tail):[]; if(st.extra.trim())all.push({id:"extra",t:st.extra.trim()});
+  return all;
 }
+function build(){return blocks().map(b=>b.t).join(st.paras?"\n\n":" ")}
 
 
 // ---------- Verdachtsdiagnosen ----------
@@ -679,25 +886,25 @@ function dxButtons(b,medsKey,label){
   return kp+`<button type="button" class="mini" data-meds="${medsKey}" data-title="${esc(label)}">Medikamente</button>`;
 }
 function renderDdx(){
-  renderOwnDx();
+  renderOwnDx(); refreshRel();
+  const mw=medWarnHtml(); const a=document.getElementById("medwarn-side"); if(a)a.innerHTML=mw; const b2=document.getElementById("medwarn-inline"); if(b2)b2.innerHTML=mw;
   const box=document.getElementById("ddx"); if(!box)return;
   const l=ddx();
   if(!l.length){box.innerHTML=`<p class="ddxempty">Noch zu wenige Befunde für Vorschläge. Wähle z. B. Symptome, Auskultation oder EKG-Befund.</p>`;return}
-  box.innerHTML=`<div class="ddxwrap"><table class="ddxt"><thead><tr><th>Verdacht</th><th>Passende Befunde</th><th>Nachschlagen</th></tr></thead><tbody>${l.map(d=>{
+  box.innerHTML=`<div class="ddxlist">${l.map(d=>{
     const lv=d.sc>=7?3:d.sc>=5?2:1, lt=["","niedrig","mittel","hoch"][lv], inf=infoFor(d.id);
-    return `<tr><td><span class="lvl l${lv}" title="Übereinstimmung ${lt}" aria-label="Übereinstimmung ${lt}"><i></i><i></i><i></i></span>${esc(d.n)}</td><td>${d.hit.map(esc).join(", ")}</td><td class="ref"><div class="refbtns">${dxButtons(inf.b,"d:"+d.id,d.n)}</div></td></tr>`}).join("")}</tbody></table></div>`;
+    return `<div class="ddxrow"><div class="ddxhead"><span class="lvl l${lv}" title="Übereinstimmung ${lt}" aria-label="Übereinstimmung ${lt}"><i></i><i></i><i></i></span><b>${esc(d.n)}</b></div><div class="ddxhit">${d.hit.map(esc).join(", ")}</div><div class="refbtns">${dxButtons(inf.b,"d:"+d.id,d.n)}</div></div>`}).join("")}</div>`;
 }
 function renderOwnDx(){
   const sel=document.getElementById("ownDx"); if(!sel)return;
   if(!sel.options.length){
-    const groups={}; Object.entries(BPR).forEach(([k,b])=>(groups[b.g]=groups[b.g]||[]).push([k,b]));
-    sel.innerHTML=`<option value="">Eigene Verdachtsdiagnose wählen …</option>`+Object.entries(groups).map(([g,l])=>`<optgroup label="${esc(g)}">${l.sort((a,b)=>a[1].n.localeCompare(b[1].n,"de")).map(([k,b])=>`<option value="${k}">${esc(b.n)}</option>`).join("")}</optgroup>`).join("")+`<option value="__other">Andere (eintippen)</option>`;
+    sel.innerHTML=`<option value="">Eigene Verdachtsdiagnose wählen …</option>`+DXLIST.map(([g,l])=>`<optgroup label="${esc(g)}">${l.slice().sort((a,b)=>a[1].localeCompare(b[1],"de")).map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join("")}</optgroup>`).join("")+`<option value="__other">Andere (eintippen)</option>`;
   }
-  sel.value=st.dx||"";
+  sel.value=DX[st.dx]||st.dx==="__other"?st.dx:"";
   const t=document.getElementById("ownDxText"), act=document.getElementById("ownDxAct");
   t.hidden=st.dx!=="__other"; if(document.activeElement!==t)t.value=st.dxT||"";
-  const b=BPR[st.dx];
-  act.innerHTML=b?dxButtons(b,"b:"+st.dx,b.n):"";
+  const d=DX[st.dx];
+  act.innerHTML=d?dxButtons(d.b?BPR[d.b]:null,d.m,d.n):"";
 }
 
 
@@ -785,6 +992,64 @@ const DMAP={acs:"acs",aorta:"aorta",lae:"lae",obstr:"obstr",oedem:"oedem",pneu:"
 const DMEDS={abd:["Butylscopolamin","Paracetamol","Nalbuphin","Morphin","Fentanyl","Dimenhydrinat","Ondansetron"],pneu:["Sauerstoff","Vollelektrolytlösung"],sht:["Sauerstoff",...AN.slice(2)],fraktur:[...AN],
   hypoth:[]};
 const DCAVE={sht:["Tranexamsäure: bei isoliertem SHT / ICB nicht empfohlen","Esketamin: keine Anwendung bei gesteigertem Hirndruck","Glyceroltrinitrat: keine Anwendung bei V. a. erhöhten Hirndruck"]};
+const DXLIST=[
+ ["Herz / Kreislauf",[["acs","Akutes Koronarsyndrom (ACS)"],["aorta","Akutes Aortensyndrom"],["arter","Akuter arterieller Verschluss"],["hyp","Hypertensiver Notfall"],["brady","Instabile Bradykardie"],["tachy","Instabile Tachykardie"],["oedem","Kardiales Lungenödem"],["lae","Lungenarterienembolie"],["schock","Schock"],["synk","Synkope"]]],
+ ["Atmung",[["obstr","Bronchialobstruktion (Asthma / COPD)"],["afk","Fremdkörperaspiration"],["pneu","Pneumonie","dyspnoe","d:pneu"],["ptx","Pneumothorax"],["okind","Obstruktion obere Atemwege (Säugling / Kleinkind)"],["tracheo","Verlegtes Tracheostoma"]]],
+ ["Neurologie",[["krampf","Krampfanfall"],["stroke","Schlaganfall"]]],
+ ["Stoffwechsel, Infektion, Umwelt",[["abd","Akutes Abdomen","schmerz","d:abd"],["ana","Anaphylaxie"],["dehyd","Dehydratation"],["hitze","Hitzeschaden"],["hyper","Hyperglykämie"],["hypo","Hypoglykämie"],["hypoth","Hypothermie",null,"d:hypoth"],["intox","Intoxikation"],["co","Kohlenmonoxidvergiftung"],["sepsis","Sepsis"]]],
+ ["Trauma",[["becken","Beckenverletzung"],["fraktur","Extremitätenfraktur","trauma","d:fraktur"],["poly","Polytrauma","trauma","d:poly"],["sht","Schädel-Hirn-Trauma","trauma","d:sht"],["trauma","Sonstige Verletzung"],["ws","Wirbelsäulenverletzung"]]],
+ ["Geburt",[["geburt","Geburt"]]],
+ ["Reanimation",[["reaE","Herz-Kreislauf-Stillstand (Erwachsene)"],["reaK","Herz-Kreislauf-Stillstand (Kind)"],["nls","Herz-Kreislauf-Stillstand (Neugeborenes)"],["rosc","Zustand nach Reanimation (ROSC)"]]]
+];
+const DX={}; DXLIST.forEach(([g,l])=>l.forEach(([k,n,b,m])=>{const bk=b===undefined?k:b;DX[k]={n,b:bk,m:m||("b:"+bk)}}));
+// Freigabe laut Kompendium, Spalte "TNA - Bergisches Land". Angegeben ist die Mindestqualifikation;
+// ★ = vorabdelegiert für NotSan (freigegeben ohne Nachforderung). "" = kein Eintrag für TNA-BL.
+// c: abweichende Freigabe in einzelnen Behandlungspfaden (Schlüssel wie in BPR)
+const REL={
+ "Acetylsalicylsäure":{d:"TNA / NA"},
+ "Amiodaron":{d:"NotSan",c:{reaE:"RettAss",reaK:"RettAss"}},
+ "Atropin":{d:"NotSan"},
+ "Butylscopolamin":{d:"NotSan ★"},
+ "Dimenhydrinat":{d:"NotSan ★"},
+ "Dimetinden":{d:""},
+ "Epinephrin":{d:"RettAss",c:{brady:"NotSan"}},
+ "Esketamin":{d:"NotSan ★"},
+ "Fentanyl":{d:""},
+ "Furosemid":{d:"NotSan"},
+ "Glucagon":{d:"RettAss ★"},
+ "Glucose":{d:"RettAss ★"},
+ "Glyceroltrinitrat":{d:"NotSan",c:{oedem:"NotSan ★"}},
+ "Heparin":{d:"TNA / NA"},
+ "Ibuprofen":{d:"NotSan ★"},
+ "Ipratropiumbromid":{d:"RettAss ★"},
+ "Lidocain":{d:"NotSan"},
+ "Metoprolol":{d:"TNA / NA"},
+ "Midazolam":{d:"NotSan ★",c:{krampf:"RettAss ★"}},
+ "Morphin":{d:"NotSan ★",n:"Kinder: TNA / NA"},
+ "Nalbuphin":{d:"NotSan ★"},
+ "Naloxon":{d:"NotSan"},
+ "Ondansetron":{d:"NotSan ★"},
+ "Paracetamol":{d:"NotSan ★"},
+ "Prednisolon":{d:"NotSan ★",c:{ana:"NotSan"}},
+ "Salbutamol":{d:"RettAss ★"},
+ "Tranexamsäure":{d:"TNA / NA"},
+ "Urapidil":{d:"NotSan ★",c:{aorta:"TNA / NA"}},
+ "Vollelektrolytlösung":{d:"RettAss ★",c:{sepsis:"RettAss"}}
+};
+function relCode(med,ctx){const r=REL[med]; if(!r)return null; return ctx&&r.c&&r.c[ctx]!=null?r.c[ctx]:r.d}
+// aktueller Behandlungspfad: eigene Verdachtsdiagnose, sonst stärkster Vorschlag
+function relCtx(){if(DX[st.dx]&&DX[st.dx].b)return DX[st.dx].b; const t=ddx().find(d=>d.sc>=5); return t?DMAP[t.id]:null}
+function relBadge(med,ctx){
+  const code=relCode(med,ctx); if(code==null)return "";
+  const r=REL[med], star=code.includes("★"), base=code.replace("★","").trim();
+  let cls,txt;
+  if(!code){cls="rel-none";txt="keine Freigabe für TNA-BL"}
+  else if(/TNA \/ NA|Notarzt/.test(code)){cls="rel-na";txt="nur durch TNA / Notarzt"}
+  else if(star){cls="rel-ok";txt="freigegeben ohne Nachforderung"}
+  else {cls="rel-mid";txt="ab "+base+", mit Nachforderung TNA / NA"}
+  return `<span class="rel ${cls}" title="Kompendium, TNA - Bergisches Land${r.n?" · "+esc(r.n):""}"><b>TNA-BL: ${esc(code||"–")}</b> ${esc(txt)}${r.n?` · ${esc(r.n)}`:""}</span>`;
+}
+function refreshRel(){const c=relCtx(); document.querySelectorAll(".relrow[data-med]").forEach(el=>{const m=st.meds[+el.dataset.med]; el.innerHTML=m&&!m.o&&m.n?relBadge(m.n,c):""})}
 function infoFor(id){const k=DMAP[id],b=k?BPR[k]:null;return {b,m:DMEDS[id]||(b?b.m:[]),cave:DCAVE[id]||(b?b.cave||[]:[])}}
 
 // ---------- UI ----------
@@ -823,18 +1088,19 @@ function render(){
   const order=ORDER.filter(i=>!S[i].end).concat(ORDER.filter(i=>S[i].end),["extra"]);
   order.forEach(si=>{
     if(si!=="extra"&&(!visible(S[si].show)||(si===5&&st.docyou)))return;
-    num++; const n=String(num).padStart(2,"0");
-    const sec=document.createElement("section");
+    const mg=si!=="extra"&&S[si].merge!=null?root.querySelector(`section[data-si="${S[si].merge}"]`):null;
+    if(!mg)num++; const n=String(num).padStart(2,"0");
+    const sec=mg||document.createElement("section"); if(!mg)sec.dataset.si=si;
     if(si==="extra"){
       sec.innerHTML=`<h2><span class="n">${n}</span>Ergänzung</h2><textarea id="extra" placeholder="Alles, was nicht in die Bausteine passt …"></textarea>`;
       root.appendChild(sec); sec.querySelector("textarea").value=st.extra; return;
     }
     const s=S[si]; let lastL=null;
-    sec.innerHTML=`<h2><span class="n">${n}</span>${s.t}${s.stu?`<button type="button" class="chip allob" data-allob="${si}">Alle o. B.</button>`:""}</h2>`;
+    if(!mg)sec.innerHTML=`<h2><span class="n">${n}</span>${s.t}${s.stu?`<button type="button" class="chip allob" data-allob="${si}">Alle o. B.</button>`:""}</h2>`;
     const LK=s.list?Object.keys(s.list.L):[];
     s.g.map((g,gi)=>gi).sort((a,b)=>s.list?(LK.indexOf(s.g[a].L)-LK.indexOf(s.g[b].L))||a-b:a-b).forEach(gi=>{const g=s.g[gi];
       if(!gOk(g))return;
-      if(s.list&&g.L!==lastL){const h=document.createElement("div");h.className="letter";h.textContent=s.list.L[g.L];sec.appendChild(h);lastL=g.L}
+      if(s.list&&g.L!==lastL){const h=document.createElement("div");h.className="letter";{const nm=s.list.L[g.L].split(" – ").slice(1).join(" – ")||s.list.L[g.L]; h.innerHTML=`<span class="lb${g.L==="x"?" lbx":""}">${g.L}</span>${esc(nm)}`;}sec.appendChild(h);lastL=g.L}
       const key=si+"-"+gi,cur=sel(key),d=document.createElement("div");d.className="grp";
       const lblX=g.l==="NRS jetzt"?` (vorher ${nrsVor()})`:"";
       if(g.m==="action"){
@@ -849,12 +1115,12 @@ function render(){
           ${m.o?`<input class="txt" id="mn-${i}" data-med="${i}" data-f="n" placeholder="Medikament" value="${esc(m.n)}" aria-label="Anderes Medikament ${i+1}">`:""}
           <span class="dose"><input class="num" id="md-${i}" data-med="${i}" data-f="d" inputmode="decimal" placeholder="Dosis" value="${esc(m.d||"")}" aria-label="Dosis ${i+1}"><select class="medu" id="mu-${i}" data-med="${i}" aria-label="Einheit ${i+1}">${opt(UNITS,m.u||"mg")}</select></span>
           <select class="medr" id="mr-${i}" data-med="${i}" aria-label="Applikationsweg ${i+1}">${opt(routes,m.r||routes[0])}</select>
-          <button type="button" class="chip medt" data-med="${i}" aria-pressed="${!!m.t}">titriert</button><button type="button" class="chip medx" data-med="${i}" aria-label="Medikament entfernen">×</button></div>`}).join("")}<button type="button" class="chip medadd">+ Medikament</button></div>`;
+          <button type="button" class="chip medt" data-med="${i}" aria-pressed="${!!m.t}">titriert</button><button type="button" class="chip medx" data-med="${i}" aria-label="Medikament entfernen">×</button></div><div class="relrow" data-med="${i}">${!m.o&&m.n?relBadge(m.n,relCtx()):""}</div>`}).join("")}<button type="button" class="chip medadd">+ Medikament</button><div id="medwarn-inline">${medWarnHtml()}</div></div>`;
       }else if(g.m==="dropdown"){
         const cbx=i=>`<label class="ddopt"><input type="checkbox" class="ddcb" data-k="${key}" data-i="${i}"${cur.includes(i)?" checked":""}> ${esc(g.o[i][0])}</label>`;
         const ent=g.o.map((o,i)=>i).filter(i=>!g.o[i][3]&&!g.o[i][4]).map(i=>({l:g.o[i][0],h:cbx(i)}));
         (g.cats||[]).forEach(c=>{const on=!!(st.cat&&st.cat[key+":"+c.id])||cur.some(i=>g.o[i][3]===c.id);
-          ent.push({l:c.l,h:`<div class="ddgrp"><label class="ddopt"><input type="checkbox" class="ddcat" data-dcat="${key}|${c.id}"${on?" checked":""}> ${esc(c.l)} …</label><div class="ddsub" id="ddsub-${key}"${on?"":" hidden"}>${g.porder.map(cbx).join("")}</div></div>`})});
+          ent.push({l:c.l,h:`<div class="ddgrp"><label class="ddopt"><input type="checkbox" class="ddcat" data-dcat="${key}|${c.id}"${on?" checked":""}> ${esc(c.l)} …</label><div class="ddsub" id="ddsub-${key}"${on?"":" hidden"}>${g.porder.map(cbx).join("")}<div class="ddloc">${locRow(key,"z. B. rechter Unterbauch")}</div></div></div>`})});
         ent.sort((a,b)=>a.l.localeCompare(b.l,"de"));
         d.innerHTML=`<div class="lbl">${g.l}<small>mehrfach</small></div><details class="dd" id="dd-${key}"${ddOpen["dd-"+key]?" open":""}><summary>${ddSummary(g,cur,key)}</summary><div class="ddlist">${ent.map(x=>x.h).join("")}${g.own?`<label class="ddown" for="t-${key}-own">Weitere (eigene Eingabe)<input class="txt" id="t-${key}-own" data-t="${key}:own" placeholder="${key==="9-1"?"z. B. Ohrenschmerzen, Zittern":"z. B. anderes Präparat"}" value="${esc(st.txt[key+":own"]||"")}"></label>`:""}<button type="button" class="chip ddclose" data-ddclose="${key}">Fertig</button></div></details>`;
       }else if(g.m==="datetime"){
@@ -862,7 +1128,7 @@ function render(){
         d.innerHTML=`<label class="lbl" for="t-${key}">${g.l}<small>überschreibt „Seit“</small></label><div class="dtrow"><input type="datetime-local" class="txt dt" id="t-${key}" data-t="${key}" value="${iso}"><button type="button" class="chip" data-now="${key}">Jetzt</button>${v?`<button type="button" class="chip" data-clr="${key}" aria-label="Datum und Uhrzeit löschen">×</button>`:""}</div>`;
       }else if(s.stu){
         const cOn=c=>!!(st.cat&&st.cat[key+":"+c.id])||cur.some(i=>g.o[i][3]===c.id);
-        const ab=!!(st.ab&&st.ab[key])||cur.some(i=>!g.o[i][2])||(g.cats||[]).some(cOn);
+        const ko=g.keepOB||[], ab=!!(st.ab&&st.ab[key])||cur.some(i=>!g.o[i][2]&&!ko.includes(i))||(g.cats||[]).some(c=>c.id!=="d"&&cOn(c));
         const chip=i=>`<button type="button" class="chip" data-k="${key}" data-i="${i}" aria-pressed="${cur.includes(i)}">${g.o[i][0]}</button>`;
         const cats=(g.cats||[]).map(c=>`<div class="stucat"><button type="button" class="chip catbtn" data-cat="${key}|${c.id}" aria-pressed="${cOn(c)}">${c.l}</button>${cOn(c)?`<div class="chips stusub">${g.o.map((o,i)=>i).filter(i=>g.o[i][3]===c.id).map(chip).join("")}</div>`:""}</div>`).join("");
         const C=id=>g.cats.find(c=>c.id===id);
@@ -870,34 +1136,78 @@ function render(){
         const catBtn=(c,lab)=>`<button type="button" class="chip catbtn" data-cat="${key}|${c.id}" aria-pressed="${cOn(c)}">${lab||c.l}</button>`;
         let rest=g.o.map((o,i)=>i).filter(i=>!g.o[i][2]&&!g.o[i][3]&&!g.o[i][4]).map(chip).join("");
         let body=null;
+        const ynRow=()=>{const y=(g.lay||[]).find(x=>x&&x.yn!=null); if(!y)return ""; const c=C(y.no);
+          return `<div class="stucat stuyn"><div class="ynrow"><span class="ynl">${y.l}</span><div class="chips"><button type="button" class="chip" data-k="${key}" data-i="${y.yn}" aria-pressed="${cur.includes(y.yn)}">Ja</button>${catBtn(c,"Nein")}</div></div>${kids(c)}</div>`};
         if(g.lay){
           body=g.lay.map(x=>{
             if(typeof x==="string"){const c=C(x);return `<div class="stucat">${catBtn(c)}${kids(c)}</div>`}
             if(x.row){const cs=x.row.filter(y=>typeof y==="string").map(C);return `<div class="stucat"><div class="chips">${x.row.map(y=>typeof y==="string"?catBtn(C(y)):chip(y)).join("")}</div>${cs.map(kids).join("")}</div>`}
-            if(x.yn!=null){const c=C(x.no);return `<div class="stucat stuyn"><div class="ynrow"><span class="ynl">${x.l}</span><div class="chips"><button type="button" class="chip" data-k="${key}" data-i="${x.yn}" aria-pressed="${cur.includes(x.yn)}">Ja</button>${catBtn(c,"Nein")}</div></div>${kids(c)}</div>`}
+            if(x.yn!=null){return ""}
+            if(x.ynX!=null){const c=C(x.no);return `<div class="stucat stuyn"><div class="ynrow"><span class="ynl">${x.l}</span><div class="chips"><button type="button" class="chip" data-k="${key}" data-i="${x.yn}" aria-pressed="${cur.includes(x.yn)}">Ja</button>${catBtn(c,"Nein")}</div></div>${kids(c)}</div>`}
             return "";}).join("");
         }
-        d.innerHTML=`<div class="lbl">${g.l}</div><div class="stuwrap"><div class="chips"><button type="button" class="chip" data-k="${key}" data-i="0" aria-pressed="${cur.includes(0)}">o. B.</button><button type="button" class="chip abbtn" data-ab="${key}" aria-pressed="${ab}">Auffällig</button></div>${ab?`<div class="stufind">${body!=null?body:cats+(rest?`<div class="chips">${rest}</div>`:"")}</div>`:""}</div>`;
+        d.innerHTML=`<div class="lbl">${g.l}</div><div class="stuwrap"><div class="chips"><button type="button" class="chip" data-k="${key}" data-i="0" aria-pressed="${cur.includes(0)}">o. B.</button><button type="button" class="chip abbtn" data-ab="${key}" aria-pressed="${ab}">Auffällig</button></div>${ab?`<div class="stufind">${locRow(key)}${body!=null?body:cats+(rest?`<div class="chips">${rest}</div>`:"")}</div>`:""}${ynRow()}</div>`;
       }else if(g.m==="text"){
         d.innerHTML=`<label class="lbl" for="t-${key}">${g.l}<small>Freitext</small></label><input class="txt" id="t-${key}" data-t="${key}" placeholder="${esc(g.ph||"")}" value="${esc(st.txt[key]||"")}">`;
       }else{
         const open=!g.more||!!moreOpen[key];
-        const shown=g.o.map((o,i)=>[o,i]).filter(([o,i])=>(!g.oif||g.oif(i))&&(open||i<g.more||cur.includes(i)));
-        d.innerHTML=`<div class="lbl">${g.l}${lblX}<small>${g.m==="multi"?"mehrfach":"einfach"}</small></div><div class="chips">${shown.map(([o,i])=>`<button type="button" class="chip" data-k="${key}" data-i="${i}" aria-pressed="${cur.includes(i)}">${o[0]}</button>`).join("")}${g.more?`<button type="button" class="chip morebtn" data-more="${key}" aria-expanded="${open}">${open?"Weniger ▴":"Weitere ▾"}</button>`:""}</div>`;
+        let shown=g.o.map((o,i)=>[o,i]).filter(([o,i])=>(!g.oif||g.oif(i))&&(open||i<g.more||cur.includes(i)));
+        if(g.dorder)shown=g.dorder.map(i=>shown.find(x=>x[1]===i)).filter(Boolean);
+        d.innerHTML=`<div class="lbl">${g.l}${lblX}<small>${g.m==="multi"?"mehrfach":"einfach"}</small></div><div class="chips">${g.hint?`<div class="ghint">${esc(g.hint)}${o2Warn(key)}</div>`:""}${shown.map(([o,i])=>`<button type="button" class="chip" data-k="${key}" data-i="${i}" aria-pressed="${cur.includes(i)}">${o[0]}</button>`).join("")}${g.more?`<button type="button" class="chip morebtn" data-more="${key}" aria-expanded="${open}">${open?"Weniger ▴":"Weitere ▾"}</button>`:""}</div>`;
       }
       sec.appendChild(d);
     });
-    root.appendChild(sec);
+    if(!mg)root.appendChild(sec);
   });
-  const hb=document.createElement("button");hb.type="button";hb.className="btn handbtn";hb.id="openHandover";hb.textContent="Übergabe vorbereiten (SINNHAFT)";
-  root.appendChild(hb);
+  markChips();
+  applyPage();
   document.getElementById("paras").checked=st.paras;
   document.getElementById("docyou").checked=!!st.docyou;
   update();
 }
+// ---------- Seiten (ein Abschnitt pro Seite) ----------
+const SHORT={0:"Auffindesituation",1:"Auffinden",9:"Beschwerden",2:"Primary",3:"STU",4:"Secondary",5:"SAMPLER",6:"Maßnahmen",7:"Transport",8:"Aufklärung",extra:"Ergänzung",text:"Text"};
+const mqMobile=window.matchMedia("(max-width:860px)");
+let page=null;
+function stepIds(){const ids=[...root.querySelectorAll("section")].map(x=>x.dataset.si); if(mqMobile.matches)ids.push("text"); return ids}
+function stepDone(id){if(id==="extra")return !!st.extra.trim(); if(id==="text")return false; return !!secText(+id)||S.some((x,i)=>x.merge===+id&&secText(i))}
+function renderSteps(){
+  const ids=stepIds(), list=document.getElementById("steplist"); if(!list)return;
+  const real=ids.filter(i=>i!=="text"), done=real.filter(stepDone).length;
+  document.getElementById("stepprog").style.width=(real.length?done/real.length*100:0)+"%";
+  const req=new Set(missing().map(m=>String(m[0]))), amp=sel("2-0")[0];
+  list.innerHTML=ids.map((id,n)=>{const d=stepDone(id),c=id===page,r=!d&&req.has(id);
+    const a=id==="2"&&amp!=null?" amp"+amp:"";
+    return `<button type="button" class="step${c?" cur":""}${d?" done":""}${r?" req":""}${a}" data-step="${id}" aria-current="${c?"step":"false"}"${r?' title="Pflichtangabe fehlt"':""}><span class="sn">${id==="text"?"✎":r?"!":d?"✓":n+1}</span><span class="sl">${SHORT[id]}</span></button>`}).join("");
+  const cur=list.querySelector(".cur"); if(cur){const l=list.getBoundingClientRect(),r=cur.getBoundingClientRect(); if(r.left<l.left||r.right>l.right)list.scrollLeft+=r.left-l.left-l.width/2+r.width/2}
+}
+function applyPage(){
+  const ids=stepIds(); if(!ids.includes(page))page=ids[0];
+  try{localStorage.setItem(KEY+":page",page)}catch(e){}
+  root.querySelectorAll("section").forEach(x=>x.hidden=x.dataset.si!==page);
+  document.querySelector("aside").classList.toggle("mhide",mqMobile.matches&&page!=="text");
+  root.querySelectorAll(".pnav").forEach(x=>x.remove());
+  const sec=root.querySelector(`section[data-si="${page}"]`);
+  if(sec){const i=ids.indexOf(page),prev=ids[i-1],next=ids[i+1];
+    const nav=document.createElement("div");nav.className="pnav";
+    nav.innerHTML=`${prev!=null?`<button type="button" class="btn" data-step="${prev}">‹ ${SHORT[prev]}</button>`:"<span></span>"}${next!=null?`<button type="button" class="btn primary" data-step="${next}">${next==="text"?"Zum Text":SHORT[next]} ›</button>`:""}`;
+    sec.appendChild(nav)}
+  renderSteps();
+}
+function setPage(id){page=String(id);applyPage();window.scrollTo({top:0})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-step]"); if(b)setPage(b.dataset.step)});
+mqMobile.addEventListener("change",applyPage);
+try{page=localStorage.getItem(KEY+":page")}catch(e){}
+let lastBlocks=null;
+document.addEventListener("click",e=>{const j=e.target.closest("[data-jump]"); if(!j)return; const s=getSelection(); if(s&&!s.isCollapsed)return; if(stepIds().includes(j.dataset.jump))setPage(j.dataset.jump)});
 function update(){
-  const t=build(); document.getElementById("out").textContent=t;
-  document.getElementById("count").textContent=t.length+" Zeichen"; save(); renderDdx();
+  const bl=blocks(), t=bl.map(b=>b.t).join(st.paras?"\n\n":" "), out=document.getElementById("out");
+  const terms=patTerms(), tag=st.paras?"div":"span";
+  out.classList.toggle("inline",!st.paras);
+  out.innerHTML=bl.map(b=>`<${tag} class="ob${lastBlocks&&lastBlocks[b.id]!==b.t?" chg":""}" data-jump="${b.id}">${st.paras&&SHORT[b.id]?`<span class="otag">${SHORT[b.id]}</span>`:""}${fmtBlock(b.t,terms)}</${tag}>`).join(st.paras?"":" ");
+  lastBlocks=Object.fromEntries(bl.map(b=>[b.id,b.t]));
+  const ch=out.querySelector(".chg"); if(ch&&!mqMobile.matches){const o=out.getBoundingClientRect(),r=ch.getBoundingClientRect(); if(r.top<o.top||r.bottom>o.bottom)out.scrollTop+=r.top-o.top-20}
+  document.getElementById("count").textContent=t.length+" Zeichen"; save(); renderDdx(); renderSteps();
 }
 root.addEventListener("click",e=>{
   const m=e.target.closest(".medt,.medx,.medadd");
@@ -907,12 +1217,15 @@ root.addEventListener("click",e=>{
     render(); return}
   const dc=e.target.closest("[data-ddclose]");
   if(dc){const d=document.getElementById("dd-"+dc.dataset.ddclose); if(d){d.open=false;ddOpen[d.id]=false;d.querySelector("summary").focus()} return}
+  const sdb=e.target.closest("[data-side]");
+  if(sdb){const [k,v]=sdb.dataset.side.split("|"); st.side=st.side||{}; st.side[k]=st.side[k]===v?"":v;
+    const y=sdb.getBoundingClientRect().top; render(); const nb=root.querySelector(`[data-side="${k}|${v}"]`); if(nb){window.scrollBy(0,nb.getBoundingClientRect().top-y);nb.focus({preventScroll:true})} return}
   const nw=e.target.closest("[data-now]"),cl=e.target.closest("[data-clr]");
   if(nw||cl){const k=(nw||cl).dataset.now||(nw||cl).dataset.clr;
     if(nw){const t=new Date(),p=n=>String(n).padStart(2,"0");st.txt[k]=t.getFullYear()+"-"+p(t.getMonth()+1)+"-"+p(t.getDate())+"T"+p(t.getHours())+":"+p(t.getMinutes())} else delete st.txt[k];
     render(); return}
   const ao=e.target.closest("[data-allob]");
-  if(ao){const si=+ao.dataset.allob; st.ab=st.ab||{}; S[si].g.forEach((g,gi)=>{const k=si+"-"+gi; if(!sel(k).some(i=>!g.o[i][2])&&!st.ab[k])st.sel[k]=[0]}); document.getElementById("exampleNote").hidden=true; render(); return}
+  if(ao){const si=+ao.dataset.allob; st.ab=st.ab||{}; S[si].g.forEach((g,gi)=>{const k=si+"-"+gi,ko=g.keepOB||[]; if(!sel(k).some(i=>!g.o[i][2]&&!ko.includes(i))&&!st.ab[k]&&!(g.cats||[]).some(c=>st.cat&&st.cat[k+":"+c.id]))st.sel[k]=[0,...sel(k).filter(i=>ko.includes(i))]}); document.getElementById("exampleNote").hidden=true; render(); return}
   const cb2=e.target.closest("[data-cat]");
   if(cb2){const [k,id]=cb2.dataset.cat.split("|"),[si,gi]=k.split("-").map(Number),g=S[si].g[gi]; st.cat=st.cat||{};
     const on=!!st.cat[k+":"+id]||sel(k).some(i=>g.o[i][3]===id);
@@ -939,7 +1252,7 @@ root.addEventListener("click",e=>{
   if(g.m==="multi"){
     cur=cur.includes(i)?cur.filter(x=>x!==i):[...cur,i].sort((a,b)=>a-b);
     // STU: "o. B." und Befunde schließen sich aus
-    if(S[si].stu&&cur.includes(i)) cur=g.o[i][2]?[i]:cur.filter(x=>!g.o[x][2]);
+    if(S[si].stu&&cur.includes(i)){const ko=g.keepOB||[]; cur=g.o[i][2]?[i,...cur.filter(x=>ko.includes(x))]:ko.includes(i)?cur:cur.filter(x=>!g.o[x][2])}
     if(S[si].stu&&g.o[i][2]){if(st.ab)st.ab[k]=false; if(st.cat)(g.cats||[]).forEach(c=>delete st.cat[k+":"+c.id])}
     // exklusive Option (z. B. pDMS intakt) schließt die zugehörige Kategorie
     (g.cats||[]).forEach(c=>{if(c.ex===i&&cur.includes(i)){st.cat=st.cat||{};delete st.cat[k+":"+c.id];cur=cur.filter(x=>g.o[x][3]!==c.id)}});
@@ -969,7 +1282,7 @@ root.addEventListener("input",e=>{
   update();
 });
 function lineOf(si,L){const l=S[si].list?listLines(si).find(x=>x.startsWith(((S[si].list.out||{})[L]||L)+": ")):null;return l?l.slice(l.indexOf(": ")+2):""}
-function ownDxName(){return st.dx==="__other"?(st.dxT||"").trim():BPR[st.dx]?BPR[st.dx].n:""}
+function ownDxName(){return st.dx==="__other"?(st.dxT||"").trim():DX[st.dx]?DX[st.dx].n:""}
 function handover(){
   const SY=symParts(9).join(", "),ON=[sinceText()&&"seit "+sinceText(),pick(9,2)].filter(Boolean).join(", "),EV=lineOf(5,"E"),AL=lineOf(5,"A"),ME=lineOf(5,"M"),PG=lineOf(5,"P");
   const auff=S[1].lead(1), prim=S[2].lead(2);
@@ -1018,19 +1331,20 @@ document.getElementById("ovClose").onclick=closeOv;
 document.getElementById("openQs").onclick=()=>openOv("questions");
 document.getElementById("ov").addEventListener("click",e=>{if(e.target.id==="ov")closeOv()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.getElementById("ov").hidden)closeOv()});
-root.addEventListener("click",e=>{if(e.target.closest("#openHandover"))openOv("handover");const a=e.target.closest(".actbtn");if(a)openOv(a.dataset.act)});
+document.addEventListener("click",e=>{if(e.target.closest("#openHandover"))openOv("handover");const a=e.target.closest(".actbtn");if(a)openOv(a.dataset.act)});
 
 // ---------- Medikamente aus dem Begleitheft ----------
 function openMeds(key,title){
   let m,cave,nb;
-  if(key.startsWith("d:")){const inf=infoFor(key.slice(2));m=inf.m;cave=inf.cave;nb=inf.b&&inf.b.nb}
-  else {const b=BPR[key.slice(2)];m=b.m;cave=b.cave||[];nb=b.nb}
+  let ctx=null;
+  if(key.startsWith("d:")){const inf=infoFor(key.slice(2));m=inf.m;cave=inf.cave;nb=inf.b&&inf.b.nb;ctx=DMAP[key.slice(2)]}
+  else {const b=BPR[key.slice(2)]||{m:[]};m=b.m;cave=b.cave||[];nb=b.nb;ctx=key.slice(2)}
   showOv("Medikamente: "+title,"Laut Begleitheft Medikamente 2026. Dosierungen für Erwachsene, gekürzt. Kontraindikationen, Altersgrenzen und Kinderdosen immer im Begleitheft prüfen.",()=>{
     const body=document.getElementById("ovBody");
     let h="";
     if(cave.length)h+=`<div class="cave"><b>Achtung laut Begleitheft</b><ul>${cave.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></div>`;
     if(!m.length)h+=`<p class="ddxempty">Für dieses Krankheitsbild führt das Begleitheft keine spezifischen Medikamente. Vorgehen laut Behandlungspfad im Kompendium.</p>`;
-    h+=m.map(n=>{const x=BH[n];return `<div class="medcard"><div class="medhead"><h3>${esc(n)}</h3><button type="button" class="mini" data-pdf="begl" data-page="${x[0]}" data-title="${esc(n)}">Begleitheft S. ${x[0]}</button></div><p><span class="k2">Indikation</span>${esc(x[1])}</p><p><span class="k2">Dosierung</span>${esc(x[2])}</p></div>`}).join("");
+    h+=m.map(n=>{const x=BH[n];return `<div class="medcard"><div class="medhead"><h3>${esc(n)}</h3>${relBadge(n,ctx)}<button type="button" class="mini" data-pdf="begl" data-page="${x[0]}" data-title="${esc(n)}">Begleitheft S. ${x[0]}</button></div><p><span class="k2">Indikation</span>${esc(x[1])}</p><p><span class="k2">Dosierung</span>${esc(x[2])}</p></div>`}).join("");
     if(nb)h+=`<div class="medcard"><div class="medhead"><h3>${nb===68?"NIV / CPAP":"Reversible Ursachen / ROSC"}</h3><button type="button" class="mini" data-pdf="begl" data-page="${nb}" data-title="Begleitheft">Begleitheft S. ${nb}</button></div></div>`;
     body.innerHTML=h;
   });
@@ -1090,7 +1404,7 @@ document.addEventListener("click",e=>{
   const z=e.target.closest("[data-zoom]"); if(z&&view){view.zoom=Math.max(.6,Math.min(3,view.zoom+(+z.dataset.zoom)*.4));drawPdf()}
 });
 document.addEventListener("change",async e=>{
-  if(e.target.id==="ownDx"){st.dx=e.target.value;if(st.dx!=="__other")st.dxT="";save();renderOwnDx();if(st.dx==="__other")document.getElementById("ownDxText").focus();return}
+  if(e.target.id==="ownDx"){st.dx=e.target.value;if(st.dx!=="__other")st.dxT="";save();renderDdx();if(st.dx==="__other")document.getElementById("ownDxText").focus();return}
   if(e.target.id!=="pdfPick"||!view)return;
   const f=e.target.files&&e.target.files[0]; if(!f)return;
   const buf=await f.arrayBuffer(); pdfMem[view.w]=buf; delete pdfDoc[view.w]; view.page=null;
@@ -1099,30 +1413,98 @@ document.addEventListener("change",async e=>{
 document.addEventListener("input",e=>{if(e.target.id==="ownDxText"){st.dxT=e.target.value;save()}});
 
 document.getElementById("docyou").addEventListener("change",e=>{st.docyou=e.target.checked;render()});
+// Nachtmodus: erzwingt das dunkle Design, unabhängig von der Geräteeinstellung
+function setNight(on){if(on)document.documentElement.setAttribute("data-theme","dark");else document.documentElement.removeAttribute("data-theme");try{localStorage.setItem("rd-night",on?"1":"0")}catch(e){}}
+(()=>{let on=false;try{on=localStorage.getItem("rd-night")==="1"}catch(e){} document.getElementById("night").checked=on; if(on)setNight(true)})();
+document.getElementById("night").addEventListener("change",e=>setNight(e.target.checked));
 document.getElementById("paras").addEventListener("change",e=>{st.paras=e.target.checked;update()});
-function reset(){st={sel:{},txt:{},meds:[],q:{},dx:"",dxT:"",ab:{},cat:{},extra:"",paras:st.paras,docyou:st.docyou};document.getElementById("exampleNote").hidden=true;render();window.scrollTo({top:0})}
-document.getElementById("reset").onclick=reset;
+function reset(){page=null;st={sel:{},txt:{},meds:[],q:{},dx:"",dxT:"",ab:{},cat:{},side:{},extra:"",paras:st.paras,docyou:st.docyou};document.getElementById("exampleNote").hidden=true;render();window.scrollTo({top:0})}
+// Zweiter Tipp innerhalb von 4 s bestätigt das Löschen
+function armReset(btn,label){let t=null;btn.onclick=()=>{
+  if(btn.classList.contains("armed")){clearTimeout(t);btn.classList.remove("armed");btn.textContent=label;reset();return}
+  btn.classList.add("armed");btn.textContent="Wirklich löschen?";t=setTimeout(()=>{btn.classList.remove("armed");btn.textContent=label},4000)}}
+armReset(document.getElementById("reset"),"Neuer Einsatz");
 document.getElementById("reset2").onclick=reset;
-async function copy(){
-  const t=build(),toast=document.getElementById("toast");
+function missing(){
+  const m=[];
+  if(!sel("8-0").length)m.push([8,"Aufklärung & Einwilligung (BGB § 630e/d)"]);
+  if(!sel("7-0").length)m.push([7,"Transport erfolgt?"]);
+  else if(sel("7-0")[0]===1&&!sel("7-7").length)m.push([7,"Ambulant / Transportverweigerung"]);
+  if(!sel("9-1").length&&!((st.txt||{})["9-1:own"]||"").trim()&&!(st.cat&&st.cat["9-1:p"]))m.push([9,"Beschwerden (Symptome)"]);
+  return m;
+}
+async function copy(force){
+  const t=build(),toast=document.getElementById("toast"),chk=document.getElementById("chk");
   if(!t){toast.textContent="Noch kein Text zum Kopieren.";return}
+  const m=force===true?[]:missing();
+  if(m.length){
+    chk.innerHTML=`<b>Noch offen:</b><ul>${m.map(([si,l])=>`<li><button type="button" class="linkbtn" data-goto="${si}">${esc(l)}</button></li>`).join("")}</ul><div class="row"><button type="button" class="btn" id="copyForce">Trotzdem kopieren</button></div>`;
+    chk.hidden=false; chk.scrollIntoView({behavior:"smooth",block:"nearest"}); return}
+  chk.hidden=true;
   try{await navigator.clipboard.writeText(t);toast.textContent="Kopiert. Jetzt im Protokoll einfügen."}
   catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById("out"));const s=getSelection();s.removeAllRanges();s.addRange(r);toast.textContent="Text ist markiert. Bitte manuell kopieren."}
   setTimeout(()=>toast.textContent="",3500);
 }
-document.getElementById("copy").onclick=copy;
-document.getElementById("copy2").onclick=async()=>{await copy();document.getElementById("out").scrollIntoView({behavior:"smooth",block:"center"})};
-document.getElementById("jump").onclick=()=>document.getElementById("out").scrollIntoView({behavior:"smooth",block:"center"});
+document.getElementById("copy").onclick=()=>copy();
+document.addEventListener("click",e=>{
+  if(e.target.closest("#copyForce")){copy(true);return}
+  const gt=e.target.closest("[data-goto]"); if(gt){document.getElementById("chk").hidden=true; setPage(gt.dataset.goto)}
+});
+document.getElementById("copy2").onclick=async()=>{await copy();if(!document.getElementById("chk").hidden)setPage("text")};
+document.getElementById("jump").onclick=()=>setPage("text");
 
+function showUpdate(){const u=document.getElementById("upd"); if(u)u.hidden=false}
+document.getElementById("updBtn").onclick=()=>location.reload();
+// ---------- Vorlagen für typische Einsätze ----------
+const NORM2={"4-0":[0],"4-1":[0],"4-2":[0],"4-3":[0],"4-4":[0],"4-5":[0],"4-6":[0],"4-7":[0],"4-11":[0],"4-12":[0],"4-14":[0],"4-15":[0],"4-18":[0],"4-19":[0]};
+const TPL=[
+ {n:"Sturz im Pflegeheim, ohne Verletzung", d:"Stolpersturz, wach, kein Kopfanprall, STU o. B., ambulant",
+  sel:{"0-0":[1],"1-0":[1],"1-1":[1],"1-2":[1],"9-0":[1],"2-0":[0],"2-3":[0],"2-4":[0],"2-5":[0],"2-6":[0],"2-7":[0],"2-8":[1],"2-9":[1],
+   "3-0":[0],"3-1":[0],"3-2":[0],"3-3":[0],"3-4":[0,9],"3-5":[0],...NORM2,"4-8":[1],"4-20":[0],"5-1":[0],"5-2":[0],"7-0":[1],"7-7":[0],"8-0":[0]}},
+ {n:"Hypoglykämie, ambulant versorgt", d:"Desorientiert, hypoglykäm, Glucose i.v., Besserung",
+  sel:{"0-0":[0],"1-0":[0],"1-1":[2],"1-2":[0],"9-1":[6,15],"9-2":[0],"2-0":[1],"2-1":[3],"2-3":[1],...NORM2,"4-11":[1],"4-14":[1],"4-8":[1],"5-1":[0],"5-2":[0],"5-3":[2],
+   "6-5":[1],"6-6":[1],"6-9":[0],"6-13":[0],"6-15":[0],"7-0":[1],"7-7":[0],"8-0":[0]},
+  meds:[{n:"Glucose",d:"8",u:"g",r:"i.v.",t:false}]},
+ {n:"Brustschmerz / ACS, Transport CPU", d:"12-Kanal-EKG, Zugang, ASS und Heparin, liegend in die CPU",
+  sel:{"0-0":[0],"1-0":[0],"1-1":[2],"9-1":[0,2],"9-2":[0],"9-3":[1],"2-0":[1],"2-3":[1],...NORM2,"4-8":[0],"4-9":[1],"4-10":[0],"4-20":[6],"5-1":[0],"5-2":[0],"5-3":[0,1],
+   "6-5":[1],"6-6":[2],"6-9":[0],"6-13":[0],"7-0":[0],"7-1":[1],"7-2":[1],"7-3":[0],"7-4":[0],"7-5":[1],"7-6":[0],"8-0":[0]},
+  meds:[{n:"Acetylsalicylsäure",d:"250",u:"mg",r:"i.v.",t:false},{n:"Heparin",d:"5000",u:"I.E.",r:"i.v.",t:false}]},
+ {n:"Krampfanfall, postiktal", d:"Somnolent, Zungenbiss, Transport neurologisch",
+  sel:{"0-0":[0],"1-0":[1],"1-1":[1],"1-2":[0],"9-1":[11],"9-2":[0],"9-3":[0],"2-0":[1],"2-3":[1],...NORM2,"4-11":[2],"4-8":[1],"5-1":[0],"5-2":[0],
+   "7-0":[0],"7-1":[1],"7-2":[5],"7-3":[0],"7-4":[2],"7-5":[0],"7-6":[0],"8-0":[1]}, q:{zunge:1,zuck:1}},
+ {n:"Transportverweigerung", d:"Untersuchung unauffällig, Pat. lehnt Transport ab und unterschreibt",
+  sel:{"0-0":[0],"1-0":[0],"1-1":[2],"2-0":[0],"2-3":[1],...NORM2,"4-8":[1],"5-1":[0],"5-2":[0],"7-0":[1],"7-7":[1],"7-8":[0],"8-0":[3]}}
+];
+function hasData(){return Object.values(st.sel).some(v=>v&&v.length)||st.meds.some(m=>(m.n||"").trim())||!!st.extra.trim()}
+function tplView(){
+  document.getElementById("ovBody").innerHTML=`<div class="tpllist">${TPL.map((t,i)=>`<div class="tplrow"><div><h3>${esc(t.n)}</h3><p>${esc(t.d)}</p></div><button type="button" class="btn primary" data-tpl="${i}">Laden</button></div>`).join("")}</div>`;
+}
+OV.templates=["Vorlagen","Lädt einen typischen Einsatz als Startpunkt. Danach alles prüfen und anpassen. Ersetzt den aktuellen Einsatz.",tplView];
+document.getElementById("tplBtn").onclick=()=>openOv("templates");
+document.getElementById("ovBody").addEventListener("click",e=>{
+  const b=e.target.closest("[data-tpl]"); if(!b)return;
+  if(hasData()&&!b.classList.contains("armed")){b.classList.add("armed");b.textContent="Ersetzen?";setTimeout(()=>{b.classList.remove("armed");b.textContent="Laden"},4000);return}
+  const t=TPL[+b.dataset.tpl];
+  st={sel:JSON.parse(JSON.stringify(t.sel)),txt:{},meds:JSON.parse(JSON.stringify(t.meds||[])),q:{...(t.q||{})},dx:"",dxT:"",ab:{},cat:{},side:{},extra:"",paras:st.paras,docyou:st.docyou};
+  document.getElementById("exampleNote").hidden=true; page=null; closeOv(); render(); window.scrollTo({top:0});
+});
 const saved=load();
-if(saved&&saved.sel){st=Object.assign({sel:{},txt:{},meds:[],q:{},dx:"",dxT:"",ab:{},cat:{},extra:"",paras:true},saved);
+if(saved&&saved.sel){st=Object.assign({sel:{},txt:{},meds:[],q:{},dx:"",dxT:"",ab:{},cat:{},side:{},extra:"",paras:true},saved);
   // ältere Stände: Symptome aus SAMPLER übernehmen
   if(st.sel["5-0"]&&!st.sel["9-1"]){st.sel["9-1"]=st.sel["5-0"];delete st.sel["5-0"]}
   if(st.sel["5-5"]&&!st.sel["9-2"]){const o=st.sel["5-5"][0];if(o===0)st.sel["9-2"]=[0];if(o===3)st.sel["9-2"]=[1];if(o===1)st.sel["9-3"]=[1];if(o===2)st.sel["9-3"]=[2];delete st.sel["5-5"]}}else{st=JSON.parse(JSON.stringify(EXAMPLE));document.getElementById("exampleNote").hidden=false}
 render();
 
-// Offline-Speicher registrieren
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+// Offline-Speicher registrieren und auf neue Versionen prüfen
+if("serviceWorker" in navigator){
+  const hadCtrl=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(hadCtrl)showUpdate()});
+  window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(reg=>{
+    const chk=()=>reg.update().catch(()=>{});
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});
+    setInterval(chk,30*60*1000);
+  }).catch(()=>{}));
+}
 </script>
 
 </body>
