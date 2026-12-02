@@ -98,7 +98,49 @@ aside h2{margin:0;font-size:1rem;font-weight:600;display:flex;justify-content:sp
 .sh.crm h3::after{content:"CRM";font-size:.66rem;letter-spacing:.06em;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 4px;margin-left:8px;vertical-align:2px}
 .wip{background:var(--note);color:var(--note-ink);border-radius:8px;padding:10px 12px;font-size:.9rem;margin:0 0 8px}
 .crit{margin:6px 0 0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;font-size:.95rem}
-.ddxbox{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.vitgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;min-width:0}
+.vit{display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.vin{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding-right:10px}
+.vin:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.vin input.txt{border:0;background:transparent;box-shadow:none;outline:none;flex:1;min-width:0;font-size:1.05rem;font-variant-numeric:tabular-nums;padding:9px 10px;width:100%}
+.vin em{font-style:normal;color:var(--muted);font-weight:500;font-size:.8rem;white-space:nowrap}
+.vit.ab span:first-child{color:var(--crit)}
+.vit.ab .vin{border-color:var(--crit);background:color-mix(in srgb,var(--crit) 7%,var(--surface))}
+.srbox{display:flex;flex-direction:column;gap:8px}
+.srbox h2{margin:0;font-size:1rem;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.srpill{font-size:.72rem;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--line);color:var(--ink);white-space:nowrap}
+.srpill.hit{background:var(--crit);color:var(--crit-ink)}
+.srpill.warn{background:var(--amber);color:var(--amber-ink)}
+.srstat{border-radius:8px;padding:7px 10px;font-size:.84rem;border:1px solid var(--line);background:var(--surface)}
+.srstat b{display:block}
+.srstat.hit{border-color:var(--crit);background:color-mix(in srgb,var(--crit) 10%,var(--surface))}
+.srstat.hit b{color:var(--crit)}
+.srstat.warn{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 12%,var(--surface))}
+.srnote{margin:0;font-size:.82rem;color:var(--muted)}
+.srgrp{display:flex;flex-direction:column;gap:3px}
+.srgrp h3{margin:6px 0 0;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.sri{display:flex;align-items:flex-start;gap:7px;width:100%;text-align:left;font:inherit;font-size:.82rem;line-height:1.3;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:5px 8px;cursor:pointer;min-height:34px}
+.sri i{flex:none;width:16px;height:16px;border-radius:4px;border:1.5px solid var(--muted);margin-top:1px;display:grid;place-items:center;font-style:normal;font-size:.7rem;line-height:1}
+.sri[aria-pressed="true"]{border-color:var(--crit);background:color-mix(in srgb,var(--crit) 8%,var(--surface))}
+.sri[aria-pressed="true"] i{background:var(--crit);border-color:var(--crit);color:var(--crit-ink)}
+.sri[aria-pressed="true"] i::after{content:"✓"}
+.sri.auto{cursor:default}
+.sri small{color:var(--muted);font-size:.76rem}
+.sri.hint{border-color:var(--amber)}
+.sri.hint small{color:var(--ink)}
+.srtag{font-size:.66rem;font-weight:600;padding:0 5px;border-radius:99px;background:var(--line);color:var(--ink);margin-right:3px;white-space:nowrap}
+.srtag.p{background:var(--amber);color:var(--amber-ink)}
+.srbox details{border-top:1px solid var(--line);padding-top:4px}
+.srbox summary{cursor:pointer;font-size:.86rem;font-weight:600;padding:6px 0;min-height:32px}
+.srsec{display:flex;flex-direction:column;gap:3px;margin-top:6px}
+.srh{margin:6px 0 2px;font-size:.86rem;font-weight:600}
+.srh .srq{font-weight:400}
+.srq{font-size:.78rem;color:var(--muted)}
+.srfoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:8px}
+#sr-inline:empty{display:none}
+#sr-inline{margin:4px 0 10px}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:color-mix(in srgb,var(--bg) 45%,var(--surface))}
+.ddxbox{display:flex;flex-direction:column;gap:6px}
 .ddxbox h2{margin:0;font-size:1rem;font-weight:600}
 .ddxnote,.ddxempty{margin:0;color:var(--muted);font-size:.82rem}
 .ddxwrap{overflow-x:auto}
@@ -179,7 +221,19 @@ h2 .allob{margin-left:auto;white-space:nowrap;flex:none;font-size:.8rem;min-heig
 .mode input:checked{background:var(--ok)}
 .mode input:checked::before{transform:translateX(16px)}
 .mode input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.mode input,.mode input::before{transition:none}}
+/* Hell/Dunkel: Pille mit Sonne und Mond, ein Knopf gleitet hinter das aktive Symbol */
+.tsw{position:relative;display:inline-flex;align-items:center;width:82px;height:36px;padding:3px;box-sizing:border-box;border-radius:18px;background:color-mix(in srgb,var(--line) 70%,var(--bg));cursor:pointer;user-select:none;flex:none}
+.tsw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:3}
+.tsw .tknob{position:absolute;top:3px;left:3px;width:36px;height:30px;border-radius:15px;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .22s ease;z-index:1}
+.tsw input:checked~.tknob{transform:translateX(40px);background:color-mix(in srgb,var(--accent) 22%,var(--surface));box-shadow:0 1px 3px rgba(0,0,0,.4),inset 0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent)}
+.tsw:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.ti{position:relative;z-index:2;flex:1;display:grid;place-items:center;height:100%;color:var(--muted);transition:color .22s}
+.ti svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ti.sun circle{fill:currentColor}
+.ti.moon path{fill:currentColor;stroke:none}
+.tsw input:not(:checked)~.sun{color:var(--amber)}
+.tsw input:checked~.moon{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.ti,.tsw .tknob{transition:none}.mode input,.mode input::before{transition:none}}
 .btn.armed{background:var(--note);border-color:var(--note-ink);color:var(--note-ink)}
 .chk{background:var(--note);color:var(--note-ink);border-radius:8px;padding:10px 12px;font-size:.88rem}
 .chk ul{margin:6px 0 8px;padding-left:1.1em}
@@ -260,11 +314,6 @@ mark.pt.pw{background:color-mix(in srgb,var(--amber) 28%,transparent);color:var(
 .medwarn small{color:var(--muted);font-weight:400}
 #medwarn-side:empty,#medwarn-inline:empty{display:none}
 #medwarn-inline{width:100%}
-.tpllist{display:flex;flex-direction:column}
-.tplrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
-.tplrow h3{margin:0;font-size:1rem}
-.tplrow p{margin:2px 0 0;color:var(--muted);font-size:.86rem}
-.tplrow .btn{flex:none}
 /* Venenverweilkanülen in Normfarben */
 .chip.gauge{--gt:#fff;background:color-mix(in srgb,var(--gc) 22%,var(--surface));border:2px solid var(--gc);color:var(--ink);font-weight:600;min-width:58px}
 .chip.gauge[aria-pressed="true"]{background:var(--gc);color:var(--gt);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--gc)}
@@ -297,10 +346,9 @@ mark.pt.pw{background:color-mix(in srgb,var(--amber) 28%,transparent);color:var(
 <div class="wrap">
   <header>
     <div>
-      <div class="titlerow"><h1>RD Doku - Baukasten<span class="ver">V1.3</span></h1><label class="mode" for="docyou"><span>Protokoll für Pulsation docYou</span><input type="checkbox" id="docyou" role="switch"></label><label class="mode" for="night"><span>Nachtmodus</span><input type="checkbox" id="night" role="switch"></label></div>
+      <div class="titlerow"><h1>RD Doku - Baukasten<span class="ver">V1.4</span></h1><label class="mode" for="docyou"><span>Protokoll für Pulsation docYou</span><input type="checkbox" id="docyou" role="switch"></label><label class="tsw" for="night" title="Hell / Dunkel umschalten"><input type="checkbox" id="night" role="switch" aria-label="Dunkles Design"><span class="tknob" aria-hidden="true"></span><span class="ti sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><span class="ti moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 1 1 9.4 4a6.4 6.4 0 0 0 10.6 10.6z"/></svg></span></label></div>
     </div>
     <div class="row">
-      <button class="btn" id="tplBtn" type="button">Vorlagen</button>
       <button class="btn" id="reset" type="button">Neuer Einsatz</button>
     </div>
   </header>
@@ -325,7 +373,8 @@ mark.pt.pw{background:color-mix(in srgb,var(--amber) 28%,transparent);color:var(
     </div>
     <div class="chk" id="chk" hidden></div>
     <div class="toast" id="toast"></div>
-    <div class="ddxbox">
+    <div class="card srbox" id="srbox"></div>
+    <div class="card ddxbox">
       <div id="medwarn-side"></div>
       <h2>Verdachtsdiagnose</h2>
       <div class="owndx">
@@ -382,7 +431,7 @@ const S = [
       if(i>=4)return e===2;                // Straße, Geschäft, Veranstaltung nur bei Öffentlich
       return true},
     o:[["Im Bett","im Bett"],["Am Boden","am Boden"],["Auf Stuhl / Sessel","auf einem Stuhl"],["Im Fahrzeug","im Fahrzeug"],["Straße","auf der Straße"],["Geschäft","in einem Geschäft"],["Veranstaltung","auf einer Veranstaltung"]]},
-  {l:"Vor Ort", m:"multi", p:"Vor Ort anwesend: ", o:["Angehörige","Pflegepersonal","Ersthelfer","Hausarzt","Polizei","Feuerwehr"]}
+  {l:"Vor Ort", m:"multi", o:["Angehörige","Pflegepersonal","Ersthelfer","Hausarzt","Polizei","Feuerwehr"], fn:si=>{const W=[["Angehörige",1],["das Pflegepersonal",0],["Ersthelfer",1],["der Hausarzt",0],["die Polizei",0],["die Feuerwehr",0]], i=active(si+"-2"); if(!i.length)return ""; const pl=i.length>1||W[i[0]][1]; return "Vor Ort "+(pl?"sind ":"ist ")+list(i.map(x=>W[x][0]))+" anwesend."}}
  ], lead:si=>{const a=[pick(si,0),pick(si,1)].filter(Boolean);return a.length?"Pat. wird "+a.join(" ")+" angetroffen.":""}},
  {t:"Primary Assessment (xABC)", g:[
   {l:"Ersteindruck", m:"single", silent:true, o:[["Nicht kritisch","nicht kritisch"],["Potentiell kritisch","potentiell kritisch"],["Kritisch","kritisch"]]},
@@ -523,14 +572,15 @@ const S = [
    const since=sinceText();
    const how=pick(si,2);
    return who+" klagt"+(since?" seit "+since:"")+" über "+list(sy)+(how?", "+how:"")+".";
- }, tail:()=>{const q=st.q||{}, y=QS.filter(x=>q[x.id]===1).map(x=>x.f); return y.length?"Zusätzlich erhoben: "+y.join(", ")+".":""}}
+ }, tail:()=>{const q=st.q||{}, y=QS.filter(x=>q[x.id]===1).map(x=>x.f); return y.length?"Zusätzlich erhoben: "+y.join(", ")+".":""}},
+ {t:"Vitalparameter", nodoc:true, g:[{l:"Werte", m:"vital", nodot:true, fn:()=>vitalText()}]}
 ];
 S.forEach(s=>s.g.forEach(g=>{if(g.o)g.o=g.o.map(o=>Array.isArray(o)?o:[o,o])}));
 // Anzeige- und Textreihenfolge der Abschnitte (Beschwerden direkt nach der Auffindesituation)
-const ORDER=[0,1,9,2,3,4,5,6,7,8];
+const ORDER=[0,1,9,2,3,4,10,5,6,7,8];
 
 // ---------- Zustand ----------
-let st={sel:{},txt:{},meds:[],q:{},dx:"",dxT:"",ab:{},cat:{},side:{},extra:"",paras:true};
+let st={sel:{},txt:{},meds:[],q:{},dx:"",dxT:"",ab:{},cat:{},side:{},extra:"",paras:true,sr:{},srTxt:false};
 const EXAMPLE={sel:{"0-0":[0],"1-0":[0],"1-1":[2],"1-2":[0],"2-0":[0],"2-3":[1],
  "4-0":[0],"4-1":[0],"4-2":[0],"4-3":[0],"4-4":[0],"4-5":[0],"4-6":[0],"4-7":[0],"4-8":[0],"4-9":[1],"4-10":[0],"4-11":[0],"4-12":[0],"4-14":[0],"4-15":[0],"4-18":[0],"4-19":[0],"4-20":[6],
  "9-1":[0,2],"9-2":[0],"9-3":[1],"5-1":[0],"5-2":[0],"5-3":[0,1],"5-4":[0],
@@ -667,7 +717,7 @@ function list(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" und "+a
 function groupText(si,gi,frag){
   const g=S[si].g[gi],k=si+"-"+gi;
   if(!gOk(g))return "";
-  if(g.fn){let x=g.fn(si)||""; if(x&&!frag&&!/[.!?]$/.test(x))x+="."; return x}
+  if(g.fn){let x=g.fn(si)||""; if(x&&!frag&&!g.nodot&&!/[.!?]$/.test(x))x+="."; return x}
   if(g.m==="text"){const v=(st.txt[k]||"").trim();if(!v)return "";return frag?v.replace(/[.]$/,""):(/[.!?]$/.test(v)?v:v+".")}
   let idx=sel(k); if(!idx.length)return "";
   if(si===4)idx=[...idx].sort((a,b)=>isPat(k,b)-isPat(k,a)); // Secondary: auffällige Befunde zuerst
@@ -715,7 +765,7 @@ function stuLines(si){
   return out;
 }
 function secText(si){
-  const s=S[si]; if(si===5&&st.docyou)return "SAMPLER siehe weiteres Protokoll"; if(!visible(s.show))return "";
+  const s=S[si]; if(si===5&&st.docyou)return "SAMPLER siehe weiteres Protokoll"; if(docHid(si))return ""; if(!visible(s.show))return "";
   if(s.list||s.stu){
     let lines=s.list?listLines(si):stuLines(si);
     const head=s.list?s.list.head:"STU";
@@ -736,7 +786,7 @@ function blocks(){
     (s.end?tail:main).push({id:String(si),t:x})});
   // "Maßnahmen: Keine" nur zeigen, wenn sonst schon etwas eingetragen ist
   const rest=main.concat(tail).filter(b=>b.t!=="Maßnahmen: Keine");
-  const all=rest.length||st.extra.trim()?main.concat(tail):[]; if(st.extra.trim())all.push({id:"extra",t:st.extra.trim()});
+  const all=rest.length||st.extra.trim()?main.concat(tail):[]; const sx=all.length?srText():""; if(sx)all.push({id:"sr",t:sx}); if(st.extra.trim())all.push({id:"extra",t:st.extra.trim()});
   return all;
 }
 function build(){return blocks().map(b=>b.t).join(st.paras?"\n\n":" ")}
@@ -777,7 +827,8 @@ const DDX=[
  {n:"Extremitätenfraktur", r:"BPR Trauma, S. 157", c:[["2-5",[1],1],["3-4",[4,5],4],["3-4",[6,7,8],2],["3-4",[1],4],["3-4",[10,11,12],1],["3-4",[14,15,16,17,18],1],["9-1",[23],1]]},
  {n:"Akuter arterieller Verschluss", r:"BPR Arterieller Verschluss, S. 125", c:[["3-4",[10],2],["5-3",[4],2],["4-10",[3],1],["9-2",[0],1],["9-1",[23],2]]}
 ];
-function active(k){const [si,gi]=k.split("-").map(Number),g=S[si].g[gi];return visible(S[si].show)&&!(si===5&&st.docyou)&&gVis(si,gi)?sel(k).filter(i=>!g.oif||g.oif(i)):[]}
+function docHid(si){return !!st.docyou&&(si===5||!!S[si].nodoc)}
+function active(k){const [si,gi]=k.split("-").map(Number),g=S[si].g[gi];return visible(S[si].show)&&!docHid(si)&&gVis(si,gi)?sel(k).filter(i=>!g.oif||g.oif(i)):[]}
 const DIDS=["acs","aorta","lae","obstr","oedem","pneu","ptx","ana","hypo","hyper","stroke","sht","krampf","synk","brady","tachy","hyp","sepsis","schock","abd","dehyd","intox","hitze","hypoth","poly","becken","ws","fraktur","arter"];
 DDX.forEach((d,i)=>d.id=DIDS[i]);
 // Gezielte Fragen: y = Gewicht bei "Ja", n = Gewicht bei "Nein", f = Kurzlabel für "Passende Befunde"
@@ -885,8 +936,185 @@ function dxButtons(b,medsKey,label){
   const kp=b?`<button type="button" class="mini" data-pdf="komp" data-page="${b.p}" data-title="${esc(b.n)}" title="${esc(b.n)}">Kompendium S. ${b.p}</button>`:`<span class="mini off">kein BPR</span>`;
   return kp+`<button type="button" class="mini" data-meds="${medsKey}" data-title="${esc(label)}">Medikamente</button>`;
 }
+// ---------- Vitalparameter (nur ohne docYou) ----------
+// [id, Label, Einheit, inputmode, Grenzen für Auffällig (Erwachsene): [unter, über]]
+const VIT=[["hf","HF","/min","numeric",[50,100]],["spo2","SpO₂","%","numeric",[94,101]],["rrs","RR sys","mmHg","numeric",[100,160]],["rrd","RR dia","mmHg","numeric",[50,100]],
+ ["bz","BZ","mg/dl","numeric",[60,200]],["temp","Temp.","°C","decimal",[36,38.5]],["af","AF","/min","numeric",[10,20]]];
+function V(id){if(st.docyou)return null; const v=String((st.txt||{})["10-0:"+id]||"").replace(",",".").trim(); if(v==="")return null; const n=parseFloat(v); return isNaN(n)?null:n}
+function vAb(id){const d=VIT.find(x=>x[0]===id),n=V(id); return n!=null&&(n<d[4][0]||n>d[4][1])}
+const fmtN=n=>String(n).replace(".",",");
+function vitalText(){
+  const p=[], hf=V("hf"),sp=V("spo2"),rs=V("rrs"),rd=V("rrd"),bz=V("bz"),t=V("temp"),af=V("af");
+  if(hf!=null)p.push("HF "+fmtN(hf)+"/min"); if(sp!=null)p.push("SpO₂ "+fmtN(sp)+" %"+(active("6-3").includes(0)?" (unter O₂)":""));
+  if(rs!=null||rd!=null)p.push("RR "+(rs!=null?fmtN(rs):"?")+(rd!=null?"/"+fmtN(rd):"")+" mmHg");
+  if(bz!=null)p.push("BZ "+fmtN(bz)+" mg/dl"); if(t!=null)p.push("Temperatur "+fmtN(t)+" °C"); if(af!=null)p.push("AF "+fmtN(af)+"/min");
+  if(!p.length)return "";
+  return st.paras?"Vitalparameter:\n"+p.join("\n"):"Vitalparameter: "+p.join(", ")+".";
+}
+function vitalHtml(){
+  return `<div class="lbl">Werte<small>Erstbefund</small></div><div class="vitgrid">${VIT.map(([id,l,u,im])=>`<label class="vit${vAb(id)?" ab":""}" for="v-${id}"><span>${l}</span><span class="vin"><input class="txt" id="v-${id}" data-t="10-0:${id}" inputmode="${im}" autocomplete="off" value="${esc((st.txt||{})["10-0:"+id]||"")}"><em>${u}</em></span></label>`).join("")}</div>`;
+}
+function vitalMark(){VIT.forEach(([id])=>{const e=document.getElementById("v-"+id); if(e)e.closest(".vit").classList.toggle("ab",vAb(id))})}
+// Schockraum-Kriterien direkt aus den Vitalwerten
+const vOk=n=>n!=null;
+const SI=()=>{const h=V("hf"),r=V("rrs");return h&&r?h/r:null};
+const VA={
+ nB1:()=>{const s=V("spo2"),o2=active("6-3").includes(0);return vOk(s)&&s<=(o2?90:85)&&"SpO₂ "+fmtN(s)+" %"},
+ nB2:()=>{const a=V("af");return vOk(a)&&(a<=6||a>=30)&&"AF "+fmtN(a)+"/min"},
+ nC1:()=>{const r=V("rrs");return vOk(r)&&r<80&&"RRsys "+fmtN(r)+" mmHg"},
+ nC2:()=>{const h=V("hf");return vOk(h)&&(h<=40||h>=180)&&"HF "+fmtN(h)+"/min"},
+ nE3:()=>{const t=V("temp");return vOk(t)&&(t<=32||t>=40)&&"Temperatur "+fmtN(t)+" °C"},
+ tA1:()=>{const s=V("spo2");return vOk(s)&&s<90&&"SpO₂ "+fmtN(s)+" %"},
+ tA3:()=>{const a=V("af");return vOk(a)&&(a<10||a>29)&&"AF "+fmtN(a)+"/min"},
+ tC1:()=>{const r=V("rrs");return vOk(r)&&r<90&&"RRsys "+fmtN(r)+" mmHg"},
+ tC2:()=>{const h=V("hf");return vOk(h)&&h>120&&"HF "+fmtN(h)+"/min"},
+ tC3:()=>{const x=SI();return x!=null&&x>0.9&&"Schockindex "+fmtN(Math.round(x*100)/100)},
+ tD2:()=>{const t=V("temp");return vOk(t)&&t<35&&"Temperatur "+fmtN(t)+" °C"}
+};
+const VH={tG1:()=>{const r=V("rrs");return vOk(r)&&r<100?"RRsys "+fmtN(r)+" mmHg – Pat. geriatrisch?":""}};
+// ---------- Schockraum-Kriterien ----------
+// Non-Trauma: Kompendium S. 83 / Begleitheft S. 76 (DGINA 2022). Trauma: Kompendium S. 85 (S3-Leitlinie Polytrauma).
+// auto: aus angeklickten Befunden erfüllt · hint: Befund passt, Wert prüfen · sonst manuell abhaken
+const srShort=t=>t.replace(/\s*\([^)]*\)/g,"");
+const srHas=(k,a)=>active(k).some(i=>a.includes(i));
+const srRea=()=>["reaE","reaK","nls","rosc"].includes(st.dx);
+const srEpi=()=>givenMeds().includes("Epinephrin")?"Epinephrin gegeben – Katecholamintherapie?":"";
+const SRN=[
+ ["A",[
+  {id:"nA1",t:"(Drohende) Atemwegsverlegung (Schwellung, Fremdkörper, Blutung)",auto:()=>srHas("4-1",[1,2])&&"Atemweg gefährdet / verlegt"},
+  {id:"nA2",t:"Bedrohung des Atemweges durch fehlende Schutzreflexe"}]],
+ ["B",[
+  {id:"nB1",t:"Initiale SpO₂ ≤ 85 % (Raumluft) bzw. ≤ 90 % (unter O₂ 6 l/min)"},
+  {id:"nB2",t:"Atemfrequenz ≤ 6/min oder ≥ 30/min"},
+  {id:"nB3",t:"(Drohende) respiratorische Erschöpfung",auto:()=>srHas("4-2",[2])&&"Atmung insuffizient",hint:()=>srHas("4-2",[1])?"Dyspnoe – Erschöpfung droht?":""},
+  {id:"nB4",t:"Inhalationstrauma (thermisch / toxisch / chemisch)"}]],
+ ["C",[
+  {id:"nC1",t:"Niedrigster gemessener RRsys < 80 mmHg",hint:()=>srHas("4-5",[2])||srHas("4-4",[2])?"Puls fadenförmig / zentralisiert":""},
+  {id:"nC2",t:"HF ≤ 40/min oder ≥ 180/min (v. a. höhergradiger AV-Block / anhaltende VT)",hint:()=>srHas("4-10",[4,10])?"EKG: AV-Block / Breitkomplextachykardie":""},
+  {id:"nC3",t:"Kreislaufstillstand oder ROSC",auto:()=>srRea()&&"Verdachtsdiagnose Reanimation"},
+  {id:"nC4",t:"ST-Hebungs-Myokardinfarkt (regional ggf. direkt ins Herzkatheterlabor)",auto:()=>srHas("4-10",[6])&&"EKG: ST-Hebungen"}]],
+ ["D",[
+  {id:"nD1",t:"Unklare Bewusstlosigkeit (z. B. Intoxikation, neurologischer Notfall)",auto:()=>srHas("4-11",[4])&&"Bewusstsein: komatös"},
+  {id:"nD2",t:"Neu aufgetretene oder progrediente Vigilanzstörung (GCS ≤ 9, fehlende Schutzreflexe)",hint:()=>srHas("4-11",[3])?"Bewusstsein: soporös – GCS ≤ 9?":""},
+  {id:"nD3",t:"Status epilepticus",hint:()=>active("9-1").includes(11)?"Symptom Krampfanfall – anhaltend?":""},
+  {id:"nD4",t:"Akutes neurologisches Defizit, z. B. Schlaganfall / ICB (ggf. Stroke-Alarm)",auto:()=>srHas("4-15",[1])&&"BE-FAST auffällig"}]],
+ ["E",[
+  {id:"nE1",t:"Liegetrauma"},
+  {id:"nE2",t:"Metabolische Störung (z. B. Ketoazidose, Elektrolytentgleisung)",hint:()=>srHas("4-14",[2])?"BZ hyperglykäm – Ketoazidose?":""},
+  {id:"nE3",t:"Körpertemperatur ≤ 32 °C oder ≥ 40 °C",hint:()=>srHas("4-19",[1,2])?"Temperatur auffällig – Wert prüfen":""}]],
+ ["Sepsis",[
+  {id:"nS",t:"V. a. Sepsis mit qSOFA ≥ 2 Punkten",auto:()=>{const q=qsofa();return q.n>=2&&sepsisSusp()&&("qSOFA "+q.n+" / 3")},hint:()=>{const q=qsofa();return q.n>=2?"qSOFA "+q.n+" / 3 – Infekt / Sepsis?":sepsisSusp()&&q.n<2?"Sepsis möglich – qSOFA "+q.n+" / 3, AF und RR prüfen":""}}]],
+ ["Interventionen",[
+  {id:"nI1",t:"Präklinische Intubation oder EGA (Larynxtubus / -maske)",auto:()=>srHas("6-2",[4,5])&&"Atemwegssicherung erfolgt"},
+  {id:"nI2",t:"Atemwegssicherung in der Notaufnahme notwendig"},
+  {id:"nI3",t:"Invasive oder nicht-invasive Beatmung",auto:()=>srHas("6-3",[1])&&"NIV-Therapie",hint:()=>srHas("6-3",[3,4])?"Beatmung assistiert / kontrolliert":""},
+  {id:"nI4",t:"Highflow-Sauerstofftherapie"},
+  {id:"nI5",t:"Thoraxdrainage oder Nadeldekompression"},
+  {id:"nI6",t:"Reanimation (laufend oder erfolgreich)",auto:()=>srRea()&&"Verdachtsdiagnose Reanimation"},
+  {id:"nI7",t:"Katecholamintherapie",hint:srEpi}]]
+];
+const SRT=[
+ ["A / B",[
+  {id:"tA1",t:"Atemstörung (SpO₂ < 90 %)"},
+  {id:"tA2",t:"Atemwegssicherung erforderlich",auto:()=>srHas("6-2",[4,5])&&"Atemwegssicherung erfolgt",hint:()=>srHas("4-1",[1,2])?"Atemweg gefährdet / verlegt":""},
+  {id:"tA3",t:"AF < 10/min oder > 29/min"}]],
+ ["C",[
+  {id:"tC1",t:"RRsys < 90 mmHg",hint:()=>srHas("4-5",[1,2])||srHas("4-4",[1,2])?"Schockzeichen":""},
+  {id:"tC2",t:"HF > 120/min",hint:()=>srHas("4-7",[1])?"Puls tachykard":""},
+  {id:"tC3",t:"Schockindex > 0,9 (HF ÷ RRsys)",hint:()=>srHas("4-7",[1])&&(srHas("4-5",[1,2])||srHas("4-4",[1,2]))?"tachykard mit Schockzeichen":""},
+  {id:"tC4",t:"Positiver eFAST"}]],
+ ["D / E",[
+  {id:"tD1",t:"GCS ≤ 12",auto:()=>srHas("4-11",[4])&&"Bewusstsein: komatös",hint:()=>srHas("4-11",[2,3])?"Bewusstsein eingeschränkt – GCS ≤ 12?":""},
+  {id:"tD2",t:"Hypothermie < 35,0 °C",hint:()=>srHas("4-19",[2])?"hypotherm – Wert prüfen":""}]],
+ ["Verletzungen",[
+  {id:"tV1",t:"Instabiler Thorax",auto:()=>srHas("3-1",[1])&&"STU: Thorax instabil"},
+  {id:"tV2",t:"Mechanisch instabile Beckenverletzung",auto:()=>srHas("3-3",[1])&&"STU: Becken instabil"},
+  {id:"tV3",t:"Penetrierende Verletzung der Rumpf-Hals-Region"},
+  {id:"tV4",t:"Amputationsverletzung proximal der Hände / Füße"},
+  {id:"tV5",t:"Sensomotorisches Defizit nach Wirbelsäulenverletzung",hint:()=>srHas("3-5",[1,2])?"STU: Wirbelsäule auffällig – DMS prüfen":""},
+  {id:"tV6",t:"Frakturen von 2 oder mehr proximalen großen Röhrenknochen",hint:()=>srHas("3-4",[1,4,5])?"STU: Frakturzeichen – wie viele?":""},
+  {id:"tV7",t:"Verbrennungen > 20 % und Grad ≥ 2b"}]],
+ ["Maßnahmen",[
+  {id:"tM1",t:"Thoraxentlastung, Perikardiozentese"},
+  {id:"tM2",t:"Katecholamingabe",hint:srEpi},
+  {id:"tM3",t:"Anlage Tourniquet",auto:()=>(srHas("6-1",[1])||srHas("6-12",[2]))&&"Tourniquet angelegt"}]],
+ ["Zusätzlich (sollte)",[
+  {id:"tZ1",t:"(Ab-)Sturz aus über 3 Metern Höhe",hint:()=>srHas("2-4",[0])?"Sturzereignis – Höhe > 3 m?":""},
+  {id:"tZ2",t:"Verkehrsunfall mit Ejektion aus dem Fahrzeug oder Fraktur langer Röhrenknochen"}]],
+ ["Geriatrisch (≥ 80 J. oder ≥ 70 J. mit Multimorbidität)",[
+  {id:"tG1",t:"RRsys < 100 mmHg"},
+  {id:"tG2",t:"Bekanntes oder vermutetes SHT und GCS ≤ 14",hint:()=>(srHas("3-0",[1])||srHas("2-8",[0]))&&srHas("4-11",[1,2,3,4])?"Kopfverletzung mit Bewusstseinsstörung":""},
+  {id:"tG3",t:"2 oder mehr verletzte Körperregionen",hint:()=>{const n=[0,1,2,3,4,5].filter(r=>active("3-"+r).some(i=>i!==0&&i!==9)).length;return n>=2?n+" STU-Regionen auffällig":""}},
+  {id:"tG4",t:"Fraktur eines oder mehrerer langer Röhrenknochen nach Verkehrsunfall"}]]
+];
+function qsofa(){
+  const g=srHas("4-11",[1,2,3,4]), af=st.q&&st.q.af22===1||!!(st.sr||{}).qAF||(V("af")!=null&&V("af")>=22), rr=st.q&&st.q.rrtief===1||!!(st.sr||{}).qRR||(V("rrs")!=null&&V("rrs")<=100);
+  return {n:(g||!!(st.sr||{}).qGCS?1:0)+(af?1:0)+(rr?1:0),g,af,rr};
+}
+function sepsisSusp(){return st.dx==="sepsis"||scoreAll().some(d=>d.id==="sepsis"&&d.sc>=5)||!!(st.sr||{}).qInf}
+function srTrauma(){return active("2-3").includes(0)}
+// Status je Kriterium: 2 = erfüllt (Befund oder abgehakt), 1 = prüfen, 0 = offen
+function srEval(list){
+  return list.map(([g,items])=>[g,items.map(c=>{const a=(c.auto&&c.auto())||(VA[c.id]&&VA[c.id]()), h=!a&&((c.hint&&c.hint())||(VH[c.id]&&VH[c.id]())), m=!!(st.sr||{})[c.id];
+    return {...c,a:a||"",h:h||"",m,s:a||m?2:h?1:0}})]);
+}
+function srResult(){
+  const n=srEval(SRN), t=srTrauma()?srEval(SRT):[];
+  const met=l=>l.flatMap(([g,i])=>i.filter(c=>c.s===2&&!g.startsWith("Zusätzlich")&&!g.startsWith("Geriatrisch")));
+  const soll=l=>l.flatMap(([g,i])=>i.filter(c=>c.s===2&&(g.startsWith("Zusätzlich")||g.startsWith("Geriatrisch"))));
+  return {n,t,nMet:met(n),tMet:met(t),tSoll:soll(t)};
+}
+function srText(){
+  if(!st.srTxt)return ""; const r=srResult(), out=[];
+  if(r.tMet.length||r.tSoll.length)out.push("Schockraum-Kriterien Trauma erfüllt: "+list([...r.tMet,...r.tSoll].map(c=>srShort(c.t)))+".");
+  if(r.nMet.length)out.push("Schockraum-Kriterien Non-Trauma erfüllt: "+list(r.nMet.map(c=>srShort(c.t)))+".");
+  return out.join(" ");
+}
+function srItem(c,tag){
+  const sub=c.a?` <small>– ${esc(c.a)}</small>`:c.h?` <small><span class="srtag p">prüfen</span>${esc(c.h)}</small>`:"";
+  return `<button type="button" class="sri${c.a?" auto":""}${c.h?" hint":""}" data-sr="${c.id}" aria-pressed="${c.s===2}"${c.a?' aria-disabled="true"':""}><i></i><span>${tag?`<span class="srtag">${tag}</span>`:""}${esc(srShort(c.t))}${sub}</span></button>`;
+}
+function srAll(title,ev,page){
+  return `<div class="srsec"><h3 class="srh">${esc(title)} <span class="srq">· Kompendium S. ${page}${page===83?" / Begleitheft S. 76":""}</span></h3>${ev.map(([g,i])=>`<div class="srgrp"><h3>${esc(g)}</h3>${i.map(c=>srItem(c)).join("")}</div>`).join("")}</div>`;
+}
+let srOpen={};
+function renderSr(){
+  const box=document.getElementById("srbox"); if(!box)return; st.sr=st.sr||{};
+  const r=srResult(), q=qsofa(), krit=active("2-0").includes(2), tr=srTrauma();
+  const any=r.nMet.length+r.tMet.length+r.tSoll.length;
+  const names=[...r.tMet,...r.tSoll,...r.nMet].map(c=>srShort(c.t));
+  const pill=any?`<span class="srpill hit">erfüllt</span>`:krit?`<span class="srpill warn">kritisch</span>`:`<span class="srpill">kein Treffer</span>`;
+  const stat=any?`<div class="srstat hit"><b>Kriterium erfüllt${r.tMet.length||r.tSoll.length?(r.nMet.length?" · Trauma + Non-Trauma":" · Trauma"):" · Non-Trauma"}</b>Voranmeldung Schockraum, Übergabe nach SINNHAFT.</div>`
+    :krit?`<div class="srstat warn"><b>Patient kritisch eingeschätzt</b>Alarmierung auch ohne erfüllte Kriterien möglich.</div>`
+    :`<p class="srnote">Kein Kriterium aus den Befunden. Vitalwerte unten abgleichen.</p>`;
+  const tagT=tr?"T":"", hits=[...(tr?r.t.flatMap(([g,i])=>i.filter(c=>c.s>0).map(c=>srItem(c,"T"))):[]),...r.n.flatMap(([g,i])=>i.filter(c=>c.s>0).map(c=>srItem(c,tr?"NT":"")))];
+  const qs=`<div class="srsec"><h3 class="srh">qSOFA <span class="srq">· ${q.n} / 3 Punkte, bei V. a. Sepsis ab 2</span></h3><div class="srgrp">
+   <button type="button" class="sri${q.g?" auto":""}" data-sr="qGCS" aria-pressed="${q.g||!!st.sr.qGCS}"${q.g?' aria-disabled="true"':""}><i></i><span>GCS < 15${q.g?" <small>– Bewusstsein</small>":""}</span></button>
+   <button type="button" class="sri" data-sr="qAF" aria-pressed="${q.af}"><i></i><span>AF ≥ 22/min</span></button>
+   <button type="button" class="sri" data-sr="qRR" aria-pressed="${q.rr}"><i></i><span>RRsys ≤ 100 mmHg</span></button>
+   <button type="button" class="sri" data-sr="qInf" aria-pressed="${sepsisSusp()}"><i></i><span>Infektverdacht / V. a. Sepsis</span></button></div></div>`;
+  box.innerHTML=`<h2>Schockraum-Check ${pill}</h2>${stat}
+   ${hits.length?`<div class="srgrp">${hits.join("")}</div>`:""}
+   <details data-srd="all"${srOpen.all?" open":""}><summary>Alle Kriterien prüfen${tr?" (Trauma, Non-Trauma, qSOFA)":" (Non-Trauma, qSOFA)"}</summary>
+    ${tr?srAll("Trauma",r.t,85):""}${srAll("Non-Trauma",r.n,83)}${qs}
+    ${tr?"":`<p class="srq" style="margin:8px 0 0">Trauma-Kriterien erscheinen bei „Traumaereignis: Ja“.</p>`}
+    <div class="srfoot"><label class="opt"><input type="checkbox" id="srTxt"${st.srTxt?" checked":""}> Im Freitext nennen</label>
+    <div class="refbtns">${tr?`<button type="button" class="mini" data-pdf="komp" data-page="85" data-title="Schockraum Trauma">Kompendium S. 85</button>`:""}<button type="button" class="mini" data-pdf="komp" data-page="83" data-title="Schockraum Non-Trauma">Kompendium S. 83</button><button type="button" class="mini" data-pdf="begl" data-page="76" data-title="Non-Trauma-Schockraumindikationen">Begleitheft S. 76</button></div></div>
+   </details>`;
+  const inl=document.getElementById("sr-inline");
+  if(inl)inl.innerHTML=any?`<div class="srstat hit"><b>Schockraum-Kriterium erfüllt</b>${esc(names.slice(0,3).join(" · "))}${names.length>3?" …":""}</div>`:krit?`<div class="srstat warn"><b>Patient kritisch</b>Schockraum-Alarmierung erwägen.</div>`:"";
+  fixSz(box);
+}
+document.getElementById("srbox").addEventListener("click",e=>{
+  const b=e.target.closest("[data-sr]"); if(!b||b.getAttribute("aria-disabled")==="true")return;
+  st.sr=st.sr||{}; if(st.sr[b.dataset.sr])delete st.sr[b.dataset.sr]; else st.sr[b.dataset.sr]=1;
+  save(); if(st.srTxt)update(); else renderDdx();
+});
+document.getElementById("srbox").addEventListener("toggle",e=>{const d=e.target.closest("details[data-srd]"); if(!d)return;
+  srOpen[d.dataset.srd]=d.open},true);
+document.getElementById("srbox").addEventListener("change",e=>{if(e.target.id==="srTxt"){st.srTxt=e.target.checked;save();update()}});
 function renderDdx(){
-  renderOwnDx(); refreshRel();
+  renderOwnDx(); refreshRel(); renderSr();
   const mw=medWarnHtml(); const a=document.getElementById("medwarn-side"); if(a)a.innerHTML=mw; const b2=document.getElementById("medwarn-inline"); if(b2)b2.innerHTML=mw;
   const box=document.getElementById("ddx"); if(!box)return;
   const l=ddx();
@@ -1087,7 +1315,7 @@ function render(){
   root.innerHTML=""; let num=0;
   const order=ORDER.filter(i=>!S[i].end).concat(ORDER.filter(i=>S[i].end),["extra"]);
   order.forEach(si=>{
-    if(si!=="extra"&&(!visible(S[si].show)||(si===5&&st.docyou)))return;
+    if(si!=="extra"&&(!visible(S[si].show)||docHid(si)))return;
     const mg=si!=="extra"&&S[si].merge!=null?root.querySelector(`section[data-si="${S[si].merge}"]`):null;
     if(!mg)num++; const n=String(num).padStart(2,"0");
     const sec=mg||document.createElement("section"); if(!mg)sec.dataset.si=si;
@@ -1097,6 +1325,7 @@ function render(){
     }
     const s=S[si]; let lastL=null;
     if(!mg)sec.innerHTML=`<h2><span class="n">${n}</span>${s.t}${s.stu?`<button type="button" class="chip allob" data-allob="${si}">Alle o. B.</button>`:""}</h2>`;
+    if(si===7&&!mg)sec.insertAdjacentHTML("beforeend",'<div id="sr-inline"></div>');
     const LK=s.list?Object.keys(s.list.L):[];
     s.g.map((g,gi)=>gi).sort((a,b)=>s.list?(LK.indexOf(s.g[a].L)-LK.indexOf(s.g[b].L))||a-b:a-b).forEach(gi=>{const g=s.g[gi];
       if(!gOk(g))return;
@@ -1147,6 +1376,8 @@ function render(){
             return "";}).join("");
         }
         d.innerHTML=`<div class="lbl">${g.l}</div><div class="stuwrap"><div class="chips"><button type="button" class="chip" data-k="${key}" data-i="0" aria-pressed="${cur.includes(0)}">o. B.</button><button type="button" class="chip abbtn" data-ab="${key}" aria-pressed="${ab}">Auffällig</button></div>${ab?`<div class="stufind">${locRow(key)}${body!=null?body:cats+(rest?`<div class="chips">${rest}</div>`:"")}</div>`:""}${ynRow()}</div>`;
+      }else if(g.m==="vital"){
+        d.innerHTML=vitalHtml();
       }else if(g.m==="text"){
         d.innerHTML=`<label class="lbl" for="t-${key}">${g.l}<small>Freitext</small></label><input class="txt" id="t-${key}" data-t="${key}" placeholder="${esc(g.ph||"")}" value="${esc(st.txt[key]||"")}">`;
       }else{
@@ -1166,7 +1397,7 @@ function render(){
   update();
 }
 // ---------- Seiten (ein Abschnitt pro Seite) ----------
-const SHORT={0:"Auffindesituation",1:"Auffinden",9:"Beschwerden",2:"Primary",3:"STU",4:"Secondary",5:"SAMPLER",6:"Maßnahmen",7:"Transport",8:"Aufklärung",extra:"Ergänzung",text:"Text"};
+const SHORT={10:"Vitalwerte",0:"Auffindesituation",1:"Auffinden",9:"Beschwerden",2:"Primary",3:"STU",4:"Secondary",5:"SAMPLER",6:"Maßnahmen",7:"Transport",8:"Aufklärung",extra:"Ergänzung",text:"Text"};
 const mqMobile=window.matchMedia("(max-width:860px)");
 let page=null;
 function stepIds(){const ids=[...root.querySelectorAll("section")].map(x=>x.dataset.si); if(mqMobile.matches)ids.push("text"); return ids}
@@ -1200,6 +1431,9 @@ mqMobile.addEventListener("change",applyPage);
 try{page=localStorage.getItem(KEY+":page")}catch(e){}
 let lastBlocks=null;
 document.addEventListener("click",e=>{const j=e.target.closest("[data-jump]"); if(!j)return; const s=getSelection(); if(s&&!s.isCollapsed)return; if(stepIds().includes(j.dataset.jump))setPage(j.dataset.jump)});
+// text-transform:uppercase macht aus ß ein "SS" – in Großbuchstaben-Labels das große ẞ verwenden
+function fixSz(r){(r||document).querySelectorAll(".otag,.lbl,.srgrp h3,.ddxh,.qlbl,.k2,.ddown,.ddxt th").forEach(el=>{
+  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); let n; while(n=w.nextNode())if(n.nodeValue.includes("ß"))n.nodeValue=n.nodeValue.replace(/ß/g,"ẞ")})}
 function update(){
   const bl=blocks(), t=bl.map(b=>b.t).join(st.paras?"\n\n":" "), out=document.getElementById("out");
   const terms=patTerms(), tag=st.paras?"div":"span";
@@ -1207,7 +1441,7 @@ function update(){
   out.innerHTML=bl.map(b=>`<${tag} class="ob${lastBlocks&&lastBlocks[b.id]!==b.t?" chg":""}" data-jump="${b.id}">${st.paras&&SHORT[b.id]?`<span class="otag">${SHORT[b.id]}</span>`:""}${fmtBlock(b.t,terms)}</${tag}>`).join(st.paras?"":" ");
   lastBlocks=Object.fromEntries(bl.map(b=>[b.id,b.t]));
   const ch=out.querySelector(".chg"); if(ch&&!mqMobile.matches){const o=out.getBoundingClientRect(),r=ch.getBoundingClientRect(); if(r.top<o.top||r.bottom>o.bottom)out.scrollTop+=r.top-o.top-20}
-  document.getElementById("count").textContent=t.length+" Zeichen"; save(); renderDdx(); renderSteps();
+  document.getElementById("count").textContent=t.length+" Zeichen"; save(); renderDdx(); renderSteps(); fixSz();
 }
 root.addEventListener("click",e=>{
   const m=e.target.closest(".medt,.medx,.medadd");
@@ -1279,6 +1513,7 @@ root.addEventListener("input",e=>{
   else if(e.target.dataset.t){st.txt[e.target.dataset.t]=e.target.value;
     const t=e.target.dataset.t; if(t.endsWith(":own")){const k=t.slice(0,-4),[si,gi]=k.split("-").map(Number),d=document.getElementById("dd-"+k); if(d)d.querySelector("summary").innerHTML=ddSummary(S[si].g[gi],sel(k),k)}}
   else if(e.target.id==="extra")st.extra=e.target.value;
+  if((e.target.dataset.t||"").startsWith("10-0:"))vitalMark();
   update();
 });
 function lineOf(si,L){const l=S[si].list?listLines(si).find(x=>x.startsWith(((S[si].list.out||{})[L]||L)+": ")):null;return l?l.slice(l.indexOf(": ")+2):""}
@@ -1414,11 +1649,14 @@ document.addEventListener("input",e=>{if(e.target.id==="ownDxText"){st.dxT=e.tar
 
 document.getElementById("docyou").addEventListener("change",e=>{st.docyou=e.target.checked;render()});
 // Nachtmodus: erzwingt das dunkle Design, unabhängig von der Geräteeinstellung
-function setNight(on){if(on)document.documentElement.setAttribute("data-theme","dark");else document.documentElement.removeAttribute("data-theme");try{localStorage.setItem("rd-night",on?"1":"0")}catch(e){}}
-(()=>{let on=false;try{on=localStorage.getItem("rd-night")==="1"}catch(e){} document.getElementById("night").checked=on; if(on)setNight(true)})();
+// Sonne = hell, Mond = dunkel; ohne gespeicherte Wahl folgt die App dem Gerät
+function applyNight(on){document.documentElement.setAttribute("data-theme",on?"dark":"light")}
+function setNight(on){applyNight(on);try{localStorage.setItem("rd-night",on?"1":"0")}catch(e){}}
+(()=>{let v=null;try{v=localStorage.getItem("rd-night")}catch(e){} const sys=matchMedia("(prefers-color-scheme: dark)").matches;
+  const on=v==null?sys:v==="1"; document.getElementById("night").checked=on; if(v!=null)applyNight(on)})();
 document.getElementById("night").addEventListener("change",e=>setNight(e.target.checked));
 document.getElementById("paras").addEventListener("change",e=>{st.paras=e.target.checked;update()});
-function reset(){page=null;st={sel:{},txt:{},meds:[],q:{},dx:"",dxT:"",ab:{},cat:{},side:{},extra:"",paras:st.paras,docyou:st.docyou};document.getElementById("exampleNote").hidden=true;render();window.scrollTo({top:0})}
+function reset(){page=null;st={sel:{},txt:{},meds:[],q:{},dx:"",dxT:"",ab:{},cat:{},side:{},extra:"",paras:st.paras,docyou:st.docyou,sr:{},srTxt:st.srTxt};document.getElementById("exampleNote").hidden=true;render();window.scrollTo({top:0})}
 // Zweiter Tipp innerhalb von 4 s bestätigt das Löschen
 function armReset(btn,label){let t=null;btn.onclick=()=>{
   if(btn.classList.contains("armed")){clearTimeout(t);btn.classList.remove("armed");btn.textContent=label;reset();return}
@@ -1455,41 +1693,9 @@ document.getElementById("jump").onclick=()=>setPage("text");
 
 function showUpdate(){const u=document.getElementById("upd"); if(u)u.hidden=false}
 document.getElementById("updBtn").onclick=()=>location.reload();
-// ---------- Vorlagen für typische Einsätze ----------
-const NORM2={"4-0":[0],"4-1":[0],"4-2":[0],"4-3":[0],"4-4":[0],"4-5":[0],"4-6":[0],"4-7":[0],"4-11":[0],"4-12":[0],"4-14":[0],"4-15":[0],"4-18":[0],"4-19":[0]};
-const TPL=[
- {n:"Sturz im Pflegeheim, ohne Verletzung", d:"Stolpersturz, wach, kein Kopfanprall, STU o. B., ambulant",
-  sel:{"0-0":[1],"1-0":[1],"1-1":[1],"1-2":[1],"9-0":[1],"2-0":[0],"2-3":[0],"2-4":[0],"2-5":[0],"2-6":[0],"2-7":[0],"2-8":[1],"2-9":[1],
-   "3-0":[0],"3-1":[0],"3-2":[0],"3-3":[0],"3-4":[0,9],"3-5":[0],...NORM2,"4-8":[1],"4-20":[0],"5-1":[0],"5-2":[0],"7-0":[1],"7-7":[0],"8-0":[0]}},
- {n:"Hypoglykämie, ambulant versorgt", d:"Desorientiert, hypoglykäm, Glucose i.v., Besserung",
-  sel:{"0-0":[0],"1-0":[0],"1-1":[2],"1-2":[0],"9-1":[6,15],"9-2":[0],"2-0":[1],"2-1":[3],"2-3":[1],...NORM2,"4-11":[1],"4-14":[1],"4-8":[1],"5-1":[0],"5-2":[0],"5-3":[2],
-   "6-5":[1],"6-6":[1],"6-9":[0],"6-13":[0],"6-15":[0],"7-0":[1],"7-7":[0],"8-0":[0]},
-  meds:[{n:"Glucose",d:"8",u:"g",r:"i.v.",t:false}]},
- {n:"Brustschmerz / ACS, Transport CPU", d:"12-Kanal-EKG, Zugang, ASS und Heparin, liegend in die CPU",
-  sel:{"0-0":[0],"1-0":[0],"1-1":[2],"9-1":[0,2],"9-2":[0],"9-3":[1],"2-0":[1],"2-3":[1],...NORM2,"4-8":[0],"4-9":[1],"4-10":[0],"4-20":[6],"5-1":[0],"5-2":[0],"5-3":[0,1],
-   "6-5":[1],"6-6":[2],"6-9":[0],"6-13":[0],"7-0":[0],"7-1":[1],"7-2":[1],"7-3":[0],"7-4":[0],"7-5":[1],"7-6":[0],"8-0":[0]},
-  meds:[{n:"Acetylsalicylsäure",d:"250",u:"mg",r:"i.v.",t:false},{n:"Heparin",d:"5000",u:"I.E.",r:"i.v.",t:false}]},
- {n:"Krampfanfall, postiktal", d:"Somnolent, Zungenbiss, Transport neurologisch",
-  sel:{"0-0":[0],"1-0":[1],"1-1":[1],"1-2":[0],"9-1":[11],"9-2":[0],"9-3":[0],"2-0":[1],"2-3":[1],...NORM2,"4-11":[2],"4-8":[1],"5-1":[0],"5-2":[0],
-   "7-0":[0],"7-1":[1],"7-2":[5],"7-3":[0],"7-4":[2],"7-5":[0],"7-6":[0],"8-0":[1]}, q:{zunge:1,zuck:1}},
- {n:"Transportverweigerung", d:"Untersuchung unauffällig, Pat. lehnt Transport ab und unterschreibt",
-  sel:{"0-0":[0],"1-0":[0],"1-1":[2],"2-0":[0],"2-3":[1],...NORM2,"4-8":[1],"5-1":[0],"5-2":[0],"7-0":[1],"7-7":[1],"7-8":[0],"8-0":[3]}}
-];
 function hasData(){return Object.values(st.sel).some(v=>v&&v.length)||st.meds.some(m=>(m.n||"").trim())||!!st.extra.trim()}
-function tplView(){
-  document.getElementById("ovBody").innerHTML=`<div class="tpllist">${TPL.map((t,i)=>`<div class="tplrow"><div><h3>${esc(t.n)}</h3><p>${esc(t.d)}</p></div><button type="button" class="btn primary" data-tpl="${i}">Laden</button></div>`).join("")}</div>`;
-}
-OV.templates=["Vorlagen","Lädt einen typischen Einsatz als Startpunkt. Danach alles prüfen und anpassen. Ersetzt den aktuellen Einsatz.",tplView];
-document.getElementById("tplBtn").onclick=()=>openOv("templates");
-document.getElementById("ovBody").addEventListener("click",e=>{
-  const b=e.target.closest("[data-tpl]"); if(!b)return;
-  if(hasData()&&!b.classList.contains("armed")){b.classList.add("armed");b.textContent="Ersetzen?";setTimeout(()=>{b.classList.remove("armed");b.textContent="Laden"},4000);return}
-  const t=TPL[+b.dataset.tpl];
-  st={sel:JSON.parse(JSON.stringify(t.sel)),txt:{},meds:JSON.parse(JSON.stringify(t.meds||[])),q:{...(t.q||{})},dx:"",dxT:"",ab:{},cat:{},side:{},extra:"",paras:st.paras,docyou:st.docyou};
-  document.getElementById("exampleNote").hidden=true; page=null; closeOv(); render(); window.scrollTo({top:0});
-});
 const saved=load();
-if(saved&&saved.sel){st=Object.assign({sel:{},txt:{},meds:[],q:{},dx:"",dxT:"",ab:{},cat:{},side:{},extra:"",paras:true},saved);
+if(saved&&saved.sel){st=Object.assign({sel:{},txt:{},meds:[],q:{},dx:"",dxT:"",ab:{},cat:{},side:{},extra:"",paras:true,sr:{},srTxt:false},saved);
   // ältere Stände: Symptome aus SAMPLER übernehmen
   if(st.sel["5-0"]&&!st.sel["9-1"]){st.sel["9-1"]=st.sel["5-0"];delete st.sel["5-0"]}
   if(st.sel["5-5"]&&!st.sel["9-2"]){const o=st.sel["5-5"][0];if(o===0)st.sel["9-2"]=[0];if(o===3)st.sel["9-2"]=[1];if(o===1)st.sel["9-3"]=[1];if(o===2)st.sel["9-3"]=[2];delete st.sel["5-5"]}}else{st=JSON.parse(JSON.stringify(EXAMPLE));document.getElementById("exampleNote").hidden=false}
