@@ -346,7 +346,7 @@ mark.pt.pw{background:color-mix(in srgb,var(--amber) 28%,transparent);color:var(
 <div class="wrap">
   <header>
     <div>
-      <div class="titlerow"><h1>RD Doku - Baukasten<span class="ver">V1.4</span></h1><label class="mode" for="docyou"><span>Protokoll für Pulsation docYou</span><input type="checkbox" id="docyou" role="switch"></label><label class="tsw" for="night" title="Hell / Dunkel umschalten"><input type="checkbox" id="night" role="switch" aria-label="Dunkles Design"><span class="tknob" aria-hidden="true"></span><span class="ti sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><span class="ti moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 1 1 9.4 4a6.4 6.4 0 0 0 10.6 10.6z"/></svg></span></label></div>
+      <div class="titlerow"><h1>RD Doku - Baukasten<span class="ver">V1.5</span></h1><label class="mode" for="docyou"><span>Protokoll für Pulsation docYou</span><input type="checkbox" id="docyou" role="switch"></label><label class="tsw" for="night" title="Hell / Dunkel umschalten"><input type="checkbox" id="night" role="switch" aria-label="Dunkles Design"><span class="tknob" aria-hidden="true"></span><span class="ti sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><span class="ti moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 1 1 9.4 4a6.4 6.4 0 0 0 10.6 10.6z"/></svg></span></label></div>
     </div>
     <div class="row">
       <button class="btn" id="reset" type="button">Neuer Einsatz</button>
@@ -421,7 +421,7 @@ const XABCDE={x:"x – Kritische Blutung",A:"A – Atemweg",B:"B – Atmung",C:"
 const SAMPLER={S:"S – Symptome",A:"A – Allergien",M:"M – Medikamente",P:"P – Patientengeschichte",L:"L – Letzte Mahlzeit / Ausscheidung",E:"E – Ereignis",R:"R – Risikofaktoren"};
 const S = [
  {t:"Auffindesituation", g:[
-  {l:"Einsatzort", m:"single", o:[["Häuslich","Einsatzort ist die häusliche Umgebung des Pat."],["Pflegeheim","Einsatzort ist eine Pflegeeinrichtung."],["Öffentlich","Einsatzort ist der öffentliche Raum."],["Arztpraxis","Einsatzort ist eine Arztpraxis."],["Arbeitsplatz","Einsatzort ist der Arbeitsplatz des Pat."]]}
+  {l:"Einsatzort", m:"single", silent:true, o:[["Häuslich","in häuslicher Umgebung"],["Pflegeheim","in einer Pflegeeinrichtung"],["Öffentlich","im öffentlichen Raum"],["Arztpraxis","in einer Arztpraxis"],["Arbeitsplatz","am Arbeitsplatz"]]}
  ]},
  {t:"Auffinden", merge:0, g:[
   {l:"Position", m:"single", silent:true, o:[["Sitzend","sitzend"],["Liegend","liegend"],["Stehend","stehend"]]},
@@ -431,13 +431,13 @@ const S = [
       if(i>=4)return e===2;                // Straße, Geschäft, Veranstaltung nur bei Öffentlich
       return true},
     o:[["Im Bett","im Bett"],["Am Boden","am Boden"],["Auf Stuhl / Sessel","auf einem Stuhl"],["Im Fahrzeug","im Fahrzeug"],["Straße","auf der Straße"],["Geschäft","in einem Geschäft"],["Veranstaltung","auf einer Veranstaltung"]]},
-  {l:"Vor Ort", m:"multi", o:["Angehörige","Pflegepersonal","Ersthelfer","Hausarzt","Polizei","Feuerwehr"], fn:si=>{const W=[["Angehörige",1],["das Pflegepersonal",0],["Ersthelfer",1],["der Hausarzt",0],["die Polizei",0],["die Feuerwehr",0]], i=active(si+"-2"); if(!i.length)return ""; const pl=i.length>1||W[i[0]][1]; return "Vor Ort "+(pl?"sind ":"ist ")+list(i.map(x=>W[x][0]))+" anwesend."}}
- ], lead:si=>{const a=[pick(si,0),pick(si,1)].filter(Boolean);return a.length?"Pat. wird "+a.join(" ")+" angetroffen.":""}},
+  {l:"Vor Ort", m:"multi", o:["Angehörige","Pflegepersonal","Ersthelfer","Hausarzt","Polizei","Feuerwehr"], fn:si=>{const W=[["Angehörige",1],["das Pflegepersonal",0],["Ersthelfer",1],["der Hausarzt",0],["die Polizei",0],["die Feuerwehr",0]], i=active(si+"-2"); if(!i.length)return ""; const pl=i.length>1||W[i[0]][1]; const t=list(i.map(x=>W[x][0])); return t[0].toUpperCase()+t.slice(1)+(pl?" sind":" ist")+" vor Ort."}}
+ ], lead:si=>{const a=[pick(0,0),pick(si,0),pick(si,1)].filter(Boolean);return a.length?"Pat. wird "+a.join(" ")+" angetroffen.":""}},
  {t:"Primary Assessment (xABC)", g:[
   {l:"Ersteindruck", m:"single", silent:true, o:[["Nicht kritisch","nicht kritisch"],["Potentiell kritisch","potentiell kritisch"],["Kritisch","kritisch"]]},
   {l:"Problem in", m:"multi", silent:true, show:{k:"2-0",i:[1,2]}, o:[["x – Blutung","x"],["A – Atemweg","A"],["B – Atmung","B"],["C – Kreislauf","C"]]},
   {l:"Begründung", m:"text", show:{k:"2-0",i:[1,2]}, ph:"z. B. Tachypnoe, spritzende Blutung Oberschenkel"},
-  {l:"Traumaereignis?", m:"single", o:[["Ja → STU","Traumatisches Ereignis, daher schnelle Trauma-Untersuchung (STU)."],["Nein","Kein Hinweis auf ein Traumaereignis."]]},
+  {l:"Traumaereignis?", m:"single", o:[["Ja → STU","Traumaereignis, daher schnelle Trauma-Untersuchung (STU)."],["Nein","Kein Hinweis auf ein Traumaereignis."]]},
   {l:"Sturzereignis?", m:"single", show:{k:"2-3",i:[0]}, fn:()=>sturzText(), o:[["Ja","ja"],["Nein","nein"]]},
   {l:"Sturzart", m:"single", silent:true, show:{k:"2-4",i:[0]}, o:[["Stolpersturz","Stolpersturz"],["Umgeknickt","Umknicktrauma"],["Synkope / Kollaps","Sturz nach Synkope / Kollaps"]]},
   {l:"Durchgehend wach?", m:"single", silent:true, show:{k:"2-4",i:[0]}, o:[["Ja","ja"],["Nein","nein"]]},
@@ -518,9 +518,9 @@ const S = [
      // ohne vorherige Maßnahmen nur "Besserung der Beschwerden"
      const hasM=S[si].g.some((g,gi)=>g.L!=="V"&&!g.silent&&groupText(si,gi,true));
      const t=[v===0&&!hasM?"Besserung der Beschwerden":S[si].g[13].o[v][1]];
-     if(v===0){const a=nrsVor(), b=gVis(si,14)?sel(si+"-14")[0]:null; if(a!=null&&b!=null)t.push(b<a?"NRS von "+a+"/10 auf "+b+"/10 gesenkt":"NRS unverändert "+a+"/10");
+     if(v===0){const a=nrsVor(), b=gVis(si,14)?sel(si+"-14")[0]:null; if(a!=null&&b!=null)t.push(b<a?"Schmerz von NRS "+a+"/10 auf "+b+"/10 gesunken":b>a?"Schmerz von NRS "+a+"/10 auf "+b+"/10 gestiegen":"Schmerz unverändert bei NRS "+a+"/10");
        const r=gVis(si,15)?sel(si+"-15")[0]:null; if(r===0)t.push("Beschwerden rückläufig"); if(r===1)t.push("Beschwerden nicht rückläufig")}
-     return t.join("; ")}, o:[["Besserung","Besserung der Beschwerden unter den Maßnahmen"],["Unverändert","keine Veränderung des Zustandsbildes"],["Verschlechterung","Verschlechterung des Zustandsbildes"]]},
+     return t.join(", ")}, o:[["Besserung","Besserung unter den Maßnahmen"],["Unverändert","Zustand unverändert"],["Verschlechterung","Verschlechterung des Zustands"]]},
   {L:"V", l:"NRS jetzt", m:"single", silent:true, show:{k:"6-13",i:[0]}, cond:()=>(nrsVor()||0)>=1, o:["0","1","2","3","4","5","6","7","8","9","10"]},
   {L:"V", l:"Beschwerden rückläufig?", m:"single", silent:true, show:{k:"6-13",i:[0]}, o:[["Ja","ja"],["Nein","nein"]]},
   {L:"B", l:"O₂-Fluss", m:"single", silent:true, show:{k:"6-3",i:[0]}, hint:"Begleitheft: Ziel-SpO₂ 92–96 %, bei Hyperkapnierisiko (z. B. COPD) 88–92 %. Hochdosiert 15 l/min bei schwerer Atemnot, CO-Intoxikation, kritisch krank.",
@@ -538,22 +538,26 @@ const S = [
   {l:"Zielklinik", m:"single", silent:true, show:{k:"7-0",i:[0]}, fn:si=>{const p=[pick(si,4),pick(si,5)].filter(Boolean); return p.length?"Zielklinik: "+p.join(", ")+".":""}, o:[["ZNA","Zentrale Notaufnahme"],["CPU","Chest Pain Unit"],["Stroke Unit","Stroke Unit"],["Schockraum","Schockraum"]]},
   {l:"Transportverlauf", m:"single", silent:true, show:{k:"7-0",i:[0]}, o:[["Komplikationslos","Der Transport verlief komplikationslos."],["Mit Komplikationen","Im Transportverlauf traten Komplikationen auf, s. Ergänzung."]]},
   {l:"Stattdessen", m:"single", show:{k:"7-0",i:[1]}, o:[
-    ["Ambulante Untersuchung / Behandlung","Ambulante Untersuchung und Behandlung vor Ort, kein Transport erforderlich. Pat. wurde aufgeklärt, bei Bedarf den kassenärztlichen Notdienst (116 117) zu kontaktieren, den Hausarzt aufzusuchen oder sich selbstständig in einer Notaufnahme vorzustellen sowie bei akuter Zustandsverschlechterung erneut den Notruf 112 zu wählen."],
-    ["Transportverweigerung","Pat. lehnt den Transport nach ausführlicher Aufklärung über mögliche Folgen ab. Pat. wurde über Alternativen informiert: kassenärztlicher Notdienst (116 117), Hausarzt, selbstständige Vorstellung in einer Notaufnahme sowie bei akuter Zustandsverschlechterung erneuter Notruf 112."]]},
-  {l:"Unterschrift", m:"single", show:{k:"7-7",i:[1]}, o:[["Pat. unterschreibt","Die Transportverweigerung wurde vom Pat. unterschrieben."],["Pat. verweigert","Pat. verweigert die Unterschrift."],["Gesetzl. Vertreter","Die Transportverweigerung wurde vom gesetzlichen Vertreter unterschrieben."]]},
+    ["Ambulante Untersuchung / Behandlung","Ambulante Untersuchung und Behandlung vor Ort, ein Transport ist nicht erforderlich. Pat. wurde aufgeklärt, sich bei Bedarf an den kassenärztlichen Notdienst (116 117) oder den Hausarzt zu wenden oder selbstständig eine Notaufnahme aufzusuchen und bei akuter Verschlechterung erneut den Notruf 112 zu wählen."],
+    ["Transportverweigerung","Pat. lehnt den Transport nach ausführlicher Aufklärung über mögliche Folgen ab und wurde über Alternativen informiert: kassenärztlicher Notdienst (116 117), Hausarzt, selbstständige Vorstellung in einer Notaufnahme und bei akuter Verschlechterung erneuter Notruf 112."]]},
+  {l:"Unterschrift", m:"single", show:{k:"7-7",i:[1]}, o:[["Pat. unterschreibt","Pat. hat die Transportverweigerung unterschrieben."],["Pat. verweigert","Pat. verweigert die Unterschrift."],["Gesetzl. Vertreter","Der gesetzliche Vertreter hat die Transportverweigerung unterschrieben."]]},
   {l:"Aufklärung", m:"action", act:"refusal", btn:"Aufklärung: Kriterien laut Kompendium", show:{k:"7-7",i:[1]}}
  ], lead:si=>{
    // "Transport sitzend, ohne NA, Zielklinik: …, komplikationslos."
    if(sel(si+"-0")[0]!==0)return "";
    const v=k=>gVis(si,k)?sel(si+"-"+k)[0]:undefined, p=[];
    if(v(1)===0)p.push("sitzend"); if(v(1)===1){const l=pick(si,2);p.push("liegend"+(l?" in "+l:""))}
-   if(v(3)===0)p.push("ohne NA"); if(v(3)===1)p.push("in NA-Begleitung (weiteres s. Notarztprotokoll)");
-   const z=[pick(si,4),pick(si,5)].filter(Boolean); if(z.length)p.push("Zielklinik: "+z.join(" / "));
-   if(v(6)===0)p.push("komplikationslos"); if(v(6)===1)p.push("mit Komplikationen (s. Ergänzung)");
-   return p.length?"Transport "+p.join(", ")+".":"";
+   if(v(3)===0)p.push("ohne NA"); if(v(3)===1)p.push("mit NA-Begleitung (s. Notarztprotokoll)");
+   // Artikel: Zielklinik ZNA, CPU, Stroke Unit, Schockraum · Fachabteilung (Kreißsaal = den)
+   const ZA=["die","die","die","den"], z=v(5), f=v(4);
+   if(z!=null)p.push("in "+ZA[z]+" "+S[si].g[5].o[z][1]+(f!=null?" ("+S[si].g[4].o[f][1]+")":""));
+   else if(f!=null)p.push("in "+(f===6?"den":"die")+" "+S[si].g[4].o[f][1]);
+   let t=p.length?"Transport "+p.join(" "):"";
+   if(v(6)===0)t=(t||"Transport")+", komplikationslos"; if(v(6)===1)t=(t||"Transport")+", Komplikationen während des Transports (s. Ergänzung)";
+   return t?t+".":"";
  }},
  {t:"Aufklärung & Einwilligung", end:true, g:[
-  {l:"BGB § 630e/d", m:"single", o:[["Erfolgte","Aufklärung und Einwilligung nach BGB § 630e und § 630d erfolgte."],["Mutmaßl. Wille","Pat. aufgrund einer Bewusstseinsstörung nicht einwilligungsfähig, Handeln im mutmaßlichen Patientenwillen nach BGB § 630d."],["Betreuer / Vollmacht","Aufklärung und Einwilligung nach BGB § 630e und § 630d erfolgte über den gesetzlichen Betreuer bzw. Bevollmächtigten."],["Ablehnung","Aufklärung nach BGB § 630e erfolgte, Pat. ist einwilligungsfähig und lehnt die Maßnahmen ab."]]}
+  {l:"BGB § 630e/d", m:"single", o:[["Erfolgte","Aufklärung und Einwilligung nach BGB § 630e und § 630d erfolgten."],["Mutmaßl. Wille","Pat. ist aufgrund einer Bewusstseinsstörung nicht einwilligungsfähig, daher Handeln nach dem mutmaßlichen Patientenwillen (BGB § 630d)."],["Betreuer / Vollmacht","Aufklärung und Einwilligung nach BGB § 630e und § 630d erfolgten über den gesetzlichen Betreuer bzw. Bevollmächtigten."],["Ablehnung","Pat. wurde nach BGB § 630e aufgeklärt, ist einwilligungsfähig und lehnt die Maßnahmen ab."]]}
  ]},
  {t:"Beschwerden", g:[
   {l:"Pat.", m:"single", silent:true, o:[["Patient","Der Patient"],["Patientin","Die Patientin"]]},
@@ -570,9 +574,9 @@ const S = [
    const sy=symParts(si); if(!sy.length)return "";
    const who=pick(si,0)||"Der Patient";
    const since=sinceText();
-   const how=pick(si,2);
-   return who+" klagt"+(since?" seit "+since:"")+" über "+list(sy)+(how?", "+how:"")+".";
- }, tail:()=>{const q=st.q||{}, y=QS.filter(x=>q[x.id]===1).map(x=>x.f); return y.length?"Zusätzlich erhoben: "+y.join(", ")+".":""}},
+   const how=sel(si+"-2")[0];
+   return who+" klagt"+(since?" seit "+since:"")+" über "+list(sy)+"."+(how===0?" Die Beschwerden traten plötzlich auf.":how===1?" Die Beschwerden nehmen langsam zu.":"");
+ }, tail:()=>{const q=st.q||{}, y=QS.filter(x=>q[x.id]===1).map(x=>x.f); return y.length?"Auf Nachfrage: "+y.join(", ")+".":""}},
  {t:"Vitalparameter", nodoc:true, g:[{l:"Werte", m:"vital", nodot:true, fn:()=>vitalText()}]}
 ];
 S.forEach(s=>s.g.forEach(g=>{if(g.o)g.o=g.o.map(o=>Array.isArray(o)?o:[o,o])}));
@@ -619,17 +623,16 @@ function sinceText(){
 function sturzText(){
   const v=k=>{const g=S[2].g[k],i=sel("2-"+k)[0];return gVis(2,k)&&i!=null?i:null};
   if(v(4)==null)return ""; if(v(4)===1)return "Kein Sturzereignis.";
-  const out=[], art=v(5)!=null?S[2].g[5].o[v(5)][1]:"";
-  out.push(art?art+".":"Sturzereignis.");
-  const w=v(6),m=v(7),p=[];
-  if(w===0)p.push("Pat. war durchgehend wach"); if(w===1)p.push("Pat. war nicht durchgehend wach");
-  if(m===0)p.push("Erinnerung an das Ereignis vorhanden"); if(m===1)p.push("keine Erinnerung an das Ereignis");
-  if(p.length){let t=p.join(", ");out.push(t[0].toUpperCase()+t.slice(1)+".")}
-  const kopf=v(8); if(kopf!=null)out.push(["Kopfanprall.","Kein Kopfanprall.","Kopfanprall nicht auszuschließen."][kopf]);
+  const out=[], art=v(5)!=null?S[2].g[5].o[v(5)][1]:"Sturzereignis";
+  const w=v(6),m=v(7);
+  const pt=[w===0?"war durchgehend wach":w===1?"war nicht durchgehend wach":"",m===0?"erinnert sich an das Ereignis":m===1?"hat keine Erinnerung an das Ereignis":""].filter(Boolean).join(" und ");
+  out.push(art+(pt?", Pat. "+pt:"")+".");
+  const p=[], kopf=v(8); if(kopf!=null)p.push(["Kopfanprall","kein Kopfanprall","Kopfanprall nicht auszuschließen"][kopf]);
   const ak=v(9);
   if(ak===0){const g=S[2].g[10],l=sel("2-10").map(i=>g.o[i][1]),own=((st.txt||{})["2-10:own"]||"").trim(); if(own)l.push(own);
-    out.push(l.length?"Antikoagulation mit "+list(l)+".":"Pat. ist antikoaguliert.")}
-  if(ak===1)out.push("Keine Antikoagulation.");
+    p.push(l.length?"Antikoagulation mit "+list(l):"Pat. steht unter Antikoagulation")}
+  if(ak===1)p.push("keine Antikoagulation");
+  if(p.length){const t=p.join(", ");out.push(t[0].toUpperCase()+t.slice(1)+".")}
   return out.join(" ");
 }
 // NRS aus dem Secondary Assessment (E)
@@ -666,7 +669,7 @@ function patTerms(){
   const v=k=>gVis(2,+k.split("-")[1])?sel(k)[0]:null;
   if(v("2-6")===1)T.push("nicht durchgehend wach"); if(v("2-7")===1)T.push("keine Erinnerung an das Ereignis");
   if(v("2-8")===0)T.push("Kopfanprall"); if(v("2-8")===2)T.push("Kopfanprall nicht auszuschließen");
-  if(sel("6-13")[0]===2)T.push("Verschlechterung des Zustandsbildes"); if(sel("7-6")[0]===1)T.push("mit Komplikationen");
+  if(sel("6-13")[0]===2)T.push("Verschlechterung des Zustands"); if(sel("7-6")[0]===1)T.push("Komplikationen während des Transports");
   return [...new Set(T.filter(Boolean))].sort((a,b)=>b.length-a.length);
 }
 const reEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
@@ -770,7 +773,7 @@ function secText(si){
     let lines=s.list?listLines(si):stuLines(si);
     const head=s.list?s.list.head:"STU";
     if(si===6){const m=lines.filter(l=>!l.startsWith("Verlauf: ")),v=lines.filter(l=>l.startsWith("Verlauf: "));
-      if(!m.length)return st.paras?["Maßnahmen: Keine",...v].join("\n"):["Maßnahmen: Keine",...v].join("; ")+".";}
+      if(!m.length)return st.paras?["Maßnahmen: keine",...v].join("\n"):["Maßnahmen: keine",...v].join("; ")+".";}
     if(!lines.length)return "";
     return st.paras?head+":\n"+lines.join("\n"):head+": "+lines.join("; ")+".";
   }
@@ -785,7 +788,7 @@ function blocks(){
     if(s.merge!=null){const tg=main.find(b=>b.id===String(s.merge)); if(tg){tg.t+=" "+x;return} main.push({id:String(s.merge),t:x});return}
     (s.end?tail:main).push({id:String(si),t:x})});
   // "Maßnahmen: Keine" nur zeigen, wenn sonst schon etwas eingetragen ist
-  const rest=main.concat(tail).filter(b=>b.t!=="Maßnahmen: Keine");
+  const rest=main.concat(tail).filter(b=>b.t!=="Maßnahmen: keine");
   const all=rest.length||st.extra.trim()?main.concat(tail):[]; const sx=all.length?srText():""; if(sx)all.push({id:"sr",t:sx}); if(st.extra.trim())all.push({id:"extra",t:st.extra.trim()});
   return all;
 }
