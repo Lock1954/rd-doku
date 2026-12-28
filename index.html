@@ -166,6 +166,12 @@ aside h2{margin:0;font-size:1rem;font-weight:600;display:flex;justify-content:sp
 .qfoot{padding-top:12px;border-top:1px solid var(--line)}
 .owndx{display:flex;flex-direction:column;gap:6px}
 .owndx select{width:100%}
+.dxres{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.dxopt{padding:9px 11px;min-height:44px;cursor:pointer;border-top:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;line-height:1.25;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.dxopt:first-child{border-top:0}
+.dxopt small{color:var(--muted);font-size:.8rem}
+.dxopt[aria-selected="true"]{background:var(--accent-soft)}
+@media (hover:hover){.dxopt:hover{background:var(--accent-soft)}}
 .ddxh{margin:6px 0 0;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:500}
 .refbtns{display:flex;flex-wrap:wrap;gap:4px}
 .mini{font:inherit;font-size:.76rem;font-weight:500;border:1px solid var(--accent);color:var(--accent);background:var(--surface);border-radius:6px;padding:4px 7px;cursor:pointer;white-space:nowrap;min-height:30px}
@@ -358,7 +364,7 @@ mark.pt.pw{background:color-mix(in srgb,var(--amber) 28%,transparent);color:var(
 <div class="wrap">
   <header>
     <div>
-      <div class="titlerow"><h1><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#0B3A78"/><path d="M80 96H222L318 192V368H56V120a24 24 0 0 1 24-24Z" fill="#fff"/><path d="M222 96V168a24 24 0 0 0 24 24H318Z" fill="#FF4D4F"/><path d="M334 216H388Q406 216 415 232L446 288Q452 299 452 312V344a24 24 0 0 1-24 24H334Z" fill="#fff"/><path d="M356 242H384Q389 242 392 247L416 292H356Z" fill="#82B6EC"/><rect x="346" y="166" width="60" height="32" rx="16" fill="#5BB0FF"/><rect x="84" y="212" width="206" height="40" rx="20" fill="#0B4C9C"/><rect x="84" y="266" width="84" height="40" rx="20" fill="#82B6EC"/><rect x="180" y="266" width="110" height="40" rx="20" fill="#0B4C9C"/><g fill="#fff" stroke="#0B3A78" stroke-width="18"><circle cx="146" cy="372" r="46"/><circle cx="376" cy="372" r="46"/></g></svg><span>RD Doku <span class="sub2">Baukasten<span class="ver">V1.7</span></span></span></h1><label class="mode" for="docyou"><span>Protokoll für Pulsation docYou</span><input type="checkbox" id="docyou" role="switch"></label><label class="tsw" for="night" title="Hell / Dunkel umschalten"><input type="checkbox" id="night" role="switch" aria-label="Dunkles Design"><span class="tknob" aria-hidden="true"></span><span class="ti sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><span class="ti moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 1 1 9.4 4a6.4 6.4 0 0 0 10.6 10.6z"/></svg></span></label></div>
+      <div class="titlerow"><h1><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#0B3A78"/><path d="M80 96H222L318 192V368H56V120a24 24 0 0 1 24-24Z" fill="#fff"/><path d="M222 96V168a24 24 0 0 0 24 24H318Z" fill="#FF4D4F"/><path d="M334 216H388Q406 216 415 232L446 288Q452 299 452 312V344a24 24 0 0 1-24 24H334Z" fill="#fff"/><path d="M356 242H384Q389 242 392 247L416 292H356Z" fill="#82B6EC"/><rect x="346" y="166" width="60" height="32" rx="16" fill="#5BB0FF"/><rect x="84" y="212" width="206" height="40" rx="20" fill="#0B4C9C"/><rect x="84" y="266" width="84" height="40" rx="20" fill="#82B6EC"/><rect x="180" y="266" width="110" height="40" rx="20" fill="#0B4C9C"/><g fill="#fff" stroke="#0B3A78" stroke-width="18"><circle cx="146" cy="372" r="46"/><circle cx="376" cy="372" r="46"/></g></svg><span>RD Doku <span class="sub2">Baukasten<span class="ver">V1.7.1</span></span></span></h1><label class="mode" for="docyou"><span>Protokoll für Pulsation docYou</span><input type="checkbox" id="docyou" role="switch"></label><label class="tsw" for="night" title="Hell / Dunkel umschalten"><input type="checkbox" id="night" role="switch" aria-label="Dunkles Design"><span class="tknob" aria-hidden="true"></span><span class="ti sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><span class="ti moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 1 1 9.4 4a6.4 6.4 0 0 0 10.6 10.6z"/></svg></span></label></div>
     </div>
     <div class="row">
       <button class="btn" id="openSug" type="button" aria-label="Verbesserung vorschlagen">Verbesserung<span class="lg">&nbsp;vorschlagen</span></button>
@@ -391,6 +397,8 @@ mark.pt.pw{background:color-mix(in srgb,var(--amber) 28%,transparent);color:var(
       <div id="medwarn-side"></div>
       <h2>Verdachtsdiagnose</h2>
       <div class="owndx">
+        <input class="txt" type="search" id="dxq" placeholder="Verdachtsdiagnose suchen …" aria-label="Verdachtsdiagnose suchen" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dxres" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+        <div class="dxres" id="dxres" role="listbox" aria-label="Gefundene Verdachtsdiagnosen" hidden></div>
         <select id="ownDx" aria-label="Eigene Verdachtsdiagnose"></select>
         <input class="txt" id="ownDxText" placeholder="Eigene Verdachtsdiagnose" hidden aria-label="Eigene Verdachtsdiagnose eintippen">
         <div class="refbtns" id="ownDxAct"></div>
@@ -1142,7 +1150,7 @@ function renderDdx(){
 function renderOwnDx(){
   const sel=document.getElementById("ownDx"); if(!sel)return;
   if(!sel.options.length){
-    sel.innerHTML=`<option value="">Eigene Verdachtsdiagnose wählen …</option>`+DXLIST.map(([g,l])=>`<optgroup label="${esc(g)}">${l.slice().sort((a,b)=>a[1].localeCompare(b[1],"de")).map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join("")}</optgroup>`).join("")+`<option value="__other">Andere (eintippen)</option>`;
+    sel.innerHTML=`<option value="">Oder aus der Liste wählen …</option>`+DXLIST.map(([g,l])=>`<optgroup label="${esc(g)}">${l.slice().sort((a,b)=>a[1].localeCompare(b[1],"de")).map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join("")}</optgroup>`).join("")+`<option value="__other">Andere (eintippen)</option>`;
   }
   sel.value=DX[st.dx]||st.dx==="__other"?st.dx:"";
   const t=document.getElementById("ownDxText"), act=document.getElementById("ownDxAct");
@@ -1246,6 +1254,56 @@ const DXLIST=[
  ["Reanimation",[["reaE","Herz-Kreislauf-Stillstand (Erwachsene)"],["reaK","Herz-Kreislauf-Stillstand (Kind)"],["nls","Herz-Kreislauf-Stillstand (Neugeborenes)"],["rosc","Zustand nach Reanimation (ROSC)"]]]
 ];
 const DX={}; DXLIST.forEach(([g,l])=>l.forEach(([k,n,b,m])=>{const bk=b===undefined?k:b;DX[k]={n,b:bk,m:m||("b:"+bk)}}));
+// Suche nach Verdachtsdiagnosen. Weitere Suchwörter helfen nur beim Finden, im Text steht immer der Name aus DXLIST
+const DXALIAS={acs:"Herzinfarkt,Myokardinfarkt,Infarkt,STEMI,NSTEMI,Angina pectoris",aorta:"Aortendissektion,Aortenaneurysma",arter:"Arterienverschluss,Extremitätenischämie",
+ hyp:"Bluthochdruck,Hypertonie,Hypertensive Krise",brady:"AV-Block",tachy:"Vorhofflimmern,SVT,VT,Kammertachykardie,Herzrasen",oedem:"Linksherzinsuffizienz,Herzinsuffizienz",lae:"LAE,Lungenembolie,Embolie",
+ schock:"Volumenmangel",synk:"Ohnmacht,Kollaps,Bewusstlosigkeit",obstr:"Asthmaanfall,Bronchospasmus",afk:"Verschlucken,Bolus,Aspiration",pneu:"Lungenentzündung",ptx:"Spannungspneumothorax",
+ okind:"Krupp,Pseudokrupp,Epiglottitis",tracheo:"Trachealkanüle,Kanüle",krampf:"Epilepsie,Epileptischer Anfall,Status epilepticus,Fieberkrampf",stroke:"Apoplex,Insult,TIA,Hirnblutung",
+ abd:"Bauchschmerzen,Appendizitis,Ileus",ana:"Allergie,Allergische Reaktion",dehyd:"Exsikkose,Austrocknung",hitze:"Hitzschlag,Sonnenstich,Hitzeerschöpfung",hyper:"Überzuckerung,Ketoazidose",
+ hypo:"Unterzucker,Unterzuckerung",hypoth:"Unterkühlung",intox:"Vergiftung,Überdosis,Alkohol,Drogen",co:"CO-Vergiftung,Rauchgas",sepsis:"Blutvergiftung",becken:"Beckenfraktur",
+ fraktur:"Knochenbruch,Bruch",poly:"Schwerverletzt",sht:"SHT,Kopfverletzung,Gehirnerschütterung",trauma:"Wunde,Prellung",ws:"Wirbelfraktur,HWS,BWS,LWS",geburt:"Entbindung,Wehen",
+ reaE:"Reanimation,CPR,Herzstillstand",reaK:"Reanimation,CPR,Kinderreanimation",nls:"Reanimation,NLS,Neugeborenenreanimation"};
+// ä wird als "ae" und als "a" gefunden; Satzzeichen zählen als Leerzeichen
+const dxClean=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const dxNorm=t=>{t=t.toLowerCase().normalize("NFC").replace(/ß/g,"ss");return [dxClean(t),dxClean(t.replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue"))]};
+const DXIDX=DXLIST.flatMap(([g,l])=>l.map(([k,n])=>({k,n,g,s:dxNorm(n),a:(DXALIAS[k]||"").split(",").filter(Boolean).map(w=>({w,s:dxNorm(w)}))})));
+// Rang: 0 = Wortanfang im Namen, 1 = Wortanfang im Suchwort, 2 = mitten im Namen
+function dxFind(q){
+  const [q1,q2]=dxNorm(q); if(!q1)return [];
+  const has=(txts,start)=>txts.some((t,i)=>[q1,q2][i].split(" ").every(w=>start?(" "+t).includes(" "+w):t.includes(w)));
+  return DXIDX.map(d=>{
+    if(has(d.s,true))return {...d,r:0};
+    const a=d.a.find(x=>has(x.s,true)); if(a)return {...d,r:1,via:a.w};
+    return has(d.s,false)?{...d,r:2}:null}).filter(Boolean).sort((a,b)=>a.r-b.r||a.n.localeCompare(b.n,"de")).slice(0,8);
+}
+let dxAct=-1;
+function dxShow(){
+  const i=document.getElementById("dxq"),box=document.getElementById("dxres"),q=i.value.trim(),l=q?dxFind(q):[];
+  const o=l.map(d=>[`data-dx="${d.k}"`,d.n,d.via?"gefunden über „"+d.via+"“":d.g]);
+  if(q&&!l.some(d=>d.n.toLowerCase()===q.toLowerCase()))o.push(["data-dxown",`„${q}“ übernehmen`,l.length?"als eigene Verdachtsdiagnose":"Nicht in der Liste, als eigene Verdachtsdiagnose eintragen"]);
+  dxAct=q&&o.length?0:-1;
+  box.innerHTML=o.map(([a,n,h],x)=>`<div class="dxopt" role="option" id="dxo-${x}" ${a} aria-selected="${x===dxAct}"><span>${esc(n)}</span><small>${esc(h)}</small></div>`).join("");
+  box.hidden=!o.length; i.setAttribute("aria-expanded",String(!!o.length)); dxMark();
+}
+function dxMark(){
+  document.querySelectorAll("#dxres .dxopt").forEach((e,x)=>{e.setAttribute("aria-selected",String(x===dxAct));if(x===dxAct)e.scrollIntoView({block:"nearest"})});
+  const i=document.getElementById("dxq"); if(dxAct<0)i.removeAttribute("aria-activedescendant"); else i.setAttribute("aria-activedescendant","dxo-"+dxAct);
+}
+function dxClear(){document.getElementById("dxq").value="";dxShow()}
+function dxPick(e){
+  if(!e)return; const own=e.hasAttribute("data-dxown");
+  st.dxT=own?document.getElementById("dxq").value.trim():""; st.dx=own?"__other":e.dataset.dx;
+  dxClear(); save(); renderDdx(); document.getElementById("ownDx").focus({preventScroll:true});
+}
+document.getElementById("dxq").addEventListener("input",dxShow);
+document.getElementById("dxq").addEventListener("keydown",e=>{
+  if(e.isComposing)return; const o=document.querySelectorAll("#dxres .dxopt");
+  if(e.key==="Escape"){dxClear();return}
+  if(!o.length)return;
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();dxAct=(dxAct+(e.key==="ArrowDown"?1:-1)+o.length)%o.length;dxMark()}
+  else if(e.key==="Enter"){e.preventDefault();dxPick(o[dxAct])}
+});
+document.getElementById("dxres").addEventListener("click",e=>dxPick(e.target.closest(".dxopt")));
 // Freigabe laut Kompendium, Spalte "TNA - Bergisches Land". Angegeben ist die Mindestqualifikation;
 // ★ = vorabdelegiert für NotSan (freigegeben ohne Nachforderung). "" = kein Eintrag für TNA-BL.
 // c: abweichende Freigabe in einzelnen Behandlungspfaden (Schlüssel wie in BPR)
@@ -1709,7 +1767,7 @@ document.addEventListener("click",e=>{
   const z=e.target.closest("[data-zoom]"); if(z&&view){view.zoom=Math.max(.6,Math.min(3,view.zoom+(+z.dataset.zoom)*.4));drawPdf()}
 });
 document.addEventListener("change",async e=>{
-  if(e.target.id==="ownDx"){st.dx=e.target.value;if(st.dx!=="__other")st.dxT="";save();renderDdx();if(st.dx==="__other")document.getElementById("ownDxText").focus();return}
+  if(e.target.id==="ownDx"){dxClear();st.dx=e.target.value;if(st.dx!=="__other")st.dxT="";save();renderDdx();if(st.dx==="__other")document.getElementById("ownDxText").focus();return}
   if(e.target.id!=="pdfPick"||!view)return;
   const f=e.target.files&&e.target.files[0]; if(!f)return;
   const buf=await f.arrayBuffer(); pdfMem[view.w]=buf; delete pdfDoc[view.w]; view.page=null;
@@ -1726,7 +1784,7 @@ function setNight(on){applyNight(on);try{localStorage.setItem("rd-night",on?"1":
   const on=v==null?sys:v==="1"; document.getElementById("night").checked=on; if(v!=null)applyNight(on)})();
 document.getElementById("night").addEventListener("change",e=>setNight(e.target.checked));
 document.getElementById("paras").addEventListener("change",e=>{st.paras=e.target.checked;update()});
-function reset(){page=null;st={sel:{},txt:{},meds:[],q:{},dx:"",dxT:"",ab:{},cat:{},side:{},extra:"",paras:st.paras,docyou:st.docyou,sr:{},srTxt:st.srTxt};document.getElementById("exampleNote").hidden=true;render();window.scrollTo({top:0})}
+function reset(){dxClear();page=null;st={sel:{},txt:{},meds:[],q:{},dx:"",dxT:"",ab:{},cat:{},side:{},extra:"",paras:st.paras,docyou:st.docyou,sr:{},srTxt:st.srTxt};document.getElementById("exampleNote").hidden=true;render();window.scrollTo({top:0})}
 // Zweiter Tipp innerhalb von 4 s bestätigt das Löschen
 function armReset(btn,label){let t=null;btn.onclick=()=>{
   if(btn.classList.contains("armed")){clearTimeout(t);btn.classList.remove("armed");btn.textContent=label;reset();return}
