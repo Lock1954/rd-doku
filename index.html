@@ -275,10 +275,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pnav{display:flex;justify-content:space-between;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
 .pnav .btn{min-width:0}
 section h2{font-size:1.12rem}
-@media (max-width:860px){aside.mhide{display:none}}
+@media (max-width:759px){aside.mhide{display:none}}
 @media (prefers-reduced-motion:reduce){.stepbar i{transition:none}}
 @media (min-width:700px){.steplist{flex-wrap:wrap;overflow:visible}}
-@media (min-width:861px){aside{top:calc(env(safe-area-inset-top,0px) + 124px);max-height:calc(100vh - 140px);overflow:auto}}
+@media (min-width:760px){aside{top:calc(env(safe-area-inset-top,0px) + var(--stepsh,112px) + 12px);max-height:calc(100vh - var(--stepsh,112px) - 28px);overflow:auto}}
 .chips{align-items:flex-start;align-content:flex-start}
 /* iPad / Touch: keine Zoom-Sprünge beim Tippen in Felder, größere Tippflächen */
 input,select,textarea{font-size:16px}
@@ -351,7 +351,7 @@ mark.pt.pw{background:color-mix(in srgb,var(--amber) 28%,transparent);color:var(
 .rel-none{color:var(--muted);border-color:var(--line);background:var(--bg)}
 .medhead .rel{margin-right:auto}
 .bar{display:none}
-@media (max-width:860px){
+@media (max-width:759px){
   .wrap{grid-template-columns:minmax(0,1fr)}
   aside{position:static}
   #out{max-height:none}
@@ -375,12 +375,40 @@ mark.pt.pw{background:color-mix(in srgb,var(--amber) 28%,transparent);color:var(
 }
 @media (max-width:359px){header{gap:3px 6px}header h1{font-size:1.2rem;gap:7px}header h1 .logo{width:34px;height:34px}header h1 .sub2{font-size:.8rem}header h1 .ver{margin-left:4px}}
 @media (max-width:520px){.grp{grid-template-columns:minmax(0,1fr)}.lbl{padding-top:0}}
+/* Größere Tippflächen (44 Punkte), ruhige Beschriftungen */
+.chip,.btn{min-height:44px}
+.lbl{font-size:.88rem;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink);padding-top:11px}
+.lbl small{font-weight:400;color:var(--muted);font-size:.78rem;opacity:1}
+/* Beispiel-Hinweis als schmale Zeile */
+#exampleNote{flex-wrap:nowrap;padding:2px 4px 2px 12px}
+#exampleNote .btn{min-height:40px;padding:6px 12px}
+/* Kopier-Meldung auf schmalen Geräten */
+.flash{display:none}
+@media (max-width:759px){.flash{display:block;position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:16;background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 14px;text-align:center;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.25)}}
+/* Schmale Geräte: aktueller Abschnitt als ein Knopf, der die ganze Liste öffnet */
+.stepsum{display:none}
+@media (max-width:699px){
+  .stepsum{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 14px;font:inherit;font-weight:600;text-align:left;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;cursor:pointer;touch-action:manipulation}
+  .stepsum .sname{flex:1;min-width:0}
+  .stepsum .soffen{color:var(--crit);font-size:.86rem}
+  .stepsum .scount{color:var(--muted);font-size:.86rem;font-weight:500}
+  .stepsum .schev{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+  .steps.open .stepsum .schev{transform:translateY(2px) rotate(225deg)}
+  .steps .steplist{display:none}
+  .steps.open .steplist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:6px;max-height:60vh;overflow:auto}
+  .steps .step{min-height:44px;justify-content:flex-start}
+}
+/* iPad hochkant: Text daneben, Beschriftungen über den Knöpfen */
+@media (min-width:760px) and (max-width:999px){
+  .wrap{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+  .grp{grid-template-columns:minmax(0,1fr)}.lbl{padding-top:0}
+}
 </style>
 
 <div class="wrap">
   <header>
     <div>
-      <div class="titlerow"><h1><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#0B3A78"/><path d="M80 96H222L318 192V368H56V120a24 24 0 0 1 24-24Z" fill="#fff"/><path d="M222 96V168a24 24 0 0 0 24 24H318Z" fill="#FF4D4F"/><path d="M334 216H388Q406 216 415 232L446 288Q452 299 452 312V344a24 24 0 0 1-24 24H334Z" fill="#fff"/><path d="M356 242H384Q389 242 392 247L416 292H356Z" fill="#82B6EC"/><rect x="346" y="166" width="60" height="32" rx="16" fill="#5BB0FF"/><rect x="84" y="212" width="206" height="40" rx="20" fill="#0B4C9C"/><rect x="84" y="266" width="84" height="40" rx="20" fill="#82B6EC"/><rect x="180" y="266" width="110" height="40" rx="20" fill="#0B4C9C"/><g fill="#fff" stroke="#0B3A78" stroke-width="18"><circle cx="146" cy="372" r="46"/><circle cx="376" cy="372" r="46"/></g></svg><span>RD Doku <span class="sub2">Baukasten<span class="ver">V1.7.2</span></span></span></h1><label class="mode" for="docyou"><span>Protokoll für Pulsation docYou</span><input type="checkbox" id="docyou" role="switch"></label><label class="tsw" for="night" title="Hell / Dunkel umschalten"><input type="checkbox" id="night" role="switch" aria-label="Dunkles Design"><span class="tknob" aria-hidden="true"></span><span class="ti sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><span class="ti moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 1 1 9.4 4a6.4 6.4 0 0 0 10.6 10.6z"/></svg></span></label></div>
+      <div class="titlerow"><h1><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#0B3A78"/><path d="M80 96H222L318 192V368H56V120a24 24 0 0 1 24-24Z" fill="#fff"/><path d="M222 96V168a24 24 0 0 0 24 24H318Z" fill="#FF4D4F"/><path d="M334 216H388Q406 216 415 232L446 288Q452 299 452 312V344a24 24 0 0 1-24 24H334Z" fill="#fff"/><path d="M356 242H384Q389 242 392 247L416 292H356Z" fill="#82B6EC"/><rect x="346" y="166" width="60" height="32" rx="16" fill="#5BB0FF"/><rect x="84" y="212" width="206" height="40" rx="20" fill="#0B4C9C"/><rect x="84" y="266" width="84" height="40" rx="20" fill="#82B6EC"/><rect x="180" y="266" width="110" height="40" rx="20" fill="#0B4C9C"/><g fill="#fff" stroke="#0B3A78" stroke-width="18"><circle cx="146" cy="372" r="46"/><circle cx="376" cy="372" r="46"/></g></svg><span>RD Doku <span class="sub2">Baukasten<span class="ver">V1.8</span></span></span></h1><label class="mode" for="docyou"><span>Protokoll für Pulsation docYou</span><input type="checkbox" id="docyou" role="switch"></label><label class="tsw" for="night" title="Hell / Dunkel umschalten"><input type="checkbox" id="night" role="switch" aria-label="Dunkles Design"><span class="tknob" aria-hidden="true"></span><span class="ti sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><span class="ti moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 1 1 9.4 4a6.4 6.4 0 0 0 10.6 10.6z"/></svg></span></label></div>
     </div>
     <div class="row">
       <button class="btn" id="openSug" type="button" aria-label="Verbesserung vorschlagen" title="Verbesserung vorschlagen"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.6.5.9 1.1.9 1.8h6c0-.7.3-1.3.9-1.8A6.5 6.5 0 0 0 12 2.5z"/></svg><span class="lg">Verbesserung vorschlagen</span></button>
@@ -388,10 +416,10 @@ mark.pt.pw{background:color-mix(in srgb,var(--amber) 28%,transparent);color:var(
     </div>
   </header>
 
-  <nav class="steps" id="steps" aria-label="Abschnitte"><div class="stepbar"><i id="stepprog"></i></div><div class="steplist" id="steplist"></div></nav>
+  <nav class="steps" id="steps" aria-label="Abschnitte"><div class="stepbar"><i id="stepprog"></i></div><button type="button" class="stepsum" id="stepsum" aria-expanded="false" aria-controls="steplist"></button><div class="steplist" id="steplist"></div></nav>
 
   <div class="note" id="exampleNote" hidden>
-    <span>Beispielfall (Brustschmerz) ist vorausgewählt, damit du siehst, wie der Text entsteht.</span>
+    <span>Beispielfall: Brustschmerz</span>
     <button class="btn" id="reset2" type="button">Leeren</button>
   </div>
 
@@ -437,6 +465,8 @@ mark.pt.pw{background:color-mix(in srgb,var(--amber) 28%,transparent);color:var(
 </div>
 
 <div class="upd" id="upd" hidden role="status"><span>Neue Version verfügbar.</span><button type="button" class="btn primary" id="updBtn">Neu laden</button></div>
+
+<div class="flash" id="flash" role="status" hidden></div>
 
 <div class="bar">
   <button class="btn primary" id="copy2" type="button">Text kopieren</button>
@@ -1441,7 +1471,7 @@ function render(){
         (g.cats||[]).forEach(c=>{const on=!!(st.cat&&st.cat[key+":"+c.id])||cur.some(i=>g.o[i][3]===c.id);
           ent.push({l:c.l,h:`<div class="ddgrp"><label class="ddopt"><input type="checkbox" class="ddcat" data-dcat="${key}|${c.id}"${on?" checked":""}> ${esc(c.l)} …</label><div class="ddsub" id="ddsub-${key}"${on?"":" hidden"}>${g.porder.map(cbx).join("")}<div class="ddloc">${locRow(key,"z. B. rechter Unterbauch")}</div></div></div>`})});
         ent.sort((a,b)=>a.l.localeCompare(b.l,"de"));
-        d.innerHTML=`<div class="lbl">${g.l}<small>mehrfach</small></div><details class="dd" id="dd-${key}"${ddOpen["dd-"+key]?" open":""}><summary>${ddSummary(g,cur,key)}</summary><div class="ddlist">${ent.map(x=>x.h).join("")}${g.own?`<label class="ddown" for="t-${key}-own">Weitere (eigene Eingabe)<input class="txt" id="t-${key}-own" data-t="${key}:own" placeholder="${key==="9-1"?"z. B. Ohrenschmerzen, Zittern":"z. B. anderes Präparat"}" value="${esc(st.txt[key+":own"]||"")}"></label>`:""}<button type="button" class="chip ddclose" data-ddclose="${key}">Fertig</button></div></details>`;
+        d.innerHTML=`<div class="lbl">${g.l}<small>mehrere möglich</small></div><details class="dd" id="dd-${key}"${ddOpen["dd-"+key]?" open":""}><summary>${ddSummary(g,cur,key)}</summary><div class="ddlist">${ent.map(x=>x.h).join("")}${g.own?`<label class="ddown" for="t-${key}-own">Weitere (eigene Eingabe)<input class="txt" id="t-${key}-own" data-t="${key}:own" placeholder="${key==="9-1"?"z. B. Ohrenschmerzen, Zittern":"z. B. anderes Präparat"}" value="${esc(st.txt[key+":own"]||"")}"></label>`:""}<button type="button" class="chip ddclose" data-ddclose="${key}">Fertig</button></div></details>`;
       }else if(g.m==="datetime"){
         const v=st.txt[key]||"", iso=/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(v)?v.slice(0,16):"";
         d.innerHTML=`<label class="lbl" for="t-${key}">${g.l}<small>überschreibt „Seit“</small></label><div class="dtrow"><input type="datetime-local" class="txt dt" id="t-${key}" data-t="${key}" value="${iso}"><button type="button" class="chip" data-now="${key}">Jetzt</button>${v?`<button type="button" class="chip" data-clr="${key}" aria-label="Datum und Uhrzeit löschen">×</button>`:""}</div>`;
@@ -1474,7 +1504,7 @@ function render(){
         const open=!g.more||!!moreOpen[key];
         let shown=g.o.map((o,i)=>[o,i]).filter(([o,i])=>(!g.oif||g.oif(i))&&(open||i<g.more||cur.includes(i)));
         if(g.dorder)shown=g.dorder.map(i=>shown.find(x=>x[1]===i)).filter(Boolean);
-        d.innerHTML=`<div class="lbl">${g.l}${lblX}<small>${g.m==="multi"?"mehrfach":"einfach"}</small></div><div class="chips">${g.hint?`<div class="ghint">${esc(g.hint)}${o2Warn(key)}</div>`:""}${shown.map(([o,i])=>`<button type="button" class="chip" data-k="${key}" data-i="${i}" aria-pressed="${cur.includes(i)}">${o[0]}</button>`).join("")}${g.more?`<button type="button" class="chip morebtn" data-more="${key}" aria-expanded="${open}">${open?"Weniger ▴":"Weitere ▾"}</button>`:""}</div>`;
+        d.innerHTML=`<div class="lbl">${g.l}${lblX}${g.m==="multi"?"<small>mehrere möglich</small>":""}</div><div class="chips">${g.hint?`<div class="ghint">${esc(g.hint)}${o2Warn(key)}</div>`:""}${shown.map(([o,i])=>`<button type="button" class="chip" data-k="${key}" data-i="${i}" aria-pressed="${cur.includes(i)}">${o[0]}</button>`).join("")}${g.more?`<button type="button" class="chip morebtn" data-more="${key}" aria-expanded="${open}">${open?"Weniger ▴":"Weitere ▾"}</button>`:""}</div>`;
       }
       sec.appendChild(d);
     });
@@ -1488,7 +1518,7 @@ function render(){
 }
 // ---------- Seiten (ein Abschnitt pro Seite) ----------
 const SHORT={10:"Vitalwerte",0:"Auffindesituation",1:"Auffinden",9:"Beschwerden",2:"Primary",3:"STU",4:"Secondary",5:"SAMPLER",6:"Maßnahmen",7:"Transport",8:"Aufklärung",extra:"Ergänzung",text:"Text"};
-const mqMobile=window.matchMedia("(max-width:860px)");
+const mqMobile=window.matchMedia("(max-width:759px)");
 let page=null;
 function stepIds(){const ids=[...root.querySelectorAll("section")].map(x=>x.dataset.si); if(mqMobile.matches)ids.push("text"); return ids}
 function stepDone(id){if(id==="extra")return !!st.extra.trim(); if(id==="text")return false; return !!secText(+id)||S.some((x,i)=>x.merge===+id&&secText(i))}
@@ -1500,6 +1530,8 @@ function renderSteps(){
   list.innerHTML=ids.map((id,n)=>{const d=stepDone(id),c=id===page,r=!d&&req.has(id);
     const a=id==="2"&&amp!=null?" amp"+amp:"";
     return `<button type="button" class="step${c?" cur":""}${d?" done":""}${r?" req":""}${a}" data-step="${id}" aria-current="${c?"step":"false"}"${r?' title="Pflichtangabe fehlt"':""}><span class="sn">${id==="text"?"✎":r?"!":d?"✓":n+1}</span><span class="sl">${SHORT[id]}</span></button>`}).join("");
+  const offen=real.filter(i=>!stepDone(i)&&req.has(i)).length, at=real.indexOf(page);
+  document.getElementById("stepsum").innerHTML=`<span class="sname">${SHORT[page]||""}</span>${offen?`<span class="soffen">${offen} offen</span>`:""}<span class="scount">${at<0?"":at+1+" von "+real.length}</span><span class="schev" aria-hidden="true"></span>`;
   const cur=list.querySelector(".cur"); if(cur){const l=list.getBoundingClientRect(),r=cur.getBoundingClientRect(); if(r.left<l.left||r.right>l.right)list.scrollLeft+=r.left-l.left-l.width/2+r.width/2}
 }
 function applyPage(){
@@ -1515,14 +1547,19 @@ function applyPage(){
     sec.appendChild(nav)}
   renderSteps();
 }
-function setPage(id){page=String(id);applyPage();window.scrollTo({top:0})}
+function openSteps(on){document.getElementById("steps").classList.toggle("open",on);document.getElementById("stepsum").setAttribute("aria-expanded",String(on))}
+document.addEventListener("click",e=>{if(e.target.closest("#stepsum"))openSteps(!document.getElementById("steps").classList.contains("open"));else if(!e.target.closest("#steps"))openSteps(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")openSteps(false)});
+// Der mitlaufende Text beginnt unter der Abschnittsleiste, egal wie viele Zeilen sie hat
+new ResizeObserver(()=>document.documentElement.style.setProperty("--stepsh",document.getElementById("steps").offsetHeight+"px")).observe(document.getElementById("steps"));
+function setPage(id){openSteps(false);page=String(id);applyPage();window.scrollTo({top:0})}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-step]"); if(b)setPage(b.dataset.step)});
 mqMobile.addEventListener("change",applyPage);
 try{page=localStorage.getItem(KEY+":page")}catch(e){}
 let lastBlocks=null;
 document.addEventListener("click",e=>{const j=e.target.closest("[data-jump]"); if(!j)return; const s=getSelection(); if(s&&!s.isCollapsed)return; if(stepIds().includes(j.dataset.jump))setPage(j.dataset.jump)});
 // text-transform:uppercase macht aus ß ein "SS" – in Großbuchstaben-Labels das große ẞ verwenden
-function fixSz(r){(r||document).querySelectorAll(".otag,.lbl,.srgrp h3,.ddxh,.qlbl,.k2,.ddown,.ddxt th").forEach(el=>{
+function fixSz(r){(r||document).querySelectorAll(".otag,.srgrp h3,.ddxh,.qlbl,.k2,.ddown,.ddxt th").forEach(el=>{
   const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); let n; while(n=w.nextNode())if(n.nodeValue.includes("ß"))n.nodeValue=n.nodeValue.replace(/ß/g,"ẞ")})}
 function update(){
   const bl=blocks(), t=bl.map(b=>b.t).join(st.paras?"\n\n":" "), out=document.getElementById("out");
@@ -1815,17 +1852,23 @@ function missing(){
   if(!sel("9-1").length&&!((st.txt||{})["9-1:own"]||"").trim()&&!(st.cat&&st.cat["9-1:p"]))m.push([9,"Beschwerden (Symptome)"]);
   return m;
 }
+// Meldung neben dem Kopierknopf und, auf schmalen Geräten, über der unteren Leiste
+let sayTimer=null;
+function say(text){
+  const t=document.getElementById("toast"),f=document.getElementById("flash");
+  t.textContent=f.textContent=text; f.hidden=false;
+  clearTimeout(sayTimer); sayTimer=setTimeout(()=>{t.textContent="";f.hidden=true},3500);
+}
 async function copy(force){
-  const t=build(),toast=document.getElementById("toast"),chk=document.getElementById("chk");
-  if(!t){toast.textContent="Noch kein Text zum Kopieren.";return}
+  const t=build(),chk=document.getElementById("chk");
+  if(!t){say("Noch kein Text zum Kopieren.");return}
   const m=force===true?[]:missing();
   if(m.length){
     chk.innerHTML=`<b>Noch offen:</b><ul>${m.map(([si,l])=>`<li><button type="button" class="linkbtn" data-goto="${si}">${esc(l)}</button></li>`).join("")}</ul><div class="row"><button type="button" class="btn" id="copyForce">Trotzdem kopieren</button></div>`;
     chk.hidden=false; chk.scrollIntoView({behavior:"smooth",block:"nearest"}); return}
   chk.hidden=true;
-  try{await navigator.clipboard.writeText(t);toast.textContent="Kopiert. Jetzt im Protokoll einfügen."}
-  catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById("out"));const s=getSelection();s.removeAllRanges();s.addRange(r);toast.textContent="Text ist markiert. Bitte manuell kopieren."}
-  setTimeout(()=>toast.textContent="",3500);
+  try{await navigator.clipboard.writeText(t);say("Kopiert ✓ Jetzt im Protokoll einfügen.")}
+  catch(e){if(mqMobile.matches)setPage("text");const r=document.createRange();r.selectNodeContents(document.getElementById("out"));const s=getSelection();s.removeAllRanges();s.addRange(r);say("Text ist markiert. Bitte manuell kopieren.")}
 }
 document.getElementById("copy").onclick=()=>copy();
 document.addEventListener("click",e=>{
