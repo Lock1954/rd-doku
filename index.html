@@ -237,6 +237,14 @@ h2 .allob{margin-left:auto;white-space:nowrap;flex:none;font-size:.8rem;min-heig
 .btn.armed{background:var(--note);border-color:var(--note-ink);color:var(--note-ink)}
 .chk{background:var(--note);color:var(--note-ink);border-radius:8px;padding:10px 12px;font-size:.88rem}
 .chk ul{margin:6px 0 8px;padding-left:1.1em}
+.sug{display:flex;flex-direction:column;gap:12px}
+.sug label{display:flex;flex-direction:column;gap:4px;font-weight:500;font-size:.9rem}
+.sug input,.sug textarea{font-family:var(--sans)}
+.sug textarea{min-height:130px}
+.sug .btn.primary:disabled{opacity:.6;cursor:default}
+.sugwarn{margin:0;background:var(--note);color:var(--note-ink);border-radius:8px;padding:10px 12px;font-size:.88rem}
+.sugmsg{margin:0;font-size:.9rem;min-height:1.4em}
+.sugmsg.err{color:var(--crit)}
 .linkbtn{font:inherit;background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;text-align:left}
 .locrow{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
 .locin{flex:1 1 140px;min-width:0;font-family:var(--sans)}
@@ -340,15 +348,16 @@ mark.pt.pw{background:color-mix(in srgb,var(--amber) 28%,transparent);color:var(
   .bar{display:flex;position:fixed;left:0;right:0;bottom:0;gap:8px;background:var(--surface);border-top:1px solid var(--line);
     padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:5}
 }
-@media (max-width:520px){.grp{grid-template-columns:minmax(0,1fr)}.lbl{padding-top:0}}
+@media (max-width:520px){#openSug .lg{display:none}.grp{grid-template-columns:minmax(0,1fr)}.lbl{padding-top:0}}
 </style>
 
 <div class="wrap">
   <header>
     <div>
-      <div class="titlerow"><h1>RD Doku - Baukasten<span class="ver">V1.5</span></h1><label class="mode" for="docyou"><span>Protokoll für Pulsation docYou</span><input type="checkbox" id="docyou" role="switch"></label><label class="tsw" for="night" title="Hell / Dunkel umschalten"><input type="checkbox" id="night" role="switch" aria-label="Dunkles Design"><span class="tknob" aria-hidden="true"></span><span class="ti sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><span class="ti moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 1 1 9.4 4a6.4 6.4 0 0 0 10.6 10.6z"/></svg></span></label></div>
+      <div class="titlerow"><h1>RD Doku - Baukasten<span class="ver">V1.6</span></h1><label class="mode" for="docyou"><span>Protokoll für Pulsation docYou</span><input type="checkbox" id="docyou" role="switch"></label><label class="tsw" for="night" title="Hell / Dunkel umschalten"><input type="checkbox" id="night" role="switch" aria-label="Dunkles Design"><span class="tknob" aria-hidden="true"></span><span class="ti sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><span class="ti moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 1 1 9.4 4a6.4 6.4 0 0 0 10.6 10.6z"/></svg></span></label></div>
     </div>
     <div class="row">
+      <button class="btn" id="openSug" type="button" aria-label="Verbesserung vorschlagen">Verbesserung<span class="lg">&nbsp;vorschlagen</span></button>
       <button class="btn" id="reset" type="button">Neuer Einsatz</button>
     </div>
   </header>
@@ -1561,7 +1570,61 @@ function refusalText(){
 const OV={
   handover:["Übergabe nach SINNHAFT","Spickzettel für die Übergabe. Erscheint nicht im Freitext. Grau hinterlegt: was du in diesem Einsatz schon angeklickt hast.",handover],
   questions:["Gezielt nachfragen","Fragen passend zu den führenden Verdachtsdiagnosen. Antworten verschieben die Liste, erscheinen aber nicht im Freitext.",()=>qView(true)],
-  refusal:["Aufklärung bei Transportverweigerung","Checkliste für die Aufklärung vor der Unterschrift auf dem Tablet. Erscheint nicht im Freitext.",refusalText]};
+  refusal:["Aufklärung bei Transportverweigerung","Checkliste für die Aufklärung vor der Unterschrift auf dem Tablet. Erscheint nicht im Freitext.",refusalText],
+  suggest:["Verbesserung vorschlagen","Was fehlt, stört oder geht einfacher? Dein Vorschlag geht per E-Mail an den Entwickler und ist für andere Nutzer nicht sichtbar.",sugView]};
+// Verbesserungsvorschläge: Versand über Web3Forms. Der Access Key darf öffentlich sein, er erlaubt nur das Senden.
+const SUG_KEY="e3e05689-6f93-4727-bffc-a7f054c68373";
+const SUG_STORE="rd-vorschlag";
+let sug={text:"",name:""},sugBusy=false,sugMsg="",sugErr=false;
+try{sug=Object.assign(sug,JSON.parse(localStorage.getItem(SUG_STORE)||"{}"))}catch(e){}
+function sugSave(){try{localStorage.setItem(SUG_STORE,JSON.stringify(sug))}catch(e){}}
+function sugView(){
+  document.getElementById("ovBody").innerHTML=`<form class="sug" id="sugForm" novalidate>
+    <p class="sugwarn"><b>Bitte keine Patientendaten eintragen.</b> Der Text wird über den Dienst Web3Forms verschickt. Angaben aus dem Einsatz werden nicht mitgesendet.</p>
+    <label for="sugText">Dein Vorschlag<textarea id="sugText" maxlength="3000" required>${esc(sug.text)}</textarea></label>
+    <label for="sugName">Name (freiwillig)<input id="sugName" maxlength="80" autocomplete="off" value="${esc(sug.name)}"></label>
+    <p class="sugmsg" id="sugMsg" role="status"></p>
+    <div class="row"><button class="btn primary" id="sugSend" type="submit">Absenden</button></div></form>`;
+  sugState();
+}
+// Das Fenster wird mit anderen Ansichten geteilt: Während des Sendens kann das Formular fehlen
+function sugState(){
+  const m=document.getElementById("sugMsg"),b=document.getElementById("sugSend"); if(!m)return;
+  m.textContent=sugMsg; m.classList.toggle("err",sugErr);
+  b.disabled=sugBusy; b.textContent=sugBusy?"Wird gesendet …":"Absenden";
+  document.getElementById("sugText").readOnly=document.getElementById("sugName").readOnly=sugBusy;
+}
+function sugSay(t,err){sugMsg=t;sugErr=!!err;sugState()}
+async function sendSug(){
+  if(sugBusy)return;
+  const text=sug.text.trim(),name=sug.name.trim();
+  if(!text){sugSay("Bitte zuerst einen Vorschlag eintragen.",true);document.getElementById("sugText").focus();return}
+  if(!SUG_KEY){sugSay("Der Versand ist noch nicht eingerichtet. Dein Text bleibt hier gespeichert.",true);return}
+  if(!navigator.onLine){sugSay("Kein Netz: noch nicht gesendet. Dein Text bleibt hier gespeichert.",true);return}
+  sugBusy=true;sugSay("");
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),20000);
+  try{
+    const data={access_key:SUG_KEY,subject:"RD Doku: Verbesserungsvorschlag",from_name:"RD Doku",message:text,version:document.querySelector(".ver").textContent};
+    if(name)data.name=name;
+    const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data),signal:ctl.signal});
+    const j=await r.json().catch(()=>({}));
+    if(ctl.signal.aborted)throw new Error("Zeitüberschreitung");
+    sugBusy=false;
+    if(r.ok&&j.success===true){
+      sug.text="";sugSave();const t=document.getElementById("sugText");if(t)t.value="";
+      sugSay("Danke, dein Vorschlag ist angekommen.");
+    }else sugSay("Der Dienst hat den Vorschlag nicht angenommen. Dein Text bleibt gespeichert, bitte später noch einmal versuchen.",true);
+  }catch(e){
+    sugBusy=false;
+    sugSay(ctl.signal.aborted?"Keine Bestätigung erhalten. Vielleicht ist der Vorschlag trotzdem angekommen. Dein Text bleibt gespeichert.":"Senden hat nicht geklappt. Dein Text bleibt gespeichert, bitte später noch einmal versuchen.",true);
+  }finally{clearTimeout(timer)}
+}
+document.getElementById("openSug").onclick=()=>{if(!sugBusy){sugMsg="";sugErr=false}openOv("suggest")};
+document.getElementById("ovBody").addEventListener("input",e=>{
+  if(e.target.id==="sugText")sug.text=e.target.value; else if(e.target.id==="sugName")sug.name=e.target.value; else return;
+  sugSave(); if(sugMsg)sugSay("");
+});
+document.getElementById("ovBody").addEventListener("submit",e=>{if(e.target.id==="sugForm"){e.preventDefault();sendSug()}});
 function showOv(t,sub,fill,wide){document.querySelector(".ovcard").classList.toggle("wide",!!wide);document.getElementById("ovTitle").textContent=t;document.getElementById("ovSub").textContent=sub;fill();lastFocus=document.activeElement;document.getElementById("ov").hidden=false;document.querySelector(".ovcard").scrollTop=0;document.getElementById("ovClose").focus()}
 function openOv(kind="handover"){const [t,sub,fill]=OV[kind];document.querySelector(".ovcard").classList.remove("wide");document.getElementById("ovTitle").textContent=t;document.getElementById("ovSub").textContent=sub;fill();lastFocus=document.activeElement;const o=document.getElementById("ov");o.hidden=false;document.getElementById("ovClose").focus()}
 function closeOv(){document.getElementById("ov").hidden=true;lastFocus?.focus()}

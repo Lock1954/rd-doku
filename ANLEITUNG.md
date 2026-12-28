@@ -49,6 +49,7 @@ Am einfachsten am Computer, geht aber auch am iPhone in Safari.
 
 ## Hinweise
 
-- Die Adresse ist öffentlich, die App enthält aber keine Patientendaten. Alles, was du eintippst, bleibt nur auf deinem iPhone gespeichert.
+- Die Adresse ist öffentlich, die App enthält aber keine Patientendaten. Alles, was du zum Einsatz eintippst, bleibt nur auf deinem iPhone gespeichert.
+- Einzige Ausnahme ist „Verbesserung vorschlagen“: Vorschlag, freiwilliger Name und App-Version gehen beim Absenden über den Dienst Web3Forms per E-Mail an den Entwickler. Dort keine Patientendaten eintragen.
 - Keine Namen, Geburtsdaten oder andere identifizierende Angaben in das Ergänzungsfeld schreiben.
 - Ob private Geräte zur Vorbereitung der Dokumentation genutzt werden dürfen, vorher mit dem Arbeitgeber klären.
