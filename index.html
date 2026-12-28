@@ -359,6 +359,61 @@ mark.pt.pw{background:color-mix(in srgb,var(--amber) 28%,transparent);color:var(
     padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:5}
 }
 #openSug .ico{display:none}
+/* Kopfzeile des Hinweises, Normalbefund, Sprungmarken */
+#note{flex-wrap:wrap;padding:6px 8px 6px 12px}
+#note[data-kind="empty"]{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
+.normrow{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:8px}
+.normrow small{color:var(--muted);font-size:.8rem}
+.jumps{display:flex;gap:6px;overflow-x:auto;position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--stepsh,70px));z-index:4;background:var(--surface);padding:6px 0;margin-bottom:6px}
+.jmp{flex:1 0 44px;max-width:64px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:600 .95rem var(--mono);cursor:pointer;touch-action:manipulation}
+.jmp:focus-visible,.atabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.letter{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--stepsh,70px) + 62px)}
+.vmsg{display:none;color:var(--crit);font-weight:600;font-size:.75rem;letter-spacing:0}
+.vit.bad .vin{border-color:var(--crit)}
+.vit.bad .vmsg{display:block}
+/* Dialog */
+dialog.ov{margin:0;border:0;width:100%;height:100%;max-width:none;max-height:none}
+dialog.ov:not([open]){display:none}
+dialog.ov::backdrop{background:transparent}
+html:has(dialog[open]){overflow:hidden}
+#ovBack{margin-bottom:8px}
+/* Ampel und roter Rand bei erfüllten Schockraumkriterien */
+.ampel{width:10px;height:10px;flex:none;border-radius:50%;background:var(--muted);opacity:.45}
+.atabs .hit .ampel{background:var(--crit);opacity:1;box-shadow:0 0 7px 2px var(--crit)}
+.atabs .warn .ampel{background:var(--amber);opacity:1}
+.card.srbox.hit{border:2px solid var(--crit)}
+/* Freitext-Spalte: schmal alles untereinander, ab Tablet in Reitern */
+.atabs{display:none}
+.apane{display:contents}
+.popt{order:1}.afoot{order:2;display:flex;flex-direction:column;gap:8px}.pc>*,.pd>*{order:3}.pc>.handbtn{order:4}
+#medwarn-side{flex:none}
+@media (min-width:760px) and (min-height:600px){
+  aside{height:calc(100dvh - var(--atop,200px) - 16px);min-height:360px;max-height:none;overflow:hidden}
+  aside>h2,.afoot{flex:none}
+  #medwarn-side{max-height:22dvh;overflow:auto}
+  .atabs{display:flex;gap:4px;flex:none;background:var(--bg);border-radius:10px;padding:3px}
+  .atabs button{flex:1 1 auto;min-width:0;min-height:44px;border-radius:8px;background:transparent;color:var(--muted);font:600 .9rem var(--sans);cursor:pointer}
+  .atabs button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .atabs button{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;font-size:.84rem;border:2px solid transparent}
+  .atabs button.hit{border-color:var(--crit);color:var(--crit)}
+  .apane{display:none;flex:1;min-height:0;overflow:auto;flex-direction:column;gap:8px}
+  .apane.on{display:flex}
+  .apane>*{order:0;flex:none}
+  .apane>#out{flex:1 0 160px;max-height:none;min-height:0;height:0}
+  .chk{max-height:28dvh;overflow:auto}
+}
+/* Abschnittsleiste in einer Zeile am breiten Bildschirm */
+@media (min-width:1100px){
+  .steplist{flex-wrap:nowrap;gap:4px}
+  .step{flex:1 0 auto;justify-content:center;gap:5px;padding:4px 7px 4px 4px;font-size:.8rem}
+  .step .sn{width:20px;height:20px;font-size:.75rem}
+}
+/* Tippflächen mindestens 44 Punkte, Schrift mindestens 12 px */
+.sri,.mini,.opt,.srbox summary,.step,.dd summary,select,input.txt,.dt,.medr,.medu,.dose input,h2 .allob{min-height:44px}
+.srbox summary{display:list-item;line-height:32px}
+.otag,.srgrp h3,.srpill,.ddxh,.qlbl,.k2,.srtag,h1 .ver,.ddxt th,.sh.crm h3::after{font-size:.8rem}
+.tsw{height:44px;width:90px;border-radius:22px}
+.tsw .tknob{width:40px;height:38px;border-radius:19px}
 /* Handy: Kopfbereich in zwei Zeilen (Name, Idee, Hell/Dunkel | docYou, Neuer Einsatz) */
 @media (max-width:520px){
   header{justify-content:flex-start;gap:4px 8px}
@@ -370,6 +425,7 @@ mark.pt.pw{background:color-mix(in srgb,var(--amber) 28%,transparent);color:var(
   #openSug .lg{display:none}
   #openSug .ico{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   header .tsw{order:2}
+  #openSug{height:44px}
   header .mode{order:4;flex:1 1 0;justify-content:space-between;min-width:0}
   #reset{order:5;white-space:nowrap}
 }
@@ -379,9 +435,6 @@ mark.pt.pw{background:color-mix(in srgb,var(--amber) 28%,transparent);color:var(
 .chip,.btn{min-height:44px}
 .lbl{font-size:.88rem;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink);padding-top:11px}
 .lbl small{font-weight:400;color:var(--muted);font-size:.78rem;opacity:1}
-/* Beispiel-Hinweis als schmale Zeile */
-#exampleNote{flex-wrap:nowrap;padding:2px 4px 2px 12px}
-#exampleNote .btn{min-height:40px;padding:6px 12px}
 /* Kopier-Meldung auf schmalen Geräten */
 .flash{display:none}
 @media (max-width:759px){.flash{display:block;position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:16;background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 14px;text-align:center;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.25)}}
@@ -408,7 +461,7 @@ mark.pt.pw{background:color-mix(in srgb,var(--amber) 28%,transparent);color:var(
 <div class="wrap">
   <header>
     <div>
-      <div class="titlerow"><h1><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#0B3A78"/><path d="M80 96H222L318 192V368H56V120a24 24 0 0 1 24-24Z" fill="#fff"/><path d="M222 96V168a24 24 0 0 0 24 24H318Z" fill="#FF4D4F"/><path d="M334 216H388Q406 216 415 232L446 288Q452 299 452 312V344a24 24 0 0 1-24 24H334Z" fill="#fff"/><path d="M356 242H384Q389 242 392 247L416 292H356Z" fill="#82B6EC"/><rect x="346" y="166" width="60" height="32" rx="16" fill="#5BB0FF"/><rect x="84" y="212" width="206" height="40" rx="20" fill="#0B4C9C"/><rect x="84" y="266" width="84" height="40" rx="20" fill="#82B6EC"/><rect x="180" y="266" width="110" height="40" rx="20" fill="#0B4C9C"/><g fill="#fff" stroke="#0B3A78" stroke-width="18"><circle cx="146" cy="372" r="46"/><circle cx="376" cy="372" r="46"/></g></svg><span>RD Doku <span class="sub2">Baukasten<span class="ver">V1.8</span></span></span></h1><label class="mode" for="docyou"><span>Protokoll für Pulsation docYou</span><input type="checkbox" id="docyou" role="switch"></label><label class="tsw" for="night" title="Hell / Dunkel umschalten"><input type="checkbox" id="night" role="switch" aria-label="Dunkles Design"><span class="tknob" aria-hidden="true"></span><span class="ti sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><span class="ti moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 1 1 9.4 4a6.4 6.4 0 0 0 10.6 10.6z"/></svg></span></label></div>
+      <div class="titlerow"><h1><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#0B3A78"/><path d="M80 96H222L318 192V368H56V120a24 24 0 0 1 24-24Z" fill="#fff"/><path d="M222 96V168a24 24 0 0 0 24 24H318Z" fill="#FF4D4F"/><path d="M334 216H388Q406 216 415 232L446 288Q452 299 452 312V344a24 24 0 0 1-24 24H334Z" fill="#fff"/><path d="M356 242H384Q389 242 392 247L416 292H356Z" fill="#82B6EC"/><rect x="346" y="166" width="60" height="32" rx="16" fill="#5BB0FF"/><rect x="84" y="212" width="206" height="40" rx="20" fill="#0B4C9C"/><rect x="84" y="266" width="84" height="40" rx="20" fill="#82B6EC"/><rect x="180" y="266" width="110" height="40" rx="20" fill="#0B4C9C"/><g fill="#fff" stroke="#0B3A78" stroke-width="18"><circle cx="146" cy="372" r="46"/><circle cx="376" cy="372" r="46"/></g></svg><span>RD Doku <span class="sub2">Baukasten<span class="ver">V1.8.1</span></span></span></h1><label class="mode" for="docyou"><span>Protokoll für Pulsation docYou</span><input type="checkbox" id="docyou" role="switch"></label><label class="tsw" for="night" title="Hell / Dunkel umschalten"><input type="checkbox" id="night" role="switch" aria-label="Dunkles Design"><span class="tknob" aria-hidden="true"></span><span class="ti sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><span class="ti moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 1 1 9.4 4a6.4 6.4 0 0 0 10.6 10.6z"/></svg></span></label></div>
     </div>
     <div class="row">
       <button class="btn" id="openSug" type="button" aria-label="Verbesserung vorschlagen" title="Verbesserung vorschlagen"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.6.5.9 1.1.9 1.8h6c0-.7.3-1.3.9-1.8A6.5 6.5 0 0 0 12 2.5z"/></svg><span class="lg">Verbesserung vorschlagen</span></button>
@@ -418,27 +471,24 @@ mark.pt.pw{background:color-mix(in srgb,var(--amber) 28%,transparent);color:var(
 
   <nav class="steps" id="steps" aria-label="Abschnitte"><div class="stepbar"><i id="stepprog"></i></div><button type="button" class="stepsum" id="stepsum" aria-expanded="false" aria-controls="steplist"></button><div class="steplist" id="steplist"></div></nav>
 
-  <div class="note" id="exampleNote" hidden>
-    <span>Beispielfall: Brustschmerz</span>
-    <button class="btn" id="reset2" type="button">Leeren</button>
-  </div>
+  <div class="note" id="note" hidden></div>
 
   <div class="sections" id="sections"></div>
 
   <aside>
     <h2>Freitext <span class="count" id="count">0 Zeichen</span></h2>
-    <div id="out" aria-live="polite"></div>
-    <div class="row">
-      <label class="opt"><input type="checkbox" id="paras" checked> Absätze je Abschnitt</label>
+    <div id="medwarn-side"></div>
+    <div class="atabs" role="group" aria-label="Ansicht rechts"><button type="button" data-tab="text" aria-pressed="true">Text</button><button type="button" data-tab="check" aria-pressed="false"><i class="ampel" aria-hidden="true"></i>Schockraumkriterien</button><button type="button" data-tab="dx" aria-pressed="false">Diagnose</button></div>
+    <div class="apane pt on" data-p="text">
+      <div id="out" aria-live="polite"></div>
+      <div class="row popt"><label class="opt"><input type="checkbox" id="paras" checked> Absätze je Abschnitt</label></div>
     </div>
-    <div class="row">
-      <button class="btn primary" id="copy" type="button">Text kopieren</button>
+    <div class="apane pc" data-p="check">
+      <div class="card srbox" id="srbox"></div>
+      <button type="button" class="btn handbtn" id="openHandover">Übergabe vorbereiten (SINNHAFT)</button>
     </div>
-    <div class="chk" id="chk" hidden></div>
-    <div class="toast" id="toast"></div>
-    <div class="card srbox" id="srbox"></div>
+    <div class="apane pd" data-p="dx">
     <div class="card ddxbox">
-      <div id="medwarn-side"></div>
       <h2>Verdachtsdiagnose</h2>
       <div class="owndx">
         <input class="txt" type="search" id="dxq" placeholder="Verdachtsdiagnose suchen …" aria-label="Verdachtsdiagnose suchen" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dxres" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
@@ -452,17 +502,23 @@ mark.pt.pw{background:color-mix(in srgb,var(--amber) 28%,transparent);color:var(
       <div id="ddx"></div>
       <button class="btn" id="openQs" type="button">Gezielt nachfragen</button>
     </div>
-    <button type="button" class="btn handbtn" id="openHandover">Übergabe vorbereiten (SINNHAFT)</button>
+    </div>
+    <div class="afoot">
+      <button class="btn primary" id="copy" type="button">Text kopieren</button>
+      <div class="chk" id="chk" hidden></div>
+      <div class="toast" id="toast"></div>
+    </div>
   </aside>
 </div>
 
-<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovTitle">
+<dialog class="ov" id="ov" aria-labelledby="ovTitle">
   <div class="ovcard">
     <div class="ovhead"><h2 id="ovTitle">Übergabe nach SINNHAFT</h2><button class="btn" id="ovClose" type="button">Schließen</button></div>
+    <button class="btn" id="ovBack" type="button" hidden>‹ Zurück zu den Medikamenten</button>
     <p class="ovsub" id="ovSub"></p>
     <div id="ovBody"></div>
   </div>
-</div>
+</dialog>
 
 <div class="upd" id="upd" hidden role="status"><span>Neue Version verfügbar.</span><button type="button" class="btn primary" id="updBtn">Neu laden</button></div>
 
@@ -473,7 +529,6 @@ mark.pt.pw{background:color-mix(in srgb,var(--amber) 28%,transparent);color:var(
   <button class="btn" id="jump" type="button">Text ansehen</button>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 // ---------- Bausteine ----------
 // m: single | multi | text. show:{k,i:[…]} blendet bedingt ein. silent: nur über lead/cat verwendet.
@@ -639,7 +694,7 @@ const S = [
   {l:"Seit (Datum / Uhrzeit)", m:"datetime", silent:true}
  ], lead:si=>{
    const sy=symParts(si); if(!sy.length)return "";
-   const who=pick(si,0)||"Der Patient";
+   const who=pick(si,0)||"Pat.";
    const since=sinceText();
    const how=sel(si+"-2")[0];
    return who+" klagt"+(since?" seit "+since:"")+" über "+list(sy)+"."+(how===0?" Die Beschwerden traten plötzlich auf.":how===1?" Die Beschwerden nehmen langsam zu.":"");
@@ -651,7 +706,8 @@ S.forEach(s=>s.g.forEach(g=>{if(g.o)g.o=g.o.map(o=>Array.isArray(o)?o:[o,o])}));
 const ORDER=[0,1,9,2,3,4,10,5,6,7,8];
 
 // ---------- Zustand ----------
-let st={sel:{},txt:{},meds:[],q:{},dx:"",dxT:"",ab:{},cat:{},side:{},extra:"",paras:true,sr:{},srTxt:false};
+const blank=()=>({sel:{},txt:{},meds:[],q:{},dx:"",dxT:"",ab:{},cat:{},side:{},extra:"",paras:true,sr:{},srTxt:false});
+let st=blank();
 const EXAMPLE={sel:{"0-0":[0],"1-0":[0],"1-1":[2],"1-2":[0],"2-0":[0],"2-3":[1],
  "4-0":[0],"4-1":[0],"4-2":[0],"4-3":[0],"4-4":[0],"4-5":[0],"4-6":[0],"4-7":[0],"4-8":[0],"4-9":[1],"4-10":[0],"4-11":[0],"4-12":[0],"4-14":[0],"4-15":[0],"4-18":[0],"4-19":[0],"4-20":[6],
  "9-1":[0,2],"9-2":[0],"9-3":[1],"5-1":[0],"5-2":[0],"5-3":[0,1],"5-4":[0],
@@ -659,7 +715,18 @@ const EXAMPLE={sel:{"0-0":[0],"1-0":[0],"1-1":[2],"1-2":[0],"2-0":[0],"2-3":[1],
  "7-0":[0],"7-1":[1],"7-2":[1],"7-3":[0],"7-4":[0],"7-5":[1],"7-6":[0],"8-0":[0]},
  txt:{},meds:[{n:"Acetylsalicylsäure",d:"250",u:"mg",r:"i.v.",t:false},{n:"Morphin",d:"3",u:"mg",r:"i.v.",t:true}],extra:"",paras:true};
 const KEY="rd-freitext-app-v1";
-function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+// demo: Beispielfall, wird nie gespeichert. st.ts = letzte Änderung, st.stale = noch nicht bestätigter alter Einsatz
+let demo=false, backup=null, lastSig=null;
+const STALE_MS=2*60*60*1000;
+const sorted=o=>Object.keys(o||{}).sort().filter(k=>{const v=o[k];return Array.isArray(v)?v.length:v!==""&&v!==false&&v!=null}).map(k=>[k,o[k]]);
+function sig(){return JSON.stringify([sorted(st.sel),sorted(st.txt),(st.meds||[]).filter(m=>(m.n||"").trim()||(m.d||"").trim()),sorted(st.q),st.dx,st.dxT,sorted(st.ab),sorted(st.cat),sorted(st.side),st.extra,sorted(st.sr)])}
+function hasData(){return sig()!==EMPTY_SIG}
+const EMPTY_SIG=JSON.stringify([[],[],[],[],"","",[],[],[],"",[]]);
+function save(){
+  if(demo)return;
+  const x=sig(); if(lastSig!==null&&x!==lastSig)st.ts=Date.now(); lastSig=x;
+  try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+}
 function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return null}
 
 // ---------- Textlogik ----------
@@ -1010,7 +1077,9 @@ function dxButtons(b,medsKey,label){
 // [id, Label, Einheit, inputmode, Grenzen für Auffällig (Erwachsene): [unter, über]]
 const VIT=[["hf","HF","/min","numeric",[50,100]],["spo2","SpO₂","%","numeric",[94,101]],["rrs","RR sys","mmHg","numeric",[100,160]],["rrd","RR dia","mmHg","numeric",[50,100]],
  ["bz","BZ","mg/dl","numeric",[60,200]],["temp","Temp.","°C","decimal",[36,38.5]],["af","AF","/min","numeric",[10,20]]];
-function V(id){if(st.docyou)return null; const v=String((st.txt||{})["10-0:"+id]||"").replace(",",".").trim(); if(v==="")return null; const n=parseFloat(v); return isNaN(n)?null:n}
+function V(id){if(st.docyou)return null; const v=String((st.txt||{})["10-0:"+id]||"").replace(",",".").trim(); return /^\d+(\.\d+)?$/.test(v)?parseFloat(v):null}
+// Eingabe vorhanden, aber keine einzelne Zahl (z. B. "120/80")
+function vBad(id){const v=String((st.txt||{})["10-0:"+id]||"").trim(); return !!v&&!/^\d+([.,]\d+)?$/.test(v)}
 function vAb(id){const d=VIT.find(x=>x[0]===id),n=V(id); return n!=null&&(n<d[4][0]||n>d[4][1])}
 const fmtN=n=>String(n).replace(".",",");
 function vitalText(){
@@ -1022,9 +1091,9 @@ function vitalText(){
   return st.paras?"Vitalparameter:\n"+p.join("\n"):"Vitalparameter: "+p.join(", ")+".";
 }
 function vitalHtml(){
-  return `<div class="lbl">Werte<small>Erstbefund</small></div><div class="vitgrid">${VIT.map(([id,l,u,im])=>`<label class="vit${vAb(id)?" ab":""}" for="v-${id}"><span>${l}</span><span class="vin"><input class="txt" id="v-${id}" data-t="10-0:${id}" inputmode="${im}" autocomplete="off" value="${esc((st.txt||{})["10-0:"+id]||"")}"><em>${u}</em></span></label>`).join("")}</div>`;
+  return `<div class="lbl">Werte<small>Erstbefund</small></div><div class="vitgrid">${VIT.map(([id,l,u,im])=>`<label class="vit${vAb(id)?" ab":""}${vBad(id)?" bad":""}" for="v-${id}"><span>${l}</span><span class="vin"><input class="txt" id="v-${id}" data-t="10-0:${id}" inputmode="${im}" autocomplete="off" value="${esc((st.txt||{})["10-0:"+id]||"")}"><em>${u}</em></span><small class="vmsg">Nur eine Zahl, fehlt im Text</small></label>`).join("")}</div>`;
 }
-function vitalMark(){VIT.forEach(([id])=>{const e=document.getElementById("v-"+id); if(e)e.closest(".vit").classList.toggle("ab",vAb(id))})}
+function vitalMark(){VIT.forEach(([id])=>{const e=document.getElementById("v-"+id); if(e){const v=e.closest(".vit");v.classList.toggle("ab",vAb(id));v.classList.toggle("bad",vBad(id));e.setAttribute("aria-invalid",String(vBad(id)))}})}
 // Schockraum-Kriterien direkt aus den Vitalwerten
 const vOk=n=>n!=null;
 const SI=()=>{const h=V("hf"),r=V("rrs");return h&&r?h/r:null};
@@ -1150,6 +1219,7 @@ function srAll(title,ev,page){
 let srOpen={};
 function renderSr(){
   const box=document.getElementById("srbox"); if(!box)return; st.sr=st.sr||{};
+  const tab=document.querySelector('[data-tab="check"]');
   const r=srResult(), q=qsofa(), krit=active("2-0").includes(2), tr=srTrauma();
   const any=r.nMet.length+r.tMet.length+r.tSoll.length;
   const names=[...r.tMet,...r.tSoll,...r.nMet].map(c=>srShort(c.t));
@@ -1163,7 +1233,10 @@ function renderSr(){
    <button type="button" class="sri" data-sr="qAF" aria-pressed="${q.af}"><i></i><span>AF ≥ 22/min</span></button>
    <button type="button" class="sri" data-sr="qRR" aria-pressed="${q.rr}"><i></i><span>RRsys ≤ 100 mmHg</span></button>
    <button type="button" class="sri" data-sr="qInf" aria-pressed="${sepsisSusp()}"><i></i><span>Infektverdacht / V. a. Sepsis</span></button></div></div>`;
-  box.innerHTML=`<h2>Schockraum-Check ${pill}</h2>${stat}
+  // Ampel im Reiter: rot = Kriterium erfüllt, gelb = kritisch eingeschätzt, grau = kein Treffer
+  tab.classList.toggle("hit",!!any); tab.classList.toggle("warn",!any&&krit); box.classList.toggle("hit",!!any);
+  tab.setAttribute("aria-label","Schockraumkriterien"+(any?": erfüllt":krit?": Patient kritisch":": kein Treffer"));
+  box.innerHTML=`<h2>Schockraumkriterien ${pill}</h2>${stat}
    ${hits.length?`<div class="srgrp">${hits.join("")}</div>`:""}
    <details data-srd="all"${srOpen.all?" open":""}><summary>Alle Kriterien prüfen${tr?" (Trauma, Non-Trauma, qSOFA)":" (Non-Trauma, qSOFA)"}</summary>
     ${tr?srAll("Trauma",r.t,85):""}${srAll("Non-Trauma",r.n,83)}${qs}
@@ -1416,7 +1489,7 @@ document.addEventListener("change",e=>{
   const cb=e.target.closest(".ddcb"); if(!cb)return;
   const k=cb.dataset.k,i=+cb.dataset.i,[si,gi]=k.split("-").map(Number);
   let cur=sel(k).filter(x=>x!==i); if(cb.checked)cur.push(i); cur.sort((a,b)=>a-b); st.sel[k]=cur;
-  document.getElementById("exampleNote").hidden=true;
+  
   const d=document.getElementById("dd-"+k); if(d)d.querySelector("summary").innerHTML=ddSummary(S[si].g[gi],cur,k);
   update();
 });
@@ -1426,11 +1499,21 @@ document.addEventListener("change",e=>{
   st.cat[k+":"+id]=cc.checked;
   const sub=document.getElementById("ddsub-"+k); if(sub)sub.hidden=!cc.checked;
   if(!cc.checked){st.sel[k]=sel(k).filter(i=>g.o[i][3]!==id); if(sub)sub.querySelectorAll("input").forEach(x=>x.checked=false)}
-  document.getElementById("exampleNote").hidden=true;
+  
   const d=document.getElementById("dd-"+k); if(d)d.querySelector("summary").innerHTML=ddSummary(g,sel(k),k);
   update();
 });
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+// Normalbefund füllt nur leere Felder. Messwerte (EKG, BZ, Temperatur, Schmerz) bleiben bewusst leer.
+const NORMAL=["4-0","4-1","4-2","4-3","4-4","4-5","4-6","4-7","4-11","4-12","4-15","4-18","4-21"];
+let normalSet=[];
+const normalTaken=()=>normalSet.filter(k=>sel(k).length===1&&sel(k)[0]===0);
+function toggleNormal(){
+  const undo=normalTaken();
+  if(undo.length){undo.forEach(k=>delete st.sel[k]);normalSet=[]}
+  else {normalSet=NORMAL.filter(k=>{const [a,b]=k.split("-").map(Number);return gVis(a,b)&&!sel(k).length});normalSet.forEach(k=>st.sel[k]=[0])}
+  render(); root.querySelector("[data-normal]")?.focus({preventScroll:true});
+}
 function render(){
   root.innerHTML=""; let num=0;
   const order=ORDER.filter(i=>!S[i].end).concat(ORDER.filter(i=>S[i].end),["extra"]);
@@ -1447,9 +1530,13 @@ function render(){
     if(!mg)sec.innerHTML=`<h2><span class="n">${n}</span>${s.t}${s.stu?`<button type="button" class="chip allob" data-allob="${si}">Alle o. B.</button>`:""}</h2>`;
     if(si===7&&!mg)sec.insertAdjacentHTML("beforeend",'<div id="sr-inline"></div>');
     const LK=s.list?Object.keys(s.list.L):[];
+    if(!mg&&(si===4||si===6)){
+      if(si===4)sec.insertAdjacentHTML("beforeend",`<div class="normrow"><button type="button" class="btn" data-normal>${normalTaken().length?"Normalbefund zurücknehmen":"Normalbefund in leere Felder"}</button><small>EKG, Blutzucker, Temperatur und Schmerz bleiben leer.</small></div>`);
+      sec.insertAdjacentHTML("beforeend",`<div class="jumps" role="group" aria-label="Zum Buchstaben springen">${LK.map(L=>`<button type="button" class="jmp" data-letter="L-${si}-${L}" aria-label="${esc(s.list.L[L])}">${L}</button>`).join("")}</div>`);
+    }
     s.g.map((g,gi)=>gi).sort((a,b)=>s.list?(LK.indexOf(s.g[a].L)-LK.indexOf(s.g[b].L))||a-b:a-b).forEach(gi=>{const g=s.g[gi];
       if(!gOk(g))return;
-      if(s.list&&g.L!==lastL){const h=document.createElement("div");h.className="letter";{const nm=s.list.L[g.L].split(" – ").slice(1).join(" – ")||s.list.L[g.L]; h.innerHTML=`<span class="lb${g.L==="x"?" lbx":""}">${g.L}</span>${esc(nm)}`;}sec.appendChild(h);lastL=g.L}
+      if(s.list&&g.L!==lastL){const h=document.createElement("div");h.className="letter";h.id="L-"+si+"-"+g.L;{const nm=s.list.L[g.L].split(" – ").slice(1).join(" – ")||s.list.L[g.L]; h.innerHTML=`<span class="lb${g.L==="x"?" lbx":""}">${g.L}</span>${esc(nm)}`;}sec.appendChild(h);lastL=g.L}
       const key=si+"-"+gi,cur=sel(key),d=document.createElement("div");d.className="grp";
       const lblX=g.l==="NRS jetzt"?` (vorher ${nrsVor()})`:"";
       if(g.m==="action"){
@@ -1540,6 +1627,7 @@ function applyPage(){
   root.querySelectorAll("section").forEach(x=>x.hidden=x.dataset.si!==page);
   document.querySelector("aside").classList.toggle("mhide",mqMobile.matches&&page!=="text");
   root.querySelectorAll(".pnav").forEach(x=>x.remove());
+  document.getElementById("jump").textContent=page==="text"?"‹ Zurück":"Text ansehen";
   const sec=root.querySelector(`section[data-si="${page}"]`);
   if(sec){const i=ids.indexOf(page),prev=ids[i-1],next=ids[i+1];
     const nav=document.createElement("div");nav.className="pnav";
@@ -1552,7 +1640,12 @@ document.addEventListener("click",e=>{if(e.target.closest("#stepsum"))openSteps(
 document.addEventListener("keydown",e=>{if(e.key==="Escape")openSteps(false)});
 // Der mitlaufende Text beginnt unter der Abschnittsleiste, egal wie viele Zeilen sie hat
 new ResizeObserver(()=>document.documentElement.style.setProperty("--stepsh",document.getElementById("steps").offsetHeight+"px")).observe(document.getElementById("steps"));
-function setPage(id){openSteps(false);page=String(id);applyPage();window.scrollTo({top:0})}
+// Höhe der rechten Spalte: von ihrer aktuellen Oberkante bis zum Fensterrand, damit "Text kopieren" sichtbar bleibt
+function fitAside(){document.documentElement.style.setProperty("--atop",Math.round(Math.max(document.querySelector("aside").getBoundingClientRect().top,document.getElementById("steps").offsetHeight+12))+"px")}
+addEventListener("scroll",fitAside,{passive:true}); addEventListener("resize",fitAside);
+{const ro=new ResizeObserver(fitAside); ro.observe(document.getElementById("steps")); ro.observe(document.getElementById("note")); ro.observe(document.querySelector("header"))}
+let prevPage=null;
+function setPage(id){openSteps(false);if(String(id)==="text"&&page!=="text")prevPage=page;page=String(id);applyPage();window.scrollTo({top:0})}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-step]"); if(b)setPage(b.dataset.step)});
 mqMobile.addEventListener("change",applyPage);
 try{page=localStorage.getItem(KEY+":page")}catch(e){}
@@ -1568,9 +1661,12 @@ function update(){
   out.innerHTML=bl.map(b=>`<${tag} class="ob${lastBlocks&&lastBlocks[b.id]!==b.t?" chg":""}" data-jump="${b.id}">${st.paras&&SHORT[b.id]?`<span class="otag">${SHORT[b.id]}</span>`:""}${fmtBlock(b.t,terms)}</${tag}>`).join(st.paras?"":" ");
   lastBlocks=Object.fromEntries(bl.map(b=>[b.id,b.t]));
   const ch=out.querySelector(".chg"); if(ch&&!mqMobile.matches){const o=out.getBoundingClientRect(),r=ch.getBoundingClientRect(); if(r.top<o.top||r.bottom>o.bottom)out.scrollTop+=r.top-o.top-20}
-  document.getElementById("count").textContent=t.length+" Zeichen"; save(); renderDdx(); renderSteps(); fixSz();
+  document.getElementById("count").textContent=t.length+" Zeichen"; save(); renderNote(); renderDdx(); renderSteps(); fixSz();
 }
 root.addEventListener("click",e=>{
+  if(e.target.closest("[data-normal]")){toggleNormal();return}
+  const jl=e.target.closest("[data-letter]");
+  if(jl){document.getElementById(jl.dataset.letter)?.scrollIntoView({block:"start"});return}
   const m=e.target.closest(".medt,.medx,.medadd");
   if(m){const i=+m.dataset.med;
     if(m.classList.contains("medt")){st.meds[i].t=!st.meds[i].t;m.setAttribute("aria-pressed",st.meds[i].t);update();return}
@@ -1586,13 +1682,13 @@ root.addEventListener("click",e=>{
     if(nw){const t=new Date(),p=n=>String(n).padStart(2,"0");st.txt[k]=t.getFullYear()+"-"+p(t.getMonth()+1)+"-"+p(t.getDate())+"T"+p(t.getHours())+":"+p(t.getMinutes())} else delete st.txt[k];
     render(); return}
   const ao=e.target.closest("[data-allob]");
-  if(ao){const si=+ao.dataset.allob; st.ab=st.ab||{}; S[si].g.forEach((g,gi)=>{const k=si+"-"+gi,ko=g.keepOB||[]; if(!sel(k).some(i=>!g.o[i][2]&&!ko.includes(i))&&!st.ab[k]&&!(g.cats||[]).some(c=>st.cat&&st.cat[k+":"+c.id]))st.sel[k]=[0,...sel(k).filter(i=>ko.includes(i))]}); document.getElementById("exampleNote").hidden=true; render(); return}
+  if(ao){const si=+ao.dataset.allob; st.ab=st.ab||{}; S[si].g.forEach((g,gi)=>{const k=si+"-"+gi,ko=g.keepOB||[]; if(!sel(k).some(i=>!g.o[i][2]&&!ko.includes(i))&&!st.ab[k]&&!(g.cats||[]).some(c=>st.cat&&st.cat[k+":"+c.id]))st.sel[k]=[0,...sel(k).filter(i=>ko.includes(i))]});  render(); return}
   const cb2=e.target.closest("[data-cat]");
   if(cb2){const [k,id]=cb2.dataset.cat.split("|"),[si,gi]=k.split("-").map(Number),g=S[si].g[gi]; st.cat=st.cat||{};
     const on=!!st.cat[k+":"+id]||sel(k).some(i=>g.o[i][3]===id);
     const cc=g.cats.find(c=>c.id===id);
     st.cat[k+":"+id]=!on; if(on)st.sel[k]=sel(k).filter(i=>g.o[i][3]!==id); else st.sel[k]=sel(k).filter(i=>!g.o[i][2]&&i!==cc.ex);
-    document.getElementById("exampleNote").hidden=true;
+    
     const y=cb2.getBoundingClientRect().top; render();
     const nb=root.querySelector(`[data-cat="${k}|${id}"]`); if(nb){window.scrollBy(0,nb.getBoundingClientRect().top-y);nb.focus({preventScroll:true})} return}
   const abb=e.target.closest("[data-ab]");
@@ -1600,7 +1696,7 @@ root.addEventListener("click",e=>{
     const on=!!st.ab[k]||sel(k).some(i=>!g.o[i][2]);
     const anyCat=(g.cats||[]).some(c=>st.cat&&st.cat[k+":"+c.id]);
     if(on||anyCat){st.ab[k]=false; st.sel[k]=[]; if(st.cat)(g.cats||[]).forEach(c=>delete st.cat[k+":"+c.id])} else {st.ab[k]=true; st.sel[k]=[]}
-    document.getElementById("exampleNote").hidden=true;
+    
     const y=abb.getBoundingClientRect().top; render();
     const nb=root.querySelector(`[data-ab="${k}"]`); if(nb){window.scrollBy(0,nb.getBoundingClientRect().top-y);nb.focus({preventScroll:true})} return}
   const mo=e.target.closest("[data-more]");
@@ -1619,7 +1715,7 @@ root.addEventListener("click",e=>{
     (g.cats||[]).forEach(c=>{if(c.ex===i&&cur.includes(i)){st.cat=st.cat||{};delete st.cat[k+":"+c.id];cur=cur.filter(x=>g.o[x][3]!==c.id)}});
   } else cur=cur.includes(i)?[]:[i];
   st.sel[k]=cur;
-  document.getElementById("exampleNote").hidden=true;
+  
   const y=b.getBoundingClientRect().top; render();
   const nb=root.querySelector(`.chip[data-k="${k}"][data-i="${i}"]`);
   if(nb){window.scrollBy(0,nb.getBoundingClientRect().top-y);nb.focus({preventScroll:true})}
@@ -1740,13 +1836,21 @@ document.getElementById("ovBody").addEventListener("input",e=>{
   sugSave(); if(sugMsg)sugSay("");
 });
 document.getElementById("ovBody").addEventListener("submit",e=>{if(e.target.id==="sugForm"){e.preventDefault();sendSug()}});
-function showOv(t,sub,fill,wide){document.querySelector(".ovcard").classList.toggle("wide",!!wide);document.getElementById("ovTitle").textContent=t;document.getElementById("ovSub").textContent=sub;fill();lastFocus=document.activeElement;document.getElementById("ov").hidden=false;document.querySelector(".ovcard").scrollTop=0;document.getElementById("ovClose").focus()}
-function openOv(kind="handover"){const [t,sub,fill]=OV[kind];document.querySelector(".ovcard").classList.remove("wide");document.getElementById("ovTitle").textContent=t;document.getElementById("ovSub").textContent=sub;fill();lastFocus=document.activeElement;const o=document.getElementById("ov");o.hidden=false;document.getElementById("ovClose").focus()}
-function closeOv(){document.getElementById("ov").hidden=true;lastFocus?.focus()}
+let medsCtx=null;
+function presentOv(){
+  const d=document.getElementById("ov");
+  if(!d.open){lastFocus=document.activeElement;d.showModal()}
+  document.querySelector(".ovcard").scrollTop=0;document.getElementById("ovClose").focus();
+}
+function showOv(t,sub,fill,wide){medsCtx=null;document.getElementById("ovBack").hidden=true;document.querySelector(".ovcard").classList.toggle("wide",!!wide);document.getElementById("ovTitle").textContent=t;document.getElementById("ovSub").textContent=sub;fill();presentOv()}
+function openOv(kind="handover"){const [t,sub,fill]=OV[kind];showOv(t,sub,fill)}
+function closeOv(){const d=document.getElementById("ov");if(d.open)d.close()}
+document.getElementById("ov").addEventListener("close",()=>{medsCtx=null;view=null;lastFocus?.focus()});
+document.getElementById("ovBack").onclick=()=>{if(medsBack)openMeds(...medsBack)};
+let medsBack=null;
 document.getElementById("ovClose").onclick=closeOv;
 document.getElementById("openQs").onclick=()=>openOv("questions");
 document.getElementById("ov").addEventListener("click",e=>{if(e.target.id==="ov")closeOv()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.getElementById("ov").hidden)closeOv()});
 document.addEventListener("click",e=>{if(e.target.closest("#openHandover"))openOv("handover");const a=e.target.closest(".actbtn");if(a)openOv(a.dataset.act)});
 
 // ---------- Medikamente aus dem Begleitheft ----------
@@ -1764,6 +1868,7 @@ function openMeds(key,title){
     if(nb)h+=`<div class="medcard"><div class="medhead"><h3>${nb===68?"NIV / CPAP":"Reversible Ursachen / ROSC"}</h3><button type="button" class="mini" data-pdf="begl" data-page="${nb}" data-title="Begleitheft">Begleitheft S. ${nb}</button></div></div>`;
     body.innerHTML=h;
   });
+  medsCtx=[key,title];
 }
 // ---------- PDF-Ansicht (Kompendium / Begleitheft) ----------
 // Die PDFs werden einmal vom Gerät ausgewählt und nur lokal im Browser gespeichert.
@@ -1783,10 +1888,16 @@ async function fetchLocal(w){
   }
   return null;
 }
+let pdfLib=null;
+function loadPdfLib(){
+  if(window.pdfjsLib)return Promise.resolve();
+  return pdfLib||(pdfLib=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+    sc.onload=res;sc.onerror=()=>{pdfLib=null;sc.remove();rej(new Error("lib"))};document.head.appendChild(sc)}));
+}
 async function loadDoc(w){
   if(pdfDoc[w])return pdfDoc[w];
   const buf=pdfMem[w]||await fetchLocal(w)||await idbGet(w); if(!buf)return null;
-  if(!window.pdfjsLib)throw new Error("lib");
+  await loadPdfLib();
   pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
   pdfDoc[w]=await pdfjsLib.getDocument({data:new Uint8Array(buf.slice(0))}).promise;
   return pdfDoc[w];
@@ -1794,8 +1905,10 @@ async function loadDoc(w){
 // Druckseite -> PDF-Seite. Begleitheft als Doppelseiten-PDF: zwei Heftseiten pro PDF-Seite.
 function pdfPage(w,p,doc){if(w==="begl"&&doc.numPages<60)return Math.floor(p/2)+1;return Math.min(p,doc.numPages)}
 function openPdf(w,p,title){
+  const from=document.getElementById("ov").open?medsCtx:null;
   view={w,p,title,page:null,zoom:1};
   showOv(title,(w==="komp"?"Kompendium":"Begleitheft")+" · gedruckte Seite "+p,()=>{document.getElementById("ovBody").innerHTML=`<div id="pdfv"><p class="ddxempty">Lade …</p></div>`},true);
+  if(from){medsBack=from;document.getElementById("ovBack").hidden=false}
   drawPdf();
 }
 async function drawPdf(){
@@ -1836,20 +1949,42 @@ function setNight(on){applyNight(on);try{localStorage.setItem("rd-night",on?"1":
 (()=>{let v=null;try{v=localStorage.getItem("rd-night")}catch(e){} const sys=matchMedia("(prefers-color-scheme: dark)").matches;
   const on=v==null?sys:v==="1"; document.getElementById("night").checked=on; if(v!=null)applyNight(on)})();
 document.getElementById("night").addEventListener("change",e=>setNight(e.target.checked));
+// Reiter der rechten Spalte (ab Tablet)
+document.querySelector(".atabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]"); if(!b)return;
+  document.querySelectorAll(".atabs button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  document.querySelectorAll(".apane").forEach(p=>p.classList.toggle("on",p.dataset.p===b.dataset.tab))});
 document.getElementById("paras").addEventListener("change",e=>{st.paras=e.target.checked;update()});
-function reset(){dxClear();page=null;st={sel:{},txt:{},meds:[],q:{},dx:"",dxT:"",ab:{},cat:{},side:{},extra:"",paras:st.paras,docyou:st.docyou,sr:{},srTxt:st.srTxt};document.getElementById("exampleNote").hidden=true;render();window.scrollTo({top:0})}
+function reset(){dxClear();page=null;demo=false;backup=null;lastSig=null;st={sel:{},txt:{},meds:[],q:{},dx:"",dxT:"",ab:{},cat:{},side:{},extra:"",paras:st.paras,docyou:st.docyou,sr:{},srTxt:st.srTxt};document.getElementById("chk").hidden=true;render();window.scrollTo({top:0})}
 // Zweiter Tipp innerhalb von 4 s bestätigt das Löschen
 function armReset(btn,label){let t=null;btn.onclick=()=>{
   if(btn.classList.contains("armed")){clearTimeout(t);btn.classList.remove("armed");btn.textContent=label;reset();return}
   btn.classList.add("armed");btn.textContent="Wirklich löschen?";t=setTimeout(()=>{btn.classList.remove("armed");btn.textContent=label},4000)}}
 armReset(document.getElementById("reset"),"Neuer Einsatz");
-document.getElementById("reset2").onclick=reset;
+function startDemo(){backup=st;st=Object.assign(blank(),JSON.parse(JSON.stringify(EXAMPLE)),{paras:backup.paras,docyou:backup.docyou});demo=true;page=null;render();window.scrollTo({top:0})}
+function endDemo(){st=backup;demo=false;backup=null;page=null;document.getElementById("chk").hidden=true;render();window.scrollTo({top:0})}
+function renderNote(){
+  const n=document.getElementById("note");
+  const kind=demo?"demo":st.stale?"stale":hasData()?"":"empty";
+  const age=()=>{if(!st.ts)return "Gespeicherter Einsatz, Zeitpunkt unbekannt";const h=Math.floor((Date.now()-st.ts)/36e5);return "Letzte Eingabe vor "+(h<48?h+" Stunden":Math.floor(h/24)+" Tagen")};
+  const html={demo:`<span>Beispielfall, wird nicht gespeichert</span><button class="btn" type="button" data-note="end">Beenden</button>`,
+    stale:`<span>${kind==="stale"?age():""}</span><span class="row"><button class="btn primary" type="button" data-note="new">Neuer Einsatz</button><button class="btn" type="button" data-note="keep">Weiterschreiben</button></span>`,
+    empty:`<span>Noch nichts ausgewählt.</span><button class="btn" type="button" data-note="demo">Beispielfall ansehen</button>`}[kind]||"";
+  n.hidden=!kind; n.dataset.kind=kind; if(n.innerHTML!==html)n.innerHTML=html;
+}
+document.getElementById("note").addEventListener("click",e=>{const a=e.target.closest("[data-note]"); if(!a)return;
+  const k=a.dataset.note;
+  if(k==="demo")startDemo(); else if(k==="end")endDemo(); else if(k==="new")reset();
+  else {delete st.stale;st.ts=Date.now();document.getElementById("chk").hidden=true;save();renderNote()}});
+function checkStale(){if(!demo&&hasData()&&(!st.ts||Date.now()-st.ts>STALE_MS)){st.stale=true;save();renderNote()}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkStale()});
 function missing(){
   const m=[];
   if(!sel("8-0").length)m.push([8,"Aufklärung & Einwilligung (BGB § 630e/d)"]);
   if(!sel("7-0").length)m.push([7,"Transport erfolgt?"]);
   else if(sel("7-0")[0]===1&&!sel("7-7").length)m.push([7,"Ambulant / Transportverweigerung"]);
   if(!sel("9-1").length&&!((st.txt||{})["9-1:own"]||"").trim()&&!(st.cat&&st.cat["9-1:p"]))m.push([9,"Beschwerden (Symptome)"]);
+  if(gVis(6,10))st.meds.filter(x=>(x.n||"").trim()&&!(x.d||"").trim()).forEach(x=>m.push([6,"Dosis bei "+x.n.trim()]));
+  if(!st.docyou)VIT.forEach(([id,l])=>{if(vBad(id))m.push([10,"Vitalwert nicht lesbar: "+l])});
   return m;
 }
 // Meldung neben dem Kopierknopf und, auf schmalen Geräten, über der unteren Leiste
@@ -1863,8 +1998,10 @@ async function copy(force){
   const t=build(),chk=document.getElementById("chk");
   if(!t){say("Noch kein Text zum Kopieren.");return}
   const m=force===true?[]:missing();
+  if(force!==true&&st.stale)m.unshift([null,"Alter Einsatz noch nicht bestätigt"]);
+  if(force!==true&&demo)m.unshift([null,"Das ist der Beispielfall, kein echter Einsatz"]);
   if(m.length){
-    chk.innerHTML=`<b>Noch offen:</b><ul>${m.map(([si,l])=>`<li><button type="button" class="linkbtn" data-goto="${si}">${esc(l)}</button></li>`).join("")}</ul><div class="row"><button type="button" class="btn" id="copyForce">Trotzdem kopieren</button></div>`;
+    chk.innerHTML=`<b>Noch offen:</b><ul>${m.map(([si,l])=>si==null?`<li>${esc(l)}</li>`:`<li><button type="button" class="linkbtn" data-goto="${si}">${esc(l)}</button></li>`).join("")}</ul><div class="row"><button type="button" class="btn" id="copyForce">Trotzdem kopieren</button></div>`;
     chk.hidden=false; chk.scrollIntoView({behavior:"smooth",block:"nearest"}); return}
   chk.hidden=true;
   try{await navigator.clipboard.writeText(t);say("Kopiert ✓ Jetzt im Protokoll einfügen.")}
@@ -1876,17 +2013,22 @@ document.addEventListener("click",e=>{
   const gt=e.target.closest("[data-goto]"); if(gt){document.getElementById("chk").hidden=true; setPage(gt.dataset.goto)}
 });
 document.getElementById("copy2").onclick=async()=>{await copy();if(!document.getElementById("chk").hidden)setPage("text")};
-document.getElementById("jump").onclick=()=>setPage("text");
+document.getElementById("jump").onclick=()=>setPage(page==="text"?prevPage||stepIds()[0]:"text");
 
 function showUpdate(){const u=document.getElementById("upd"); if(u)u.hidden=false}
 document.getElementById("updBtn").onclick=()=>location.reload();
-function hasData(){return Object.values(st.sel).some(v=>v&&v.length)||st.meds.some(m=>(m.n||"").trim())||!!st.extra.trim()}
 const saved=load();
-if(saved&&saved.sel){st=Object.assign({sel:{},txt:{},meds:[],q:{},dx:"",dxT:"",ab:{},cat:{},side:{},extra:"",paras:true,sr:{},srTxt:false},saved);
+if(saved&&saved.sel){st=Object.assign(blank(),saved);
   // ältere Stände: Symptome aus SAMPLER übernehmen
   if(st.sel["5-0"]&&!st.sel["9-1"]){st.sel["9-1"]=st.sel["5-0"];delete st.sel["5-0"]}
-  if(st.sel["5-5"]&&!st.sel["9-2"]){const o=st.sel["5-5"][0];if(o===0)st.sel["9-2"]=[0];if(o===3)st.sel["9-2"]=[1];if(o===1)st.sel["9-3"]=[1];if(o===2)st.sel["9-3"]=[2];delete st.sel["5-5"]}}else{st=JSON.parse(JSON.stringify(EXAMPLE));document.getElementById("exampleNote").hidden=false}
+  if(st.sel["5-5"]&&!st.sel["9-2"]){const o=st.sel["5-5"][0];if(o===0)st.sel["9-2"]=[0];if(o===3)st.sel["9-2"]=[1];if(o===1)st.sel["9-3"]=[1];if(o===2)st.sel["9-3"]=[2];delete st.sel["5-5"]}
+  // bis V1.8 wurde der Beispielfall wie ein echter Einsatz gespeichert: unverändert verwerfen
+  const ex=Object.assign(blank(),EXAMPLE),core=x=>JSON.stringify([sorted(x.sel),sorted(x.txt),x.meds,x.extra,x.dx]);
+  if(!st.ts&&core(st)===core(ex))st=Object.assign(blank(),{paras:st.paras,docyou:st.docyou,srTxt:st.srTxt});
+}
+lastSig=sig();
 render();
+checkStale();
 
 // Offline-Speicher registrieren und auf neue Versionen prüfen
 if("serviceWorker" in navigator){
