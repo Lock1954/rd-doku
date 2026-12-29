@@ -605,11 +605,11 @@ html.reporting{overflow:hidden}
 @media (pointer:coarse),(max-width:759px){.pdfbtn{min-height:44px}}
 @media (max-width:420px){.ahead h2{flex-direction:column;align-items:flex-start;gap:0!important;min-width:0}.ahead .count{white-space:nowrap}}
 @media (max-width:359px){.pdfbtn{font-size:0;gap:0;min-width:44px;justify-content:center;padding:4px 10px}}
-#expdlg{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);overscroll-behavior:contain}
-#expdlg::backdrop{background:rgba(10,20,30,.55)}
+#expdlg,#logdlg{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);overscroll-behavior:contain}
+#expdlg::backdrop,#logdlg::backdrop{background:rgba(10,20,30,.55)}
 .exphead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
-#expdlg h2,#expdlg h3{margin:0}#expdlg h2{font-size:1.15rem}#expdlg h3{font-size:.95rem;margin:18px 0 8px}
-#expdlg .btn{min-height:44px}#expdlg .wide{width:100%}
+#expdlg h2,#expdlg h3,#logdlg h2{margin:0}#expdlg h2,#logdlg h2{font-size:1.15rem}#expdlg h3{font-size:.95rem;margin:18px 0 8px}
+#expdlg .btn,#logdlg .btn{min-height:44px}#expdlg .wide{width:100%}
 .tplrow{display:flex;gap:8px}.tplrow input{flex:1;min-width:0;min-height:44px;font-size:16px}
 .exphint,#expmsg{font-size:.8rem;color:var(--muted);margin:6px 0 0}#expmsg{color:var(--ink);font-weight:600;min-height:1.2em}
 #tpllist{list-style:none;margin:0 0 8px;padding:0}
@@ -617,6 +617,16 @@ html.reporting{overflow:hidden}
 #tpllist li .btn{flex:1 1 0}#tpllist li span{flex:1 1 100%;font-weight:600;overflow-wrap:anywhere}#tpllist li.none{color:var(--muted);font-size:.85rem}
 #note[data-kind="tpl"]{background:var(--surface);border:2px solid var(--accent)}
 @media (max-width:520px){#note[data-kind="empty"] .lead{display:none}#note[data-kind="empty"] .row{width:100%;justify-content:space-between}}
+#loglist{list-style:none;margin:0;padding:0}
+#loglist>li{padding:10px 0;border-top:1px solid var(--line)}
+#loglist small{color:var(--muted);margin-left:8px}
+#loglist ul{margin:4px 0 0;padding-left:18px;font-size:.9rem}
+#openLog .ico{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#openLog .ico{display:none}
+@media (max-width:999px){#openLog{width:44px;height:44px;padding:0;display:grid;place-items:center}#openLog .lg{display:none}#openLog .ico{display:block}}
+@media (min-width:760px) and (max-width:999px){header{column-gap:6px}header .row{gap:6px}header .row #openSug,header .row #openLog{width:40px}}
+body.menu #openLog{order:6;flex:1 1 100%;width:auto;display:flex;align-items:center;justify-content:center;gap:8px}
+body.menu #openLog .ico{display:block}body.menu #openLog .lg{display:inline}
 .rfoot{margin-top:18px;color:#5A6876;font-size:.75rem}
 @media (max-width:560px){.rsec{grid-template-columns:1fr}}
 @media print{
@@ -635,10 +645,11 @@ html.reporting{overflow:hidden}
 <div class="wrap">
   <header>
     <div>
-      <div class="titlerow"><h1><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#0B3A78"/><path d="M80 96H222L318 192V368H56V120a24 24 0 0 1 24-24Z" fill="#fff"/><path d="M222 96V168a24 24 0 0 0 24 24H318Z" fill="#FF4D4F"/><path d="M334 216H388Q406 216 415 232L446 288Q452 299 452 312V344a24 24 0 0 1-24 24H334Z" fill="#fff"/><path d="M356 242H384Q389 242 392 247L416 292H356Z" fill="#82B6EC"/><rect x="346" y="166" width="60" height="32" rx="16" fill="#5BB0FF"/><rect x="84" y="212" width="206" height="40" rx="20" fill="#0B4C9C"/><rect x="84" y="266" width="84" height="40" rx="20" fill="#82B6EC"/><rect x="180" y="266" width="110" height="40" rx="20" fill="#0B4C9C"/><g fill="#fff" stroke="#0B3A78" stroke-width="18"><circle cx="146" cy="372" r="46"/><circle cx="376" cy="372" r="46"/></g></svg><span>RD Doku <span class="sub2">Baukasten<span class="ver">V1.8.6</span></span></span></h1><label class="mode" for="docyou"><span>Protokoll für Pulsation docYou</span><input type="checkbox" id="docyou" role="switch"></label><label class="tsw" for="night" title="Hell / Dunkel umschalten"><input type="checkbox" id="night" role="switch" aria-label="Dunkles Design"><span class="tknob" aria-hidden="true"></span><span class="ti sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><span class="ti moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 1 1 9.4 4a6.4 6.4 0 0 0 10.6 10.6z"/></svg></span></label></div>
+      <div class="titlerow"><h1><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#0B3A78"/><path d="M80 96H222L318 192V368H56V120a24 24 0 0 1 24-24Z" fill="#fff"/><path d="M222 96V168a24 24 0 0 0 24 24H318Z" fill="#FF4D4F"/><path d="M334 216H388Q406 216 415 232L446 288Q452 299 452 312V344a24 24 0 0 1-24 24H334Z" fill="#fff"/><path d="M356 242H384Q389 242 392 247L416 292H356Z" fill="#82B6EC"/><rect x="346" y="166" width="60" height="32" rx="16" fill="#5BB0FF"/><rect x="84" y="212" width="206" height="40" rx="20" fill="#0B4C9C"/><rect x="84" y="266" width="84" height="40" rx="20" fill="#82B6EC"/><rect x="180" y="266" width="110" height="40" rx="20" fill="#0B4C9C"/><g fill="#fff" stroke="#0B3A78" stroke-width="18"><circle cx="146" cy="372" r="46"/><circle cx="376" cy="372" r="46"/></g></svg><span>RD Doku <span class="sub2">Baukasten<span class="ver">V0.8.7</span></span></span></h1><label class="mode" for="docyou"><span>Protokoll für Pulsation docYou</span><input type="checkbox" id="docyou" role="switch"></label><label class="tsw" for="night" title="Hell / Dunkel umschalten"><input type="checkbox" id="night" role="switch" aria-label="Dunkles Design"><span class="tknob" aria-hidden="true"></span><span class="ti sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><span class="ti moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 1 1 9.4 4a6.4 6.4 0 0 0 10.6 10.6z"/></svg></span></label></div>
     </div>
     <div class="row">
       <button class="btn" id="openSug" type="button" aria-label="Verbesserung vorschlagen" title="Verbesserung vorschlagen"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.6.5.9 1.1.9 1.8h6c0-.7.3-1.3.9-1.8A6.5 6.5 0 0 0 12 2.5z"/></svg><span class="lg">Verbesserung vorschlagen</span></button>
+      <button class="btn" id="openLog" type="button" aria-label="Update-Verlauf" title="Update-Verlauf"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5M3.5 3.5v5h5M12 7.5V12l3.2 2"/></svg><span class="lg">Update-Verlauf</span></button>
       <button class="btn" id="reset" type="button">Neuer Einsatz</button>
     </div>
   </header>
@@ -701,6 +712,22 @@ html.reporting{overflow:hidden}
   <button class="btn" id="jump" type="button">Text ansehen</button>
 </div>
 
+<dialog id="logdlg" aria-labelledby="logh">
+  <div class="exphead"><h2 id="logh">Update-Verlauf</h2><button type="button" class="btn" id="logclose">Schließen</button></div>
+  <ol id="loglist">
+    <li><b>V0.8.7</b><small>29.12.2026</small><ul><li>Update-Verlauf im Menü</li></ul></li>
+    <li><b>V0.8.6</b><small>29.12.2026</small><ul><li>Vorlagen speichern und wieder laden</li></ul></li>
+    <li><b>V0.8.5</b><small>29.12.2026</small><ul><li>STU überarbeitet</li><li>NEXUS-Kriterien hinzugefügt</li><li>Intoxikation bei den Beschwerden</li><li>Einsatzbericht als PDF</li></ul></li>
+    <li><b>V0.8.1 bis V0.8.4</b><small>29.12.2026</small><ul><li>Grafik-Update</li><li>Mehr Schutz vor Dokumentationsfehlern</li><li>Normalbefund-Knopf</li><li>Start auch bei schlechtem Netz</li></ul></li>
+    <li><b>V0.8</b><small>28.12.2026</small><ul><li>Bedienung am Handy und Ansicht am iPad überarbeitet</li></ul></li>
+    <li><b>V0.7</b><small>28.12.2026</small><ul><li>Neues Logo</li><li>Suche für Verdachtsdiagnosen</li></ul></li>
+    <li><b>V0.6</b><small>28.12.2026</small><ul><li>Verbesserungsvorschläge direkt aus der App senden</li></ul></li>
+    <li><b>V0.4 und V0.5</b><small>02.12. bis 09.12.2026</small><ul><li>Schockraum-Check und Vitalparameter</li><li>Freitexte natürlicher formuliert</li><li>Hell- und Dunkelmodus überarbeitet</li></ul></li>
+    <li><b>V0.3</b><small>25.11.2026</small><ul><li>Seitenansicht, neue iPad-Optik und Freigaben TNA-BL</li></ul></li>
+    <li><b>V0.2</b><small>18.11.2026</small><ul><li>Abschnitt Beschwerden</li><li>Verdachtsdiagnosen mit Nachfragen</li><li>Medikamentenauswahl mit Kompendium und Begleitheft</li></ul></li>
+    <li><b>V0.0</b><small>11.11.2026</small><ul><li>Erste Version: Freitext aus kurzen Abfragen, mit STU, SINNHAFT-Übergabe und Transportverweigerung</li></ul></li>
+  </ol>
+</dialog>
 <dialog id="expdlg" aria-labelledby="exph">
   <div class="exphead"><h2 id="exph">Bericht exportieren</h2><button type="button" class="btn" id="expclose">Schließen</button></div>
   <button type="button" class="btn primary wide" id="exppdf">Als PDF exportieren / drucken</button>
@@ -920,7 +947,7 @@ function save(){
   const x=sig(); if(lastSig!==null&&x!==lastSig)st.ts=Date.now(); lastSig=x;
   try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
 }
-// bis V1.8.4 stand HWS-Druckschmerz beim Kopf (3-0, Nr. 2), seit V1.8.5 bei der Wirbelsäule (3-5, Nr. 3)
+// bis V0.8.4 stand HWS-Druckschmerz beim Kopf (3-0, Nr. 2), seit V0.8.5 bei der Wirbelsäule (3-5, Nr. 3)
 // v:2 = neue Zählung; ohne v bedeutet 3-0 Nr. 2 noch HWS, nicht Gesicht
 function moveHws(d){const k=d&&d.sel&&d.sel["3-0"]; if(!d||d.v>=2||!k||!k.includes(2))return d;
   d.sel["3-0"]=k.filter(i=>i!==2); d.sel["3-5"]=[...new Set([...(d.sel["3-5"]||[]).filter(i=>i!==0),1,3])].sort((a,b)=>a-b); return d}
@@ -1916,7 +1943,7 @@ function applyPage(){
 // iOS zeigt :active nur, wenn es einen touchstart-Listener gibt
 document.addEventListener("touchstart",()=>{},{passive:true});
 function openMenu(on){document.body.classList.toggle("menu",on);document.getElementById("menubtn").setAttribute("aria-expanded",String(on))}
-document.addEventListener("click",e=>{if(e.target.closest("#menubtn")){openSteps(false);openMenu(!document.body.classList.contains("menu"))}else if(e.target.closest("#openSug")||!e.target.closest("header"))openMenu(false)});
+document.addEventListener("click",e=>{if(e.target.closest("#menubtn")){openSteps(false);openMenu(!document.body.classList.contains("menu"))}else if(e.target.closest("#openSug,#openLog")||!e.target.closest("header"))openMenu(false)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")openMenu(false)});
 function openSteps(on){document.getElementById("steps").classList.toggle("open",on);document.getElementById("stepsum").setAttribute("aria-expanded",String(on))}
 document.addEventListener("click",e=>{if(e.target.closest("#stepsum"))openSteps(!document.getElementById("steps").classList.contains("open"));else if(!e.target.closest("#steps"))openSteps(false)});
@@ -2323,6 +2350,8 @@ function closeReport(){
 }
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeReport()});
 document.getElementById("pdfbtn").onclick=openExport;
+document.getElementById("openLog").onclick=()=>{const d=document.getElementById("logdlg"); d.showModal(); d.scrollTop=0};
+document.getElementById("logdlg").addEventListener("click",e=>{if(e.target===e.currentTarget||e.target.closest("#logclose"))e.currentTarget.close()});
 // ---------- Vorlagen ----------
 // Gespeichert werden nur Auswahlen und Medikamente. Freitexte, Zeiten, Messwerte, eigene Diagnose und
 // Aufklärung bleiben bewusst draußen, damit keine Patientendaten in einer Vorlage landen.
@@ -2453,7 +2482,7 @@ if(saved&&saved.sel){st=Object.assign(blank(),saved);
   // ältere Stände: Symptome aus SAMPLER übernehmen
   if(st.sel["5-0"]&&!st.sel["9-1"]){st.sel["9-1"]=st.sel["5-0"];delete st.sel["5-0"]}
   if(st.sel["5-5"]&&!st.sel["9-2"]){const o=st.sel["5-5"][0];if(o===0)st.sel["9-2"]=[0];if(o===3)st.sel["9-2"]=[1];if(o===1)st.sel["9-3"]=[1];if(o===2)st.sel["9-3"]=[2];delete st.sel["5-5"]}
-  // bis V1.8 wurde der Beispielfall wie ein echter Einsatz gespeichert: unverändert verwerfen
+  // bis V0.8 wurde der Beispielfall wie ein echter Einsatz gespeichert: unverändert verwerfen
   const ex=Object.assign(blank(),EXAMPLE),core=x=>JSON.stringify([sorted(x.sel),sorted(x.txt),x.meds,x.extra,x.dx]);
   if(!st.ts&&core(st)===core(ex))st=Object.assign(blank(),{paras:st.paras,docyou:st.docyou,srTxt:st.srTxt});
 }

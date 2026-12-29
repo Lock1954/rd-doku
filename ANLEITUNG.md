@@ -1,4 +1,4 @@
-# RD Doku – Version 1.0 auf das iPhone bringen
+# RD Doku – Version 0 auf das iPhone bringen
 
 Die App besteht aus diesen Dateien. Alle müssen zusammen hochgeladen werden:
 
@@ -44,7 +44,7 @@ Am einfachsten am Computer, geht aber auch am iPhone in Safari.
 ## Updates einspielen
 
 1. Neue `index.html` in der Ablage hochladen und die alte ersetzen.
-2. In `sw.js` die Zeile `const CACHE="rd-doku-v1.0";` hochzählen, z. B. auf `v1.1`, und ebenfalls hochladen.
+2. In `sw.js` die Zeile `const CACHE="rd-doku-0.8.7";` hochzählen, z. B. auf `rd-doku-0.8.8`, und ebenfalls hochladen.
 3. Die App auf dem iPhone einmal mit Netz öffnen, schließen und erneut öffnen. Dann ist die neue Version aktiv.
 
 ## Hinweise
