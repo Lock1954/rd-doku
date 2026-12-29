@@ -605,6 +605,18 @@ html.reporting{overflow:hidden}
 @media (pointer:coarse),(max-width:759px){.pdfbtn{min-height:44px}}
 @media (max-width:420px){.ahead h2{flex-direction:column;align-items:flex-start;gap:0!important;min-width:0}.ahead .count{white-space:nowrap}}
 @media (max-width:359px){.pdfbtn{font-size:0;gap:0;min-width:44px;justify-content:center;padding:4px 10px}}
+#expdlg{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);overscroll-behavior:contain}
+#expdlg::backdrop{background:rgba(10,20,30,.55)}
+.exphead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+#expdlg h2,#expdlg h3{margin:0}#expdlg h2{font-size:1.15rem}#expdlg h3{font-size:.95rem;margin:18px 0 8px}
+#expdlg .btn{min-height:44px}#expdlg .wide{width:100%}
+.tplrow{display:flex;gap:8px}.tplrow input{flex:1;min-width:0;min-height:44px;font-size:16px}
+.exphint,#expmsg{font-size:.8rem;color:var(--muted);margin:6px 0 0}#expmsg{color:var(--ink);font-weight:600;min-height:1.2em}
+#tpllist{list-style:none;margin:0 0 8px;padding:0}
+#tpllist li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+#tpllist li .btn{flex:1 1 0}#tpllist li span{flex:1 1 100%;font-weight:600;overflow-wrap:anywhere}#tpllist li.none{color:var(--muted);font-size:.85rem}
+#note[data-kind="tpl"]{background:var(--surface);border:2px solid var(--accent)}
+@media (max-width:520px){#note[data-kind="empty"] .lead{display:none}#note[data-kind="empty"] .row{width:100%;justify-content:space-between}}
 .rfoot{margin-top:18px;color:#5A6876;font-size:.75rem}
 @media (max-width:560px){.rsec{grid-template-columns:1fr}}
 @media print{
@@ -623,7 +635,7 @@ html.reporting{overflow:hidden}
 <div class="wrap">
   <header>
     <div>
-      <div class="titlerow"><h1><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#0B3A78"/><path d="M80 96H222L318 192V368H56V120a24 24 0 0 1 24-24Z" fill="#fff"/><path d="M222 96V168a24 24 0 0 0 24 24H318Z" fill="#FF4D4F"/><path d="M334 216H388Q406 216 415 232L446 288Q452 299 452 312V344a24 24 0 0 1-24 24H334Z" fill="#fff"/><path d="M356 242H384Q389 242 392 247L416 292H356Z" fill="#82B6EC"/><rect x="346" y="166" width="60" height="32" rx="16" fill="#5BB0FF"/><rect x="84" y="212" width="206" height="40" rx="20" fill="#0B4C9C"/><rect x="84" y="266" width="84" height="40" rx="20" fill="#82B6EC"/><rect x="180" y="266" width="110" height="40" rx="20" fill="#0B4C9C"/><g fill="#fff" stroke="#0B3A78" stroke-width="18"><circle cx="146" cy="372" r="46"/><circle cx="376" cy="372" r="46"/></g></svg><span>RD Doku <span class="sub2">Baukasten<span class="ver">V1.8.5</span></span></span></h1><label class="mode" for="docyou"><span>Protokoll für Pulsation docYou</span><input type="checkbox" id="docyou" role="switch"></label><label class="tsw" for="night" title="Hell / Dunkel umschalten"><input type="checkbox" id="night" role="switch" aria-label="Dunkles Design"><span class="tknob" aria-hidden="true"></span><span class="ti sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><span class="ti moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 1 1 9.4 4a6.4 6.4 0 0 0 10.6 10.6z"/></svg></span></label></div>
+      <div class="titlerow"><h1><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#0B3A78"/><path d="M80 96H222L318 192V368H56V120a24 24 0 0 1 24-24Z" fill="#fff"/><path d="M222 96V168a24 24 0 0 0 24 24H318Z" fill="#FF4D4F"/><path d="M334 216H388Q406 216 415 232L446 288Q452 299 452 312V344a24 24 0 0 1-24 24H334Z" fill="#fff"/><path d="M356 242H384Q389 242 392 247L416 292H356Z" fill="#82B6EC"/><rect x="346" y="166" width="60" height="32" rx="16" fill="#5BB0FF"/><rect x="84" y="212" width="206" height="40" rx="20" fill="#0B4C9C"/><rect x="84" y="266" width="84" height="40" rx="20" fill="#82B6EC"/><rect x="180" y="266" width="110" height="40" rx="20" fill="#0B4C9C"/><g fill="#fff" stroke="#0B3A78" stroke-width="18"><circle cx="146" cy="372" r="46"/><circle cx="376" cy="372" r="46"/></g></svg><span>RD Doku <span class="sub2">Baukasten<span class="ver">V1.8.6</span></span></span></h1><label class="mode" for="docyou"><span>Protokoll für Pulsation docYou</span><input type="checkbox" id="docyou" role="switch"></label><label class="tsw" for="night" title="Hell / Dunkel umschalten"><input type="checkbox" id="night" role="switch" aria-label="Dunkles Design"><span class="tknob" aria-hidden="true"></span><span class="ti sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><span class="ti moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 1 1 9.4 4a6.4 6.4 0 0 0 10.6 10.6z"/></svg></span></label></div>
     </div>
     <div class="row">
       <button class="btn" id="openSug" type="button" aria-label="Verbesserung vorschlagen" title="Verbesserung vorschlagen"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.6.5.9 1.1.9 1.8h6c0-.7.3-1.3.9-1.8A6.5 6.5 0 0 0 12 2.5z"/></svg><span class="lg">Verbesserung vorschlagen</span></button>
@@ -638,7 +650,7 @@ html.reporting{overflow:hidden}
   <div class="sections" id="sections"></div>
 
   <aside>
-    <div class="ahead"><h2>Freitext <span class="count" id="count">0 Zeichen</span></h2><button type="button" class="btn pdfbtn" id="pdfbtn" aria-label="Bericht exportieren (PDF)" title="Bericht exportieren (PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5zM13.5 3v5.5H19M12 11.5v6M9.5 15l2.5 2.5 2.5-2.5"/></svg>PDF</button><label class="opt"><input type="checkbox" id="paras" checked> Absätze</label></div>
+    <div class="ahead"><h2>Freitext <span class="count" id="count">0 Zeichen</span></h2><button type="button" class="btn pdfbtn" id="pdfbtn" aria-label="Bericht exportieren" title="Bericht exportieren"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5zM13.5 3v5.5H19M12 11.5v6M9.5 15l2.5 2.5 2.5-2.5"/></svg>Export</button><label class="opt"><input type="checkbox" id="paras" checked> Absätze</label></div>
     <div id="medwarn-side"></div>
     <div class="atabs" role="group" aria-label="Ansicht rechts"><button type="button" data-tab="text" aria-pressed="true">Text</button><button type="button" data-tab="check" aria-pressed="false"><i class="ampel" aria-hidden="true"></i>Schockraumkriterien</button><button type="button" data-tab="dx" aria-pressed="false">Diagnose</button></div>
     <div class="apane pt on" data-p="text">
@@ -689,6 +701,18 @@ html.reporting{overflow:hidden}
   <button class="btn" id="jump" type="button">Text ansehen</button>
 </div>
 
+<dialog id="expdlg" aria-labelledby="exph">
+  <div class="exphead"><h2 id="exph">Bericht exportieren</h2><button type="button" class="btn" id="expclose">Schließen</button></div>
+  <button type="button" class="btn primary wide" id="exppdf">Als PDF exportieren / drucken</button>
+  <h3>Als Vorlage speichern</h3>
+  <div class="tplrow"><input class="txt" id="tplname" maxlength="40" autocomplete="off" placeholder="z. B. Thoraxschmerz" aria-label="Name der Vorlage"><button type="button" class="btn" id="tplsave">Speichern</button></div>
+  <p class="exphint">Gespeichert werden nur Auswahlen und Medikamente, keine Freitexte, Zeiten, Messwerte oder Aufklärung.</p>
+  <h3>Meine Vorlagen</h3>
+  <ul id="tpllist"></ul>
+  <button type="button" class="btn wide" id="tplimport">Vorlage aus Datei laden</button>
+  <input type="file" id="tplfile" accept=".json,application/json" hidden>
+  <p id="expmsg" role="status"></p>
+</dialog>
 <script>
 // ---------- Bausteine ----------
 // m: single | multi | text. show:{k,i:[…]} blendet bedingt ein. silent: nur über lead/cat verwendet.
@@ -1774,7 +1798,7 @@ function render(){
     const mg=si!=="extra"&&S[si].merge!=null?root.querySelector(`section[data-si="${S[si].merge}"]`):null;
     const sec=mg||document.createElement("section"); if(!mg)sec.dataset.si=si;
     if(si==="extra"){
-      sec.innerHTML=`<h2>Ergänzung</h2><textarea id="extra" aria-label="Ergänzung" placeholder="Alles, was nicht in die Bausteine passt …"></textarea><button type="button" class="btn repbtn" data-report>Bericht exportieren (PDF)</button>`;
+      sec.innerHTML=`<h2>Ergänzung</h2><textarea id="extra" aria-label="Ergänzung" placeholder="Alles, was nicht in die Bausteine passt …"></textarea><button type="button" class="btn repbtn" data-report>Bericht exportieren</button>`;
       root.appendChild(sec); sec.querySelector("textarea").value=st.extra; return;
     }
     const s=S[si]; let lastL=null;
@@ -1923,7 +1947,7 @@ function update(){
   document.getElementById("count").textContent=t.length+" Zeichen"; save(); renderNote(); renderDdx(); renderSteps(); fixSz();
 }
 root.addEventListener("click",e=>{
-  if(e.target.closest("[data-report]")){openReport();return}
+  if(e.target.closest("[data-report]")){openExport();return}
   if(e.target.closest("[data-normal]")){toggleNormal();return}
   const jl=e.target.closest("[data-letter]");
   if(jl){document.getElementById(jl.dataset.letter)?.scrollIntoView({block:"start"});return}
@@ -2234,17 +2258,20 @@ function startDemo(){backup=st;st=Object.assign(blank(),JSON.parse(JSON.stringif
 function endDemo(){st=backup;demo=false;backup=null;page=null;document.getElementById("chk").hidden=true;render();window.scrollTo({top:0})}
 function renderNote(){
   const n=document.getElementById("note");
-  const kind=demo?"demo":st.stale?"stale":hasData()?"":undo?"undo":"empty";
+  const kind=demo?"demo":st.stale?"stale":st.tpl&&hasData()?"tpl":hasData()?"":undo?"undo":"empty";
   const age=()=>{if(!st.ts)return "Gespeicherter Einsatz, Zeitpunkt unbekannt";const h=Math.floor((Date.now()-st.ts)/36e5);return "Letzte Eingabe vor "+(h<48?h+" Stunden":Math.floor(h/24)+" Tagen")};
   const html={demo:`<span>Beispielfall, wird nicht gespeichert</span><button class="btn" type="button" data-note="end">Beenden</button>`,
     stale:`<span>${kind==="stale"?age():""}</span><span class="row"><button class="btn primary" type="button" data-note="new">Neuer Einsatz</button><button class="btn" type="button" data-note="keep">Weiterschreiben</button></span>`,
     undo:`<span>Einsatz gelöscht.</span><button class="btn primary" type="button" data-note="undo">Zurückholen</button>`,
-    empty:`<span>Noch nichts ausgewählt.</span><button class="btn" type="button" data-note="demo">Beispielfall ansehen</button>`}[kind]||"";
+    tpl:`<span>${kind==="tpl"?"Vorlage „"+esc(st.tpl)+"“: Befunde prüfen":""}</span><button class="btn primary" type="button" data-note="tplok">Geprüft</button>`,
+    empty:`<span class="lead">Noch nichts ausgewählt.</span><span class="row"><button class="btn" type="button" data-note="tpl">Vorlage laden</button><button class="btn" type="button" data-note="demo">Beispielfall ansehen</button></span>`}[kind]||"";
   n.hidden=!kind; n.dataset.kind=kind; if(n.innerHTML!==html)n.innerHTML=html;
 }
 document.getElementById("note").addEventListener("click",e=>{const a=e.target.closest("[data-note]"); if(!a)return;
   const k=a.dataset.note;
   if(k==="undo")undoReset(); else if(k==="demo"){undo=null;startDemo()} else if(k==="end")endDemo(); else if(k==="new")reset();
+  else if(k==="tpl")openExport();
+  else if(k==="tplok"){delete st.tpl;document.getElementById("chk").hidden=true;save();renderNote()}
   else {delete st.stale;st.ts=Date.now();document.getElementById("chk").hidden=true;save();renderNote()}});
 function checkStale(){if(!demo&&hasData()&&(!st.ts||Date.now()-st.ts>STALE_MS)){st.stale=true;save();renderNote()}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkStale()});
@@ -2268,6 +2295,7 @@ function reportHtml(){
     <article class="rpage">
       <div class="rhead">${logo}<div><h1>Einsatzbericht</h1><p>RD Doku · erstellt am ${date} um ${time} Uhr</p></div></div>
       ${demo?'<p class="rdemo">BEISPIELFALL – kein echter Einsatz</p>':""}
+      ${st.tpl?'<p class="rdemo">Aus Vorlage geladen – Befunde noch nicht geprüft</p>':""}
       ${facts.length?`<div class="rfacts">${facts.map(([k,v,c])=>`<div class="rfact ${c}"><small>${k}</small><b>${esc(v)}</b></div>`).join("")}</div>`:""}
       ${body}
       <div class="rfoot">Enthält Patientendaten – vertraulich behandeln. Ersetzt nicht die dienstliche Dokumentation.</div>
@@ -2294,7 +2322,90 @@ function closeReport(){
   repFrom?.focus({preventScroll:true});
 }
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeReport()});
-document.getElementById("pdfbtn").onclick=openReport;
+document.getElementById("pdfbtn").onclick=openExport;
+// ---------- Vorlagen ----------
+// Gespeichert werden nur Auswahlen und Medikamente. Freitexte, Zeiten, Messwerte, eigene Diagnose und
+// Aufklärung bleiben bewusst draußen, damit keine Patientendaten in einer Vorlage landen.
+const TPL_KEY="rd-vorlagen-v1";
+function tplClean(d){
+  const obj=o=>o&&typeof o==="object"&&!Array.isArray(o)?o:{}, str=(v,n)=>typeof v==="string"?v.replace(/[<>]/g,"").slice(0,n):"";
+  d=obj(d); const out={sel:{},meds:[],q:{},ab:{},cat:{},side:{},sr:{},nx:{},dx:"",srTxt:!!d.srTxt};
+  Object.entries(obj(d.sel)).forEach(([k,v])=>{const m=/^(\d+)-(\d+)$/.exec(k),g=m&&m[1]!=="8"&&S[+m[1]]&&S[+m[1]].g[+m[2]];
+    if(!g||!g.o||!Array.isArray(v))return; const ix=v.filter(i=>Number.isInteger(i)&&i>=0&&i<g.o.length); if(ix.length)out.sel[k]=ix});
+  const word=/^[\wÄÖÜäöüß:-]{1,30}$/;
+  ["ab","cat","sr"].forEach(f=>Object.entries(obj(d[f])).forEach(([k,v])=>{if(word.test(k)&&v)out[f][k]=f==="sr"?1:true}));
+  ["q","nx"].forEach(f=>Object.entries(obj(d[f])).forEach(([k,v])=>{if(word.test(k)&&(v===0||v===1))out[f][k]=v}));
+  Object.entries(obj(d.side)).forEach(([k,v])=>{if(word.test(k)&&str(v,20))out.side[k]=str(v,20)});
+  if(typeof d.dx==="string"&&DX[d.dx])out.dx=d.dx;
+  out.meds=(Array.isArray(d.meds)?d.meds:[]).slice(0,30).map(x=>{x=obj(x); const m={n:str(x.n,60),d:str(x.d,20),u:UNITS.includes(x.u)?x.u:"mg",r:ROUTES.includes(x.r)?x.r:"i.v.",t:!!x.t}; if(x.o)m.o=true; return m}).filter(m=>m.n);
+  return out;
+}
+const tplName=v=>String(v||"").replace(/[<>]/g,"").trim().slice(0,40);
+function tplList(){try{const a=JSON.parse(localStorage.getItem(TPL_KEY)||"[]"); return Array.isArray(a)?a.filter(t=>t&&tplName(t.name)).map(t=>({name:tplName(t.name),data:tplClean(t.data)})):[]}catch(e){return []}}
+function tplStore(a){try{localStorage.setItem(TPL_KEY,JSON.stringify(a));return true}catch(e){return false}}
+const tplEmpty=d=>!Object.keys(d.sel).length&&!d.meds.length;
+// Zweiter Tipp bestätigt
+function tplArm(b,text){if(b.dataset.armed)return true; const old=b.textContent; b.dataset.armed="1"; b.textContent=text; setTimeout(()=>{delete b.dataset.armed;b.textContent=old},4000); return false}
+function tplSay(t){document.getElementById("expmsg").textContent=t}
+function tplRender(){
+  const a=tplList();
+  document.getElementById("tpllist").innerHTML=a.length?a.map((t,i)=>`<li><span>${esc(t.name)}</span><button type="button" class="btn primary" data-tpl="load|${i}">Laden</button><button type="button" class="btn" data-tpl="file|${i}" aria-label="${esc(t.name)} als Datei sichern">Datei</button><button type="button" class="btn" data-tpl="del|${i}" aria-label="${esc(t.name)} löschen">Löschen</button></li>`).join(""):'<li class="none">Noch keine Vorlage gespeichert.</li>';
+}
+function openExport(){
+  const d=document.getElementById("expdlg"); tplRender(); tplSay(""); document.getElementById("tplname").value=st.tpl||"";
+  if(!d.open)d.showModal();
+}
+function tplApply(t){
+  if(demo)endDemo();
+  st=Object.assign(blank(),JSON.parse(JSON.stringify(t.data)),{paras:st.paras,docyou:st.docyou,tpl:t.name,ts:Date.now(),v:2});
+  dxClear(); page=null; undo=null; lastSig=null; document.getElementById("chk").hidden=true;
+  document.getElementById("expdlg").close(); render(); save(); renderNote(); window.scrollTo({top:0});
+  say("Vorlage geladen. Befunde prüfen und Offenes ergänzen.");
+}
+async function tplFile(t){
+  const name="RD-Vorlage_"+t.name.replace(/[^\wÄÖÜäöüß-]+/g,"_")+".json";
+  const text=JSON.stringify({app:"rd-doku",typ:"vorlage",v:2,name:t.name,data:t.data},null,1);
+  const file=new File([text],name,{type:"application/json"});
+  if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file]})}catch(e){} return}
+  const a=document.createElement("a"); a.href=URL.createObjectURL(file); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000); tplSay("Datei „"+name+"“ gesichert.");
+}
+document.getElementById("expdlg").addEventListener("click",e=>{
+  const d=e.currentTarget;
+  if(e.target===d||e.target.closest("#expclose")){d.close();return}
+  if(e.target.closest("#exppdf")){if(!blocks().length){tplSay("Noch nichts für einen Bericht eingetragen.");return} d.close(); openReport(); return}
+  if(e.target.closest("#tplimport")){document.getElementById("tplfile").click();return}
+  const save_=e.target.closest("#tplsave");
+  if(save_){
+    const name=tplName(document.getElementById("tplname").value), data=tplClean(st), a=tplList(), i=a.findIndex(t=>t.name===name);
+    if(!name){tplSay("Bitte einen Namen eingeben, z. B. „Thoraxschmerz“.");return}
+    if(tplEmpty(data)){tplSay("Noch nichts ausgewählt, das gespeichert werden kann.");return}
+    if(i>=0&&!tplArm(save_,"Überschreiben?"))return;
+    if(i>=0)a[i]={name,data}; else a.push({name,data});
+    a.sort((x,y)=>x.name.localeCompare(y.name,"de"));
+    tplSay(tplStore(a)?"Vorlage „"+name+"“ gespeichert.":"Speichern nicht möglich (Speicher voll oder gesperrt)."); tplRender(); return}
+  const b=e.target.closest("[data-tpl]"); if(!b)return;
+  const [act,i]=b.dataset.tpl.split("|"), a=tplList(), t=a[+i]; if(!t)return;
+  if(act==="file"){tplFile(t);return}
+  if(act==="del"){if(!tplArm(b,"Wirklich?"))return; a.splice(+i,1); tplStore(a); tplRender(); tplSay("Vorlage gelöscht."); return}
+  const current=demo?backup:st;
+  if((Object.keys(current.sel||{}).length||Object.keys(current.txt||{}).length||(current.meds||[]).length||current.extra)&&!tplArm(b,"Einsatz ersetzen?"))return;
+  tplApply(t);
+});
+document.getElementById("tplfile").addEventListener("change",async e=>{
+  const f=e.target.files[0]; e.target.value=""; if(!f)return;
+  try{
+    if(f.size>200000)throw 0;
+    const j=JSON.parse(await f.text()); if(!j||j.app!=="rd-doku"||j.typ!=="vorlage")throw 0;
+    const data=tplClean(j.data); let name=tplName(j.name)||"Vorlage"; if(tplEmpty(data))throw 0;
+    const a=tplList(), base=name; for(let n=2;a.some(t=>t.name===name);n++)name=base.slice(0,35)+" ("+n+")";
+    a.push({name,data}); a.sort((x,y)=>x.name.localeCompare(y.name,"de"));
+    if(!tplStore(a)){tplSay("Speichern nicht möglich.");return}
+    tplRender(); tplSay("„"+name+"“ eingelesen. Zum Ausfüllen auf „Laden“ tippen.");
+  }catch(err){tplSay("Das ist keine Vorlagen-Datei von RD Doku.")}
+});
+
 function missing(){
   const m=[];
   if(!sel("8-0").length)m.push([8,"Aufklärung & Einwilligung (BGB § 630e/d)"]);
@@ -2317,6 +2428,7 @@ async function copy(force){
   if(!t){say("Noch kein Text zum Kopieren.");return}
   const m=force===true?[]:missing();
   if(force!==true&&st.stale)m.unshift([null,"Alter Einsatz noch nicht bestätigt"]);
+  if(force!==true&&st.tpl)m.unshift([null,"Vorlage noch nicht als geprüft bestätigt"]);
   if(force!==true&&demo)m.unshift([null,"Das ist der Beispielfall, kein echter Einsatz"]);
   if(m.length){
     chk.innerHTML=`<b>Noch offen:</b><ul>${m.map(([si,l])=>si==null?`<li>${esc(l)}</li>`:`<li><button type="button" class="linkbtn" data-goto="${si}">${esc(l)}</button></li>`).join("")}</ul><div class="row"><button type="button" class="btn" id="copyForce">Trotzdem kopieren</button><button type="button" class="btn" id="chkClose">Schließen</button></div>`;
@@ -2331,7 +2443,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#chkClose")){document.getElementById("chk").hidden=true;return}
   const gt=e.target.closest("[data-goto]"); if(gt){document.getElementById("chk").hidden=true; setPage(gt.dataset.goto)}
 });
-document.getElementById("copy2").onclick=()=>{if(page!=="text"&&build()&&(demo||st.stale||missing().length))setPage("text"); copy()};
+document.getElementById("copy2").onclick=()=>{if(page!=="text"&&build()&&(demo||st.stale||st.tpl||missing().length))setPage("text"); copy()};
 document.getElementById("jump").onclick=()=>{document.getElementById("chk").hidden=true;setPage(page==="text"?prevPage||stepIds()[0]:"text")};
 
 function showUpdate(){const u=document.getElementById("upd"); if(u)u.hidden=false}
