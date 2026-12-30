@@ -848,7 +848,7 @@ const S = [
   {L:"B", l:"Inhalation mit", m:"text", silent:true, show:{k:"6-3",i:[2]}, ph:"z. B. Salbutamol 2,5 mg"},
   {L:"C", l:"Zugang", m:"single", fn:si=>{const z=sel(si+"-5")[0]; if(z===1){const g=pick(si,6);return "i.v.-Zugang"+(g?" ("+g+")":"")} if(z===2)return "i.o.-Zugang"; return ""}, o:[["Kein","kein"],["i.v.","iv"],["i.o.","io"]]},
   {L:"C", l:"Größe", m:"single", silent:true, show:{k:"6-5",i:[1]}, dorder:[5,0,1,2,3,4], o:["G22","G20","G18","G16","G14","G24"]},
-  {L:"C", l:"Infusion?", m:"single", show:{k:"6-5",i:[1,2]}, fn:si=>{if(sel(si+"-7")[0]!==0)return ""; const t=(st.txt[si+"-8"]||"").trim(); return "Infusion"+(t?": "+t:"")}, o:[["Ja","ja"],["Nein","nein"]]},
+  {L:"C", l:"Infusion?", m:"single", show:{k:"6-5",i:[1,2]}, fn:si=>{if(sel(si+"-7")[0]!==0)return ""; const t=(st.txt[si+"-8"]||"").trim(); return "Infusion"+(t?": "+t+(/^\d+([.,]\d+)?$/.test(t)?" ml":""):"")}, o:[["Ja","ja"],["Nein","nein"]]},
   {L:"C", l:"Welche / Menge", m:"text", silent:true, show:{k:"6-7",i:[0]}, ph:"z. B. 500 ml VEL"},
   {L:"C", l:"Medikament?", m:"single", silent:true, o:[["Ja","ja"],["Nein","nein"]]},
   {L:"C", l:"Medikamente", m:"meds", show:{k:"6-9",i:[0]}, fn:()=>{const l=st.meds.filter(m=>(m.n||"").trim()).map(m=>[m.n.trim(),(m.d||"").trim()?m.d.trim()+" "+(m.u||""):"",m.r||""].filter(Boolean).join(" ")+(m.t?" (titriert)":"")); return l.length?"Medikamente: "+l.join(", "):""}},
