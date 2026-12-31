@@ -868,7 +868,7 @@ const S = [
   {L:"B", l:"O₂ über", m:"single", silent:true, show:{k:"6-3",i:[0]}, hint:"Nasenbrille bei Fluss < 5 l/min, Gesichtsmaske ab 5 l/min.",
    o:[["Nasenbrille","Nasenbrille"],["Gesichtsmaske","Gesichtsmaske"],["Maske mit Reservoir","Maske mit Reservoir"],["Demandventil","Demandventil"]]}
  ]},
- {t:"Transport", g:[
+ {t:"Transport", ord:[0,10,1,2,3,4,5,6,7,8,9], g:[
   {l:"Transport erfolgt?", m:"single", silent:true, o:[["Ja","ja"],["Nein","nein"]]},
   {l:"Art", m:"single", silent:true, show:{k:"7-0",i:[0]}, fn:si=>{const v=sel(si+"-1")[0]; if(v===0)return "Transport sitzend.";
      if(v===1){const l=pick(si,2);return "Transport liegend"+(l?" in "+l:"")+"."} return ""}, o:[["Sitzend","s"],["Liegend","l"]]},
@@ -881,7 +881,9 @@ const S = [
     ["Ambulante Untersuchung / Behandlung","Ambulante Untersuchung und Behandlung vor Ort, ein Transport ist nicht erforderlich. Pat. wurde aufgeklärt, sich bei Bedarf an den kassenärztlichen Notdienst (116 117) oder den Hausarzt zu wenden oder selbstständig eine Notaufnahme aufzusuchen und bei akuter Verschlechterung erneut den Notruf 112 zu wählen."],
     ["Transportverweigerung","Pat. lehnt den Transport nach ausführlicher Aufklärung über mögliche Folgen ab und wurde über Alternativen informiert: kassenärztlicher Notdienst (116 117), Hausarzt, selbstständige Vorstellung in einer Notaufnahme und bei akuter Verschlechterung erneuter Notruf 112."]]},
   {l:"Unterschrift", m:"single", show:{k:"7-7",i:[1]}, o:[["Pat. unterschreibt","Pat. hat die Transportverweigerung unterschrieben."],["Pat. verweigert","Pat. verweigert die Unterschrift."],["Gesetzl. Vertreter","Der gesetzliche Vertreter hat die Transportverweigerung unterschrieben."]]},
-  {l:"Aufklärung", m:"action", act:"refusal", btn:"Aufklärung: Kriterien laut Kompendium", show:{k:"7-7",i:[1]}}
+  {l:"Aufklärung", m:"action", act:"refusal", btn:"Aufklärung: Kriterien laut Kompendium", show:{k:"7-7",i:[1]}},
+  // neu hinten angehängt (Schlüssel 7-10), angezeigt wird es per ord vor "Art"
+  {l:"In den RTW", m:"multi", silent:true, show:{k:"7-0",i:[0]}, o:[["Selbstständig gehend","selbstständig gehend"],["Gehend mit Hilfe","gehend mit Unterstützung"],["Tragestuhl","Tragestuhl"],["Tragetuch","Tragetuch"],["Schaufeltrage","Schaufeltrage"],["Spineboard","Spineboard"],["Fahrtrage","Fahrtrage"]]}
  ], lead:si=>{
    // "Transport sitzend, ohne NA, Zielklinik: …, komplikationslos."
    if(sel(si+"-0")[0]!==0)return "";
@@ -895,7 +897,9 @@ const S = [
    else if(fa)p.push("in Zielklinik"+fa);
    let t=p.length?"Transport "+p.join(" "):"";
    if(v(6)===0)t=(t||"Transport")+", komplikationslos"; if(v(6)===1)t=(t||"Transport")+", Komplikationen während des Transports (s. Ergänzung)";
-   return t?t+".":"";
+   const ids=gVis(si,10)?sel(si+"-10"):[], tx=i=>S[si].g[10].o[i][1], hi=ids.filter(i=>i>1).map(tx);
+   const w=[...ids.filter(i=>i<2).map(tx),...(hi.length?["mittels "+list(hi)]:[])];
+   return [w.length?"Verbringung in den RTW "+list(w)+".":"", t?t+".":""].filter(Boolean).join(" ");
  }},
  {t:"Aufklärung & Einwilligung", end:true, g:[
   {l:"BGB § 630e/d", m:"single", o:[["Erfolgte","Aufklärung und Einwilligung nach BGB § 630e und § 630d erfolgten."],["Mutmaßl. Wille","Pat. ist aufgrund einer Bewusstseinsstörung nicht einwilligungsfähig, daher Handeln nach dem mutmaßlichen Patientenwillen (BGB § 630d)."],["Betreuer / Vollmacht","Aufklärung und Einwilligung nach BGB § 630e und § 630d erfolgten über den gesetzlichen Betreuer bzw. Bevollmächtigten."],["Ablehnung","Pat. wurde nach BGB § 630e aufgeklärt, ist einwilligungsfähig und lehnt die Maßnahmen ab."]]}
