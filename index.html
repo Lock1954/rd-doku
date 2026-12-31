@@ -1178,6 +1178,9 @@ function listLines(si){
   });
   return out;
 }
+// "Keine Maßnahmen": Ja/Nein-Fragen auf Nein bzw. Kein, Maßnahmen-Auswahl leer (Verlauf bleibt)
+const NOMEAS={"6-0":[1],"6-2":[],"6-3":[],"6-5":[0],"6-9":[1],"6-11":[]};
+function noMeas(){return Object.entries(NOMEAS).every(([k,v])=>String(sel(k))===String(v))}
 function stuLines(si){
   const s=S[si],pos=[],neg=[];
   (s.ord||s.g.map((g,i)=>i)).forEach(gi=>{const g=s.g[gi];
@@ -1829,7 +1832,7 @@ function render(){
       root.appendChild(sec); sec.querySelector("textarea").value=st.extra; return;
     }
     const s=S[si]; let lastL=null;
-    if(!mg)sec.innerHTML=`<h2>${s.t}${s.stu?`<button type="button" class="chip allob" data-allob="${si}">Alle o. B.</button>`:""}</h2>`;
+    if(!mg)sec.innerHTML=`<h2>${s.t}${s.stu?`<button type="button" class="chip allob" data-allob="${si}">Alle o. B.</button>`:""}${si===6?`<button type="button" class="chip allob" data-nomeas aria-pressed="${noMeas()}">Keine Maßnahmen</button>`:""}</h2>`;
     if(si===7&&!mg)sec.insertAdjacentHTML("beforeend",'<div id="sr-inline"></div>');
     const LK=s.list?Object.keys(s.list.L):[];
     if(!mg&&(si===4||si===6)){
@@ -1995,6 +1998,8 @@ root.addEventListener("click",e=>{
   if(nw||cl){const k=(nw||cl).dataset.now||(nw||cl).dataset.clr;
     if(nw){const t=new Date(),p=n=>String(n).padStart(2,"0");st.txt[k]=t.getFullYear()+"-"+p(t.getMonth()+1)+"-"+p(t.getDate())+"T"+p(t.getHours())+":"+p(t.getMinutes())} else delete st.txt[k];
     render(); return}
+  if(e.target.closest("[data-nomeas]")){const on=noMeas();
+    Object.entries(NOMEAS).forEach(([k,v])=>st.sel[k]=on?[]:[...v]); render(); root.querySelector("[data-nomeas]").focus({preventScroll:true}); return}
   const ao=e.target.closest("[data-allob]");
   if(ao){const si=+ao.dataset.allob; st.ab=st.ab||{}; S[si].g.forEach((g,gi)=>{const k=si+"-"+gi,ko=g.keepOB||[]; if(!sel(k).some(i=>!g.o[i][2]&&!ko.includes(i))&&!st.ab[k]&&!(g.cats||[]).some(c=>st.cat&&st.cat[k+":"+c.id]))st.sel[k]=[0,...sel(k).filter(i=>ko.includes(i))]});  render(); return}
   const cb2=e.target.closest("[data-cat]");
