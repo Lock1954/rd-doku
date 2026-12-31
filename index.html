@@ -874,8 +874,8 @@ const S = [
      if(v===1){const l=pick(si,2);return "Transport liegend"+(l?" in "+l:"")+"."} return ""}, o:[["Sitzend","s"],["Liegend","l"]]},
   {l:"Lagerung", m:"single", silent:true, show:{k:"7-1",i:[1]}, o:[["Flach","Flachlagerung"],["Oberkörperhoch","Oberkörperhochlagerung"],["Stufenbett","Stufenbettlagerung"],["Schocklage","Schocklagerung"],["Fritsch","Fritsch-Lagerung"],["Stabile Seitenlage","stabiler Seitenlage"]]},
   {l:"Begleitung", m:"single", silent:true, show:{k:"7-0",i:[0]}, o:[["Ohne NA","Transport ohne NA-Begleitung."],["Mit NA","Transport in NA-Begleitung, weiteres s. Notarztprotokoll."]]},
-  {l:"Fachabteilung", m:"single", silent:true, more:3, show:{k:"7-0",i:[0]}, o:[["Internistisch","Innere Medizin"],["Chirurgisch","Chirurgie / Unfallchirurgie"],["Neurologisch","Neurologie"],["HNO","HNO"],["Urologie","Urologie"],["Gynäkologie","Gynäkologie"],["Kreißsaal","Kreißsaal"],["Kinderklinik","Kinderklinik"],["Onkologie","Onkologie"]]},
-  {l:"Zielklinik", m:"single", silent:true, show:{k:"7-0",i:[0]}, fn:si=>{const p=[pick(si,4),pick(si,5)].filter(Boolean); return p.length?"Zielklinik: "+p.join(", ")+".":""}, o:[["ZNA","Zentrale Notaufnahme"],["CPU","Chest Pain Unit"],["Stroke Unit","Stroke Unit"],["Schockraum","Schockraum"]]},
+  {l:"Fachabteilung", m:"multi", silent:true, more:3, show:{k:"7-0",i:[0]}, o:[["Internistisch","Innere Medizin"],["Chirurgisch","Chirurgie / Unfallchirurgie"],["Neurologisch","Neurologie"],["HNO","HNO"],["Urologie","Urologie"],["Gynäkologie","Gynäkologie"],["Kreißsaal","Kreißsaal"],["Kinderklinik","Kinderklinik"],["Onkologie","Onkologie"]]},
+  {l:"Zielklinik", m:"single", silent:true, show:{k:"7-0",i:[0]}, fn:si=>{const p=[...sel(si+"-4").map(i=>S[si].g[4].o[i][1]),pick(si,5)].filter(Boolean); return p.length?"Zielklinik: "+p.join(", ")+".":""}, o:[["ZNA","Zentrale Notaufnahme"],["CPU","Chest Pain Unit"],["Stroke Unit","Stroke Unit"],["Schockraum","Schockraum"]]},
   {l:"Transportverlauf", m:"single", silent:true, show:{k:"7-0",i:[0]}, o:[["Komplikationslos","Der Transport verlief komplikationslos."],["Mit Komplikationen","Im Transportverlauf traten Komplikationen auf, s. Ergänzung."]]},
   {l:"Stattdessen", m:"single", show:{k:"7-0",i:[1]}, o:[
     ["Ambulante Untersuchung / Behandlung","Ambulante Untersuchung und Behandlung vor Ort, ein Transport ist nicht erforderlich. Pat. wurde aufgeklärt, sich bei Bedarf an den kassenärztlichen Notdienst (116 117) oder den Hausarzt zu wenden oder selbstständig eine Notaufnahme aufzusuchen und bei akuter Verschlechterung erneut den Notruf 112 zu wählen."],
@@ -889,9 +889,9 @@ const S = [
    if(v(1)===0)p.push("sitzend"); if(v(1)===1){const l=pick(si,2);p.push("liegend"+(l?" in "+l:""))}
    if(v(3)===0)p.push("ohne NA"); if(v(3)===1)p.push("mit NA-Begleitung (s. Notarztprotokoll)");
    // Artikel: Zielklinik ZNA, CPU, Stroke Unit, Schockraum · Fachabteilung (Kreißsaal = den)
-   const ZA=["die","die","die","den"], z=v(5), f=v(4);
-   if(z!=null)p.push("in "+ZA[z]+" "+S[si].g[5].o[z][1]+(f!=null?" ("+S[si].g[4].o[f][1]+")":""));
-   else if(f!=null)p.push("in "+(f===6?"den":"die")+" "+S[si].g[4].o[f][1]);
+   const ZA=["die","die","die","den"], z=v(5), f=gVis(si,4)?sel(si+"-4"):[], fa=i=>S[si].g[4].o[i][1];
+   if(z!=null)p.push("in "+ZA[z]+" "+S[si].g[5].o[z][1]+(f.length?" ("+list(f.map(fa))+")":""));
+   else if(f.length)p.push("in "+list(f.map(i=>(i===6?"den":"die")+" "+fa(i))));
    let t=p.length?"Transport "+p.join(" "):"";
    if(v(6)===0)t=(t||"Transport")+", komplikationslos"; if(v(6)===1)t=(t||"Transport")+", Komplikationen während des Transports (s. Ergänzung)";
    return t?t+".":"";
