@@ -888,10 +888,11 @@ const S = [
    const v=k=>gVis(si,k)?sel(si+"-"+k)[0]:undefined, p=[];
    if(v(1)===0)p.push("sitzend"); if(v(1)===1){const l=pick(si,2);p.push("liegend"+(l?" in "+l:""))}
    if(v(3)===0)p.push("ohne NA"); if(v(3)===1)p.push("mit NA-Begleitung (s. Notarztprotokoll)");
-   // Artikel: Zielklinik ZNA, CPU, Stroke Unit, Schockraum · Fachabteilung (Kreißsaal = den)
-   const ZA=["die","die","die","den"], z=v(5), f=gVis(si,4)?sel(si+"-4"):[], fa=i=>S[si].g[4].o[i][1];
-   if(z!=null)p.push("in "+ZA[z]+" "+S[si].g[5].o[z][1]+(f.length?" ("+list(f.map(fa))+")":""));
-   else if(f.length)p.push("in "+list(f.map(i=>(i===6?"den":"die")+" "+fa(i))));
+   // Artikel: Zielklinik ZNA, CPU, Stroke Unit, Schockraum
+   const ZA=["die","die","die","den"], z=v(5), f=gVis(si,4)?sel(si+"-4"):[];
+   const fa=f.length?" mit "+(f.length>1?"den Fachabteilungen":"der Fachabteilung")+" für "+list(f.map(i=>i===0?"Innere":S[si].g[4].o[i][1])):"";
+   if(z!=null)p.push("in "+ZA[z]+" "+S[si].g[5].o[z][1]+fa);
+   else if(fa)p.push("in Zielklinik"+fa);
    let t=p.length?"Transport "+p.join(" "):"";
    if(v(6)===0)t=(t||"Transport")+", komplikationslos"; if(v(6)===1)t=(t||"Transport")+", Komplikationen während des Transports (s. Ergänzung)";
    return t?t+".":"";
