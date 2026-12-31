@@ -912,7 +912,8 @@ const S = [
       ["Kurze Bewusstlosigkeit","kurzzeitige Bewusstlosigkeit"],"Krampfanfall",["Lähmung / Taubheit","Lähmung bzw. Taubheitsgefühl"],"Sprachstörung","Sehstörung","Verwirrtheit","Fieber","Herzrasen","Husten","Blutung","Durchfall",
       ["Hautausschlag / Juckreiz","Hautausschlag bzw. Juckreiz"],["Schwellung Gesicht / Rachen","Schwellung im Gesicht- bzw. Rachenbereich"],["Extremitäten","Extremitäten",0,"p",0,"Extremitätenschmerzen"],["Unruhe / Angst","Unruhe bzw. Angst"],
       ["Nacken","Nacken",0,"p",0,"Nackenschmerzen"],["Flanke","Flanken",0,"p",0,"Flankenschmerzen"],["Becken / Hüfte","Hüft",0,"p",0,"Hüftschmerzen"],
-      ["Alkohol (C2)","Alkohol (C2)",0,"i"],["THC","THC",0,"i"],["Kokain","Kokain",0,"i"],["Sonstige Drogen","sonstige Drogen",0,"i"]]},
+      ["Alkohol (C2)","Alkohol (C2)",0,"i"],["THC","THC",0,"i"],["Kokain","Kokain",0,"i"],["Sonstige Drogen","sonstige Drogen",0,"i"],
+      ["Wehen","Wehen"],["Stridor","Stridor"],["Fremdkörper verschluckt","Verschlucken eines Fremdkörpers"],["Hodenschmerzen","Hodenschmerzen"],["Suizidgedanken","Suizidgedanken"],["Problem mit Tracheostoma","Probleme mit dem Tracheostoma"]]},
   {l:"Beginn", m:"single", silent:true, o:[["Plötzlich","plötzlich einsetzend"],["Langsam zunehmend","langsam zunehmend"]]},
   {l:"Seit", m:"single", silent:true, o:[["Minuten","einigen Minuten"],["Stunden","einigen Stunden"],["Tagen","mehreren Tagen"]]},
   {l:"Seit (Datum / Uhrzeit)", m:"datetime", silent:true}
@@ -1257,7 +1258,7 @@ const DDX=[
  {n:"Schlaganfall", r:"BPR Schlaganfall, S. 152", c:[["4-15",[1],5],["4-13",[0],1],["5-3",[4],2],["4-10",[3],1],["5-3",[5],1],["5-3",[1],1],["9-2",[0],1],["9-1",[3],1],["9-1",[5],1],["4-15",[0],-3],["9-1",[12],2],["9-1",[13],3],["9-1",[14],1]]},
  {n:"SHT / intrakranielle Blutung", r:"BPR Trauma, S. 157", c:[["2-8",[0],3],["2-8",[2],1],["2-6",[1],2],["2-7",[1],2],["2-9",[0],1],["3-0",[1],3],["4-13",[0],2],["4-11",BEW,1],["9-1",[5],1],["9-1",[2],1],["9-1",[8],1]]},
  {n:"Krampfanfall (postiktal)", r:"BPR Krampfanfall, S. 145", c:[["4-11",[1,2],2],["5-3",[5],1],["5-7",[3],1],["9-2",[0],1],["9-1",[11],4]]},
- {n:"Synkope", r:"BPR Kurzzeitige Bewusstlosigkeit, S. 104", c:[["2-5",[2],4],["9-1",[3],2],["9-1",[7],1],["9-2",[0],1],["4-7",[2],1],["4-10",[4],2],["4-10",[2],1],["9-1",[10],3]]},
+ {n:"Synkope und Kollaps", r:"BPR Kurzzeitige Bewusstlosigkeit, S. 104", c:[["2-5",[2],4],["9-1",[3],2],["9-1",[7],1],["9-2",[0],1],["4-7",[2],1],["4-10",[4],2],["4-10",[2],1],["9-1",[10],3]]},
  {n:"Instabile Bradykardie", r:"BPR Instabile Bradykardie, S. 140", c:[["4-7",[2],3],["4-10",[4],3],["4-10",[2],2],["9-1",[3],1],["4-4",[1,2],1],["4-11",BEW,1]]},
  {n:"Tachykarde Herzrhythmusstörung", r:"BPR Instabile Tachykardie, S. 141", c:[["4-10",[10],5],["4-10",[3],2],["4-7",[1],2],["4-6",[1],1],["9-1",[3],1],["9-1",[0],1],["5-3",[4],1],["9-1",[17],3]]},
  {n:"Hypertensiver Notfall", r:"BPR Hypertensiver Notfall, S. 136", c:[["5-3",[1],2],["9-1",[5],2],["9-1",[3],1],["9-1",[2],1],["9-1",[1],1],["9-1",[14],1]]},
@@ -1272,11 +1273,36 @@ const DDX=[
  {n:"Beckenverletzung", r:"SAA Beckenschlinge, S. 37", c:[["3-3",[1],4],["3-3",[2],2]]},
  {n:"Wirbelsäulenverletzung", r:"SAA Achsengerechte Immobilisation, S. 38", c:[["3-5",[2],4],["3-5",[1],2],["3-5",[3],2],["9-1",[12],1]]},
  {n:"Extremitätenfraktur", r:"BPR Trauma, S. 157", c:[["2-5",[1],1],["3-4",[4,5],4],["3-4",[6,7,8],2],["3-4",[1],4],["3-4",[10,11,12],1],["3-4",[14,15,16,17,18],1],["9-1",[23],1]]},
- {n:"Akuter arterieller Verschluss", r:"BPR Arterieller Verschluss, S. 125", c:[["3-4",[10],2],["5-3",[4],2],["4-10",[3],1],["9-2",[0],1],["9-1",[23],2]]}
+ {n:"Akuter arterieller Verschluss", r:"BPR Arterieller Verschluss, S. 125", c:[["3-4",[10],2],["5-3",[4],2],["4-10",[3],1],["9-2",[0],1],["9-1",[23],2]]},
+ {n:"A-Problem / Atemwegsverlegung", r:"BPR A-Problem beim Erwachsenen, S. 116", c:[["4-1",[2],4],["4-1",[1],2],["9-1",[33],3],["9-1",[22],1]]},
+ {n:"Fremdkörperaspiration", r:"BPR Fremdkörperaspiration, S. 115", c:[["9-1",[34],5],["4-1",[2],2],["9-1",[33],1]]},
+ {n:"Pseudokrupp / obere Atemwegsobstruktion (Kind)", r:"BPR Obstruktion obere Atemwege, S. 151", c:[["9-1",[33],2],["9-1",[18],1]]},
+ {n:"Verlegtes Tracheostoma", r:"BPR Verlegtes Tracheostoma, S. 126", c:[["9-1",[37],6]]},
+ {n:"Geburt", r:"BPR Geburtsbegleitung, S. 132", c:[["9-1",[32],6],["9-0",[0],-9]]},
+ {n:"Kohlenmonoxidvergiftung", r:"BPR Intoxikation mit Kohlenstoffmonoxid, S. 171", c:[["9-1",[5],1],["9-1",[2],1],["9-1",[3],1],["9-1",[10],1]]},
+ {n:"Nierenkolik", r:"kein BPR", c:[["9-1",[26],4],["9-1",[2],1],["9-1",[8],1]]},
+ {n:"Obere GI-Blutung", r:"kein BPR", c:[["9-1",[19],1],["9-1",[8],1],["9-1",[3],1],["5-7",[3],1]]},
+ {n:"Untere GI-Blutung", r:"kein BPR", c:[["9-1",[19],1],["9-1",[20],1],["9-1",[3],1]]},
+ {n:"Appendizitis", r:"kein BPR", c:[["9-1",[4],1],["9-1",[16],1],["9-1",[2],1],["3-2",[5],3]]},
+ {n:"Gallenkolik", r:"kein BPR", c:[["9-1",[4],1],["9-1",[2],1],["9-1",[8],1],["5-7",[1],1],["3-2",[3],3]]},
+ {n:"Ileus", r:"kein BPR", c:[["9-1",[4],1],["9-1",[8],1],["3-2",[1],1]]},
+ {n:"TIA", r:"kein BPR", c:[["4-15",[1],3],["9-1",[12],2],["9-1",[13],2],["9-1",[14],1],["4-15",[0],-1]]},
+ {n:"Meningitis", r:"kein BPR", c:[["9-1",[25],2],["9-1",[16],2],["9-1",[5],1],["4-11",[1,2,3,4],1]]},
+ {n:"Drehschwindel", r:"kein BPR", c:[["9-1",[3],2],["9-1",[2],1],["9-1",[8],1]]},
+ {n:"Schwankschwindel", r:"kein BPR", c:[["9-1",[3],2],["9-1",[6],1],["5-7",[3],1]]},
+ {n:"Hyperventilation", r:"kein BPR", c:[["9-1",[24],2],["9-1",[1],1],["4-2",[1],1],["4-3",[0],1],["4-3",[1,2,3],-2]]},
+ {n:"Dekompensierte Herzinsuffizienz", r:"BPR Kardiales Lungenödem, S. 143", c:[["9-1",[1],1],["4-3",[2],2],["4-21",[1],2],["5-3",[0],1],["5-3",[1],1],["5-3",[4],1]]},
+ {n:"Panikattacke", r:"kein BPR", c:[["9-1",[24],3],["9-1",[17],1],["9-1",[1],1]]},
+ {n:"Psychischer Ausnahmezustand", r:"kein BPR", c:[["9-1",[24],2],["9-1",[28,29,30,31],1],["4-11",[1],1]]},
+ {n:"Suizidalität", r:"kein BPR", c:[["9-1",[36],5]]},
+ {n:"Fieberkrampf", r:"BPR Krampfanfall, S. 145", c:[["9-1",[11],2],["9-1",[16],2],["4-19",[1],1]]},
+ {n:"Eklampsie / Präeklampsie", r:"kein BPR", c:[["9-1",[11],1],["9-1",[5],1],["9-1",[14],1],["5-3",[1],1],["9-0",[0],-9]]},
+ {n:"Lumbago", r:"kein BPR", c:[["9-1",[9],3],["9-1",[12],-1]]},
+ {n:"Hodentorsion", r:"kein BPR", c:[["9-1",[35],5],["9-0",[1],-9]]}
 ];
 function docHid(si){return !!st.docyou&&(si===5||!!S[si].nodoc)}
 function active(k){const [si,gi]=k.split("-").map(Number),g=S[si].g[gi];return visible(S[si].show)&&!docHid(si)&&gVis(si,gi)?sel(k).filter(i=>!g.oif||g.oif(i)):[]}
-const DIDS=["acs","aorta","lae","obstr","oedem","pneu","ptx","ana","hypo","hyper","stroke","sht","krampf","synk","brady","tachy","hyp","sepsis","schock","abd","dehyd","intox","hitze","hypoth","poly","becken","ws","fraktur","arter"];
+const DIDS=["acs","aorta","lae","obstr","oedem","pneu","ptx","ana","hypo","hyper","stroke","sht","krampf","synk","brady","tachy","hyp","sepsis","schock","abd","dehyd","intox","hitze","hypoth","poly","becken","ws","fraktur","arter","aerw","afk","okind","tracheo","geburt","co","niere","ogib","ugib","appen","galle","ileus","tia","mening","dreh","schwank","hypervent","herzins","panik","psych","suizid","fkrampf","ekl","lumb","hoden"];
 DDX.forEach((d,i)=>d.id=DIDS[i]);
 // Gezielte Fragen: y = Gewicht bei "Ja", n = Gewicht bei "Nein", f = Kurzlabel für "Passende Befunde"
 const QS=[
@@ -1333,13 +1359,36 @@ const QS=[
  {id:"trinken",t:"Wenig getrunken oder weniger Urin in den letzten Tagen?",f:"geringe Trinkmenge",y:{dehyd:3}},
  {id:"falte",t:"Stehende Hautfalten oder trockene Schleimhäute?",f:"stehende Hautfalten",y:{dehyd:3}},
  {id:"substanz",t:"Hinweise auf Medikamente, Drogen, Alkohol oder Chemikalien am Einsatzort?",f:"Substanzhinweis",y:{intox:4}},
- {id:"co",t:"Mehrere Personen betroffen oder Brandrauch, Heizung, Shisha (CO)?",f:"CO-Verdacht",y:{intox:3}},
+ {id:"co",t:"Mehrere Personen betroffen oder Brandrauch, Heizung, Shisha (CO)?",f:"CO-Verdacht",y:{intox:3,co:4}},
  {id:"opioid",t:"Atemdepression mit stecknadelkopfgroßen Pupillen?",f:"Opioid-Trias",y:{intox:3}},
  {id:"hitze",t:"Hohe Umgebungstemperatur oder Anstrengung in der Hitze?",f:"Hitzeexposition",y:{hitze:4,dehyd:1},n:{hitze:-2}},
  {id:"kaelte",t:"Lange Liegezeit oder Kälte- bzw. Nässeexposition?",f:"Kälteexposition",y:{hypoth:4},n:{hypoth:-2}},
  {id:"rasanz",t:"Hochrasanztrauma (Sturz > 3 m, Verkehrsunfall mit hoher Geschwindigkeit, Einklemmung)?",f:"Hochrasanztrauma",y:{poly:4,ws:1,becken:1},n:{poly:-1}},
  {id:"huefte",t:"Bein verkürzt und außenrotiert, Leisten- oder Hüftschmerz?",f:"Bein verkürzt / außenrotiert",y:{fraktur:3,becken:1}},
- {id:"pulslos",t:"Extremität plötzlich kalt, blass und pulslos?",f:"pulslose Extremität",y:{arter:5}}
+ {id:"pulslos",t:"Extremität plötzlich kalt, blass und pulslos?",f:"pulslose Extremität",y:{arter:5}},
+ {id:"kolik",t:"Wellenförmiger, kolikartiger Schmerz?",f:"Kolik",y:{niere:3,galle:2,ileus:1}},
+ {id:"teer",t:"Teerstuhl oder Bluterbrechen / Kaffeesatzerbrechen?",f:"Teerstuhl / Bluterbrechen",y:{ogib:5,schock:1}},
+ {id:"frischblut",t:"Frisches Blut im oder am Stuhl?",f:"Frischblut ab ano",y:{ugib:5}},
+ {id:"reunten",t:"Schmerz im rechten Unterbauch (Loslassschmerz)?",f:"Schmerz rechter Unterbauch",y:{appen:4}},
+ {id:"reoben",t:"Schmerz im rechten Oberbauch, nach fettem Essen?",f:"Schmerz rechter Oberbauch",y:{galle:4}},
+ {id:"wind",t:"Weder Stuhl noch Winde?",f:"Stuhl- und Windverhalt",y:{ileus:4}},
+ {id:"meningismus",t:"Nackensteifigkeit oder Lichtscheu?",f:"Meningismus / Lichtscheu",y:{mening:5}},
+ {id:"rueckl",t:"Neurologische Ausfälle vollständig zurückgebildet?",f:"Ausfälle rückläufig",y:{tia:5,stroke:-1}},
+ {id:"drehen",t:"Alles dreht sich, stärker bei Kopfbewegung?",f:"Drehgefühl",y:{dreh:4}},
+ {id:"schwanken",t:"Unsicheres Schwanken ohne Drehgefühl?",f:"Schwankgefühl",y:{schwank:4}},
+ {id:"stehen",t:"Nach Aufstehen, langem Stehen oder Schreck, rasch wieder orientiert?",f:"typischer Auslöser, rasch reorientiert",y:{synk:3}},
+ {id:"kribbeln",t:"Kribbeln um den Mund oder Pfötchenstellung?",f:"Kribbeln / Pfötchenstellung",y:{hypervent:4}},
+ {id:"oedeme",t:"Beinödeme oder Atemnot im Liegen?",f:"Beinödeme / Orthopnoe",y:{herzins:4,oedem:1}},
+ {id:"angst",t:"Plötzliche starke Angst, ähnliche Anfälle bekannt?",f:"bekannte Angstanfälle",y:{panik:4}},
+ {id:"erregt",t:"Stark erregt, aggressiv oder wahnhaft?",f:"Erregung / Wahn",y:{psych:4}},
+ {id:"suizidal",t:"Äußerungen zu Selbsttötung oder Selbstverletzung?",f:"Suizidäußerungen",y:{suizid:5,psych:1}},
+ {id:"fieberkind",t:"Kleinkind mit Fieber?",f:"Kleinkind mit Fieber",y:{fkrampf:4}},
+ {id:"bellen",t:"Kind mit bellendem Husten oder Stridor?",f:"bellender Husten beim Kind",y:{okind:4}},
+ {id:"bolus",t:"Plötzlich beim Essen oder Spielen aufgetreten?",f:"Beginn beim Essen / Spielen",y:{afk:4}},
+ {id:"stoma",t:"Liegt ein Tracheostoma?",f:"Tracheostoma",y:{tracheo:5}},
+ {id:"wehen",t:"Regelmäßige Wehen oder Fruchtwasser abgegangen?",f:"Wehen / Fruchtwasserabgang",y:{geburt:5}},
+ {id:"spaet",t:"Schwanger ab der 20. Woche oder im Wochenbett?",f:"Spätschwangerschaft / Wochenbett",y:{ekl:4}},
+ {id:"heben",t:"Nach Heben oder Bücken, bewegungsabhängig?",f:"bewegungsabhängiger Rückenschmerz",y:{lumb:4}}
 ];
 function scoreAll(){
   const q=st.q||{};
@@ -1669,26 +1718,29 @@ const BH={
  "Vollelektrolytlösung":[66,"Volumenmangel (Blutung, Dehydratation, Anaphylaxie, Sepsis, Verbrennung, kritische Hyperglykämie), Schlaganfall","> 12 J.: 500–1.000 ml i.v., Repetition möglich"]
 };
 // Zuordnung Verdachtsdiagnose -> Kompendium (und ggf. eigene Medikamentenliste)
-const DMAP={acs:"acs",aorta:"aorta",lae:"lae",obstr:"obstr",oedem:"oedem",pneu:"dyspnoe",ptx:"ptx",ana:"ana",hypo:"hypo",hyper:"hyper",stroke:"stroke",sht:"trauma",krampf:"krampf",synk:"synk",brady:"brady",tachy:"tachy",hyp:"hyp",sepsis:"sepsis",schock:"schock",abd:"schmerz",dehyd:"dehyd",intox:"intox",hitze:"hitze",hypoth:null,poly:"trauma",becken:"becken",ws:"ws",fraktur:"trauma",arter:"arter"};
+const DMAP={acs:"acs",aorta:"aorta",lae:"lae",obstr:"obstr",oedem:"oedem",pneu:"dyspnoe",ptx:"ptx",ana:"ana",hypo:"hypo",hyper:"hyper",stroke:"stroke",sht:"trauma",krampf:"krampf",synk:"synk",brady:"brady",tachy:"tachy",hyp:"hyp",sepsis:"sepsis",schock:"schock",abd:"schmerz",dehyd:"dehyd",intox:"intox",hitze:"hitze",hypoth:null,poly:"trauma",becken:"becken",ws:"ws",fraktur:"trauma",arter:"arter",aerw:"aerw",afk:"afk",okind:"okind",tracheo:"tracheo",geburt:"geburt",co:"co",niere:null,ogib:null,ugib:null,appen:null,galle:null,ileus:null,tia:null,mening:null,dreh:null,schwank:null,hypervent:null,herzins:"oedem",panik:null,psych:null,suizid:null,fkrampf:"krampf",ekl:null,lumb:null,hoden:null};
 const DMEDS={abd:["Butylscopolamin","Paracetamol","Nalbuphin","Morphin","Fentanyl","Dimenhydrinat","Ondansetron"],pneu:["Sauerstoff","Vollelektrolytlösung"],sht:["Sauerstoff",...AN.slice(2)],fraktur:[...AN],
-  hypoth:[]};
+  hypoth:[],niere:["Butylscopolamin","Paracetamol","Nalbuphin","Morphin","Fentanyl","Dimenhydrinat","Ondansetron"],galle:["Butylscopolamin","Paracetamol","Nalbuphin","Morphin","Fentanyl","Dimenhydrinat","Ondansetron"],
+  ogib:["Vollelektrolytlösung","Sauerstoff"],ugib:["Vollelektrolytlösung","Sauerstoff"]};
 const DCAVE={sht:["Tranexamsäure: bei isoliertem SHT / ICB nicht empfohlen","Esketamin: keine Anwendung bei gesteigertem Hirndruck","Glyceroltrinitrat: keine Anwendung bei V. a. erhöhten Hirndruck"]};
 const DXLIST=[
- ["Herz / Kreislauf",[["acs","Akutes Koronarsyndrom (ACS)"],["aorta","Akutes Aortensyndrom"],["arter","Akuter arterieller Verschluss"],["hyp","Hypertensiver Notfall"],["brady","Instabile Bradykardie"],["tachy","Instabile Tachykardie"],["oedem","Kardiales Lungenödem"],["lae","Lungenarterienembolie"],["schock","Schock"],["synk","Synkope"]]],
- ["Atmung",[["obstr","Bronchialobstruktion (Asthma / COPD)"],["afk","Fremdkörperaspiration"],["pneu","Pneumonie","dyspnoe","d:pneu"],["ptx","Pneumothorax"],["okind","Obstruktion obere Atemwege (Säugling / Kleinkind)"],["tracheo","Verlegtes Tracheostoma"]]],
- ["Neurologie",[["krampf","Krampfanfall"],["stroke","Schlaganfall"]]],
+ ["Herz / Kreislauf",[["acs","Akutes Koronarsyndrom (ACS)"],["aorta","Akutes Aortensyndrom"],["arter","Akuter arterieller Verschluss"],["hyp","Hypertensiver Notfall"],["brady","Instabile Bradykardie"],["tachy","Instabile Tachykardie"],["oedem","Kardiales Lungenödem"],["lae","Lungenarterienembolie"],["schock","Schock"],["synk","Synkope und Kollaps"],["herzins","Dekompensierte Herzinsuffizienz","oedem","d:herzins"]]],
+ ["Atmung",[["obstr","Bronchialobstruktion (Asthma / COPD)"],["afk","Fremdkörperaspiration"],["pneu","Pneumonie","dyspnoe","d:pneu"],["ptx","Pneumothorax"],["aerw","A-Problem / Atemwegsverlegung"],["okind","Pseudokrupp / obere Atemwegsobstruktion (Kind)"],["hypervent","Hyperventilation",null,"d:hypervent"],["tracheo","Verlegtes Tracheostoma"]]],
+ ["Neurologie",[["krampf","Krampfanfall"],["stroke","Schlaganfall"],["tia","TIA",null,"d:tia"],["mening","Meningitis",null,"d:mening"],["dreh","Drehschwindel",null,"d:dreh"],["schwank","Schwankschwindel",null,"d:schwank"],["fkrampf","Fieberkrampf","krampf","d:fkrampf"]]],
+ ["Bauch / Flanke",[["niere","Nierenkolik",null,"d:niere"],["ogib","Obere GI-Blutung",null,"d:ogib"],["ugib","Untere GI-Blutung",null,"d:ugib"],["appen","Appendizitis",null,"d:appen"],["galle","Gallenkolik",null,"d:galle"],["ileus","Ileus",null,"d:ileus"],["hoden","Hodentorsion",null,"d:hoden"]]],
+ ["Psyche",[["panik","Panikattacke",null,"d:panik"],["psych","Psychischer Ausnahmezustand",null,"d:psych"],["suizid","Suizidalität",null,"d:suizid"]]],
  ["Stoffwechsel, Infektion, Umwelt",[["abd","Akutes Abdomen","schmerz","d:abd"],["ana","Anaphylaxie"],["dehyd","Dehydratation"],["hitze","Hitzeschaden"],["hyper","Hyperglykämie"],["hypo","Hypoglykämie"],["hypoth","Hypothermie",null,"d:hypoth"],["intox","Intoxikation"],["co","Kohlenmonoxidvergiftung"],["sepsis","Sepsis"]]],
- ["Trauma",[["becken","Beckenverletzung"],["fraktur","Extremitätenfraktur","trauma","d:fraktur"],["poly","Polytrauma","trauma","d:poly"],["sht","Schädel-Hirn-Trauma","trauma","d:sht"],["trauma","Sonstige Verletzung"],["ws","Wirbelsäulenverletzung"]]],
- ["Geburt",[["geburt","Geburt"]]],
+ ["Trauma",[["becken","Beckenverletzung"],["fraktur","Extremitätenfraktur","trauma","d:fraktur"],["poly","Polytrauma","trauma","d:poly"],["sht","Schädel-Hirn-Trauma","trauma","d:sht"],["trauma","Sonstige Verletzung"],["ws","Wirbelsäulenverletzung"],["lumb","Lumbago",null,"d:lumb"]]],
+ ["Geburt",[["geburt","Geburt"],["ekl","Eklampsie / Präeklampsie",null,"d:ekl"]]],
  ["Reanimation",[["reaE","Herz-Kreislauf-Stillstand (Erwachsene)"],["reaK","Herz-Kreislauf-Stillstand (Kind)"],["nls","Herz-Kreislauf-Stillstand (Neugeborenes)"],["rosc","Zustand nach Reanimation (ROSC)"]]]
 ];
 const DX={}; DXLIST.forEach(([g,l])=>l.forEach(([k,n,b,m])=>{const bk=b===undefined?k:b;DX[k]={n,b:bk,m:m||("b:"+bk)}}));
 // Suche nach Verdachtsdiagnosen. Weitere Suchwörter helfen nur beim Finden, im Text steht immer der Name aus DXLIST
 const DXALIAS={acs:"Herzinfarkt,Myokardinfarkt,Infarkt,STEMI,NSTEMI,Angina pectoris",aorta:"Aortendissektion,Aortenaneurysma",arter:"Arterienverschluss,Extremitätenischämie",
- hyp:"Bluthochdruck,Hypertonie,Hypertensive Krise",brady:"AV-Block",tachy:"Vorhofflimmern,SVT,VT,Kammertachykardie,Herzrasen",oedem:"Linksherzinsuffizienz,Herzinsuffizienz",lae:"LAE,Lungenembolie,Embolie",
- schock:"Volumenmangel",synk:"Ohnmacht,Kollaps,Bewusstlosigkeit",obstr:"Asthmaanfall,Bronchospasmus",afk:"Verschlucken,Bolus,Aspiration",pneu:"Lungenentzündung",ptx:"Spannungspneumothorax",
- okind:"Krupp,Pseudokrupp,Epiglottitis",tracheo:"Trachealkanüle,Kanüle",krampf:"Epilepsie,Epileptischer Anfall,Status epilepticus,Fieberkrampf",stroke:"Apoplex,Insult,TIA,Hirnblutung",
- abd:"Bauchschmerzen,Appendizitis,Ileus",ana:"Allergie,Allergische Reaktion",dehyd:"Exsikkose,Austrocknung",hitze:"Hitzschlag,Sonnenstich,Hitzeerschöpfung",hyper:"Überzuckerung,Ketoazidose",
+ hyp:"Bluthochdruck,Hypertonie,Hypertensive Krise",brady:"AV-Block",tachy:"Vorhofflimmern,SVT,VT,Kammertachykardie,Herzrasen",oedem:"Linksherzinsuffizienz",lae:"LAE,Lungenembolie,Embolie",
+ schock:"Volumenmangel",synk:"Ohnmacht,Bewusstlosigkeit,vasovagal",obstr:"Asthmaanfall,Bronchospasmus",afk:"Verschlucken,Bolus,Aspiration",pneu:"Lungenentzündung",ptx:"Spannungspneumothorax",
+ okind:"Krupp,Epiglottitis",tracheo:"Trachealkanüle,Kanüle",krampf:"Epilepsie,Epileptischer Anfall,Status epilepticus",stroke:"Apoplex,Insult,Hirnblutung",
+ abd:"Bauchschmerzen",ana:"Allergie,Allergische Reaktion",dehyd:"Exsikkose,Austrocknung",hitze:"Hitzschlag,Sonnenstich,Hitzeerschöpfung",hyper:"Überzuckerung,Ketoazidose",
  hypo:"Unterzucker,Unterzuckerung",hypoth:"Unterkühlung",intox:"Vergiftung,Überdosis,Alkohol,Drogen",co:"CO-Vergiftung,Rauchgas",sepsis:"Blutvergiftung",becken:"Beckenfraktur",
  fraktur:"Knochenbruch,Bruch",poly:"Schwerverletzt",sht:"SHT,Kopfverletzung,Gehirnerschütterung",trauma:"Wunde,Prellung",ws:"Wirbelfraktur,HWS,BWS,LWS",geburt:"Entbindung,Wehen",
  reaE:"Reanimation,CPR,Herzstillstand",reaK:"Reanimation,CPR,Kinderreanimation",nls:"Reanimation,NLS,Neugeborenenreanimation"};
